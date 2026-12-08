@@ -3,21 +3,21 @@ SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# M07 — Search-first mathematical reconciliation (v3)
+# M07 — Search-first mathematical reconciliation (v4)
 
 Author: Yaoharee Lahtee
 Repository: https://github.com/morrocwi/rma
 Target: v1.0
 Date: 2026-12-08
-Status: maker reconciliation v3; registration OPEN.
-Revision: founder lineage and comparator framing, 2026-12-08; v2 bibliographic reconciliation retained.
+Status: maker reconciliation v4; registration OPEN.
+Revision: founder lineage and comparator framing retained; A4 source-access and bibliography reconciliation, 2026-12-08. Release 1.0.0rc1; registration OPEN.
 
 ## 1. Scope and evidence separation
 
 This is a mathematical correspondence, comparator-credit and Toledo duplicate map. RMA is the retention/Tape algebra of our own Retained Difference root. The native retained-distinction record unit `EQ-009` is recorded in `genesis_root.json`; its append-only record reading `EQ-009/E.01.v1` is registered in Toledo (Definition, current in the inspected snapshot). The Tape and ordered-retention rules are RMA objects developed from that lineage. The comparisons below credit matching algebra in existing mathematics; they are not the source of these objects. The specific finite RMA realizations and unregistered constructions retain their declared hypotheses and local registry status.
 The sources reopened are the accepted v0.3.1 archive's corrected contract,
 claim ledger and formal acceptance report, STATEMENTS_C6_6.md,
-STATEMENTS_C10_5_RECONCILED.md, STATEMENTS_M05_M06.md, current errata,
+STATEMENTS_C10_5.md, STATEMENTS_M05_M06.md, current errata,
 README_BUNDLE.md, equation-use guide, Axiom Guardian and the supplied
 canonical registry. Historical contracts are not rewritten.
 
@@ -82,7 +82,7 @@ are cited only for the finite algebraic overlap.
 | A3 | H. P. Langtangen, *Finite Difference Computing for Oscillatory Phenomena*, section “A centered scheme for linear damping”, equations (74)–(75): https://hplgit.github.io/fdm-book/doc/pub/vib/html/._vib003.html . With unit mass and tick, linear damping coefficient 2*lambda, restoring term k*x and zero excitation, the equations give the RMA scalar recurrence. Algebraic comparison only. |
 | A4 | M. Baştuğ, M. Petreczky, R. Wisniewski, J. Leth, *Reachability and observability reduction for linear switched systems with constrained switching*, Automatica 74, 162–170 (2016), https://doi.org/10.1016/j.automatica.2016.08.002 . Related arXiv manuscript has a different title, *Model Reduction of Linear Switched Systems by Restricting Discrete Dynamics*, https://arxiv.org/abs/1409.1444 . Comparison for mode/edge-constrained invariant query spaces. |
 | A5 | Standard exact arithmetic loop counting and dense matrix multiplication; counts in C15 follow directly from the explicit kernels, not a cited performance bound. Integer payload convention is a declared finite definition. |
-| A6 | Stefan Bilbao, *Numerical Sound Synthesis: Finite Difference Schemes and Simulation in Musical Acoustics*, Wiley (2009), chapter 3, sec. 3.2.6, eq. (3.22), pp. 53–54; sec. 3.5.2, eqs. (3.51), (3.54), (3.55), pp. 64–65. <https://doi.org/10.1002/9780470749012>. Known centered discrete energy and loss balance; positivity domain. Compare only; no physical oscillator or continuum axiom is imported. |
+| A6 | Stefan Bilbao, *Numerical Sound Synthesis: Finite Difference Schemes and Simulation in Musical Acoustics*, Wiley (2009), chapter 3, sections on the centered scheme with loss and its discrete energy balance and positivity. <https://doi.org/10.1002/9780470749012>. Print numbering, not independently verified. Comparator only; no physical oscillator or continuum axiom is imported. |
 | R1 | Standard companion-matrix recurrence representation; e.g. Charles M. Fiduccia, *An Efficient Formula for Linear Recurrences*, SIAM Journal on Computing 14(1), 106–112 (1985), https://doi.org/10.1137/0214007 ; University of Puget Sound, *Linear Recurrence Relations*, https://linear.pugetsound.edu/scla/html/section-recurrence-relations.html . Elementary powers and monomial matrices. |
 | W1 | S. Kiefer, *Notes on Equivalence and Minimization of Weighted Automata* (2020), https://arxiv.org/abs/2009.01217 ; S. Kiefer, A. S. Murawski, J. Ouaknine, B. Wachter and J. Worrell, *On the Complexity of Equivalence and Minimisation for Q-weighted Automata*, Logical Methods in Computer Science 9(1), article 8 (2013), https://doi.org/10.2168/LMCS-9(1:8)2013 . Compare finite span exploration and rank minimality. |
 | L1 | Custodian Lean 4.36.0 / Mathlib v4.36.0 results; public documentation for Hermitian congruence https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html and rank porting index https://leanprover-community.github.io/mathlib-port-status/file/data/matrix/rank . Library names reported by checker are version-specific. |
@@ -189,16 +189,15 @@ centered linear-damping recurrence in A3 and A6. These correspondences
 are comparisons only. In A6, denote the book's time step by h_B to avoid
 confusing its notation k with RMA's restoring coefficient k. Choose
 h_B=1, sigma_0=lambda, omega_0^2=k and identify (u^(n+1),u^n,u^(n-1))
-with (u,x,y). Its equation (3.51) gives the scalar recurrence of C9.1.
-The energy h^n in (3.22) becomes
+with (u,x,y). The centered scheme with loss in chapter 3 corresponds to C9.1.
+The discrete energy h^n becomes
 
     2*h^n = (x-y)^2+k*x*y = quad(G_k,(x,y)).
 
-Equation (3.55), evaluated at the unit tick and multiplied by 2,
+The discrete loss identity, evaluated at the unit tick and multiplied by 2,
 gives 2*h^(n+1)-2*h^n=-lambda*(u-y)^2. Thus C9.3–C9.5 are the known
 discrete loss/energy balance and its matrix representation. RMA's
-ordered Tape append is its own retention rule, with parent `EQ-009/E.01.v1`; the known loss identity is credited as comparator algebra. The specific quadratic loss realization is not yet in Toledo. Section 3.2.6 and equation
-(3.54) give h_B<2/omega_0; with the declared positive restoring
+ordered Tape append is its own retention rule, with parent `EQ-009/E.01.v1`; the known loss identity is credited as comparator algebra. The specific quadratic loss realization is not yet in Toledo. The chapter’s energy positivity condition gives h_B<2/omega_0; with the declared positive restoring
 coefficient this translates to 0<k<4. The C9.6 sum/difference identity
 is an explicit rational positivity certificate. C7.4 and C7.5 are
 elementary consequences of the diagonal pulled-back forms and their
@@ -297,12 +296,12 @@ sections 3–4, not additional formal propositions. A dash in the library-verdic
 | RMA-C8.6 | Rotation fixtures | D | R1 | Three two-tick cases; broader rotation theorem separately accepted. | — | — |
 | RMA-C8.7 | Readout and adaptive controls | D | G1; S2 | 32 explicit readout and adaptive fixtures; corrected contract specifies inputs. | — | — |
 | RMA-C8.8 | Diagnostic outcome | D | RMA execution record | 1807 counted cases; bounded execution record. | — | — |
-| RMA-C9.1 | Scalar step residual | K | R1; A3; A6 | Centered damped recurrence solved for successor; identical normalized recurrence in Bilbao (3.51) and Langtangen (74)–(75), with supplied parameter choices. | NOT-FOUND | — |
+| RMA-C9.1 | Scalar step residual | K | R1; A3; A6 | Centered damped recurrence solved for successor; identical normalized recurrence in Bilbao chapter 3 (print numbering, not independently verified) and independently checked Langtangen (74)–(75), with supplied parameter choices. | NOT-FOUND | — |
 | RMA-C9.2 | Unique scalar successor | K | R1 | Unique solution to a scalar linear equation with nonzero coefficient. | NOT-FOUND | — |
-| RMA-C9.3 | Quadratic append | K | Q1; A3; A6 | Nonnegative discrete loss square from the known centered energy balance (Bilbao 3.55), represented by a symmetric rank-one form. Appending that value follows the RMA retention lineage; the loss identity is comparator credit. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific quadratic loss not yet in Toledo. |
-| RMA-C9.4 | Scalar Tape balance | K | A1; A3; A6 | Known discrete energy balance: Bilbao (3.22), (3.51), (3.55) with unit tick and doubled energy. RMA records the loss in an ordered append-only Tape; this does not change the balance. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific scalar balance not yet in Toledo. |
+| RMA-C9.3 | Quadratic append | K | Q1; A3; A6 | Nonnegative discrete loss square from the known centered energy balance (Bilbao chapter 3, centered scheme with loss), represented by a symmetric rank-one form. Appending that value follows the RMA retention lineage; the loss identity is comparator credit. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific quadratic loss not yet in Toledo. |
+| RMA-C9.4 | Scalar Tape balance | K | A1; A3; A6 | Known discrete energy balance: Bilbao chapter 3, centered scheme with loss and its energy balance, with unit tick and doubled energy. RMA records the loss in an ordered append-only Tape; this does not change the balance. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific scalar balance not yet in Toledo. |
 | RMA-C9.5 | Matrix form of scalar balance | K | Q1; A1; A6 | Polarize the known scalar discrete energy difference to obtain H=G-A^TGA. | — | — |
-| RMA-C9.6 | Positive retention metric | K | Q1; A6 | Known positivity condition in Bilbao sec. 3.2.6 (after 3.22) and (3.54); normalized 0<k<4, with the explicit rational sum-of-squares certificate. | EXTENDS | — |
+| RMA-C9.6 | Positive retention metric | K | Q1; A6 | Known positivity condition in Bilbao chapter 3, discrete energy positivity condition; normalized 0<k<4, with the explicit rational sum-of-squares certificate. | EXTENDS | — |
 | RMA-C9.7 | Explicit restricted inverse | K | R1 | Explicit inverse of a two-by-two companion matrix when b nonzero. | — | — |
 | RMA-C10.1 | Executed-word replay | E | S1; S2 | Replay actual selected finite word with ordered record state; no global linearization of selector. | — | not yet in Toledo; Adaptive execution construction; inherited `EQ-009/E.01.v1` via D04 and C1.1; retired parent excluded by lineage patch. |
 | RMA-C10.2 | Tape prefix preservation | K | S1; L1 | Prefix invariant from list concatenation; append semantics, not irreversibility of all state variables. | — | — |
@@ -424,8 +423,7 @@ checking only, not automatically approved derivational parents.
 | EQ-009/E.01.v1 | Definition / definition | Native append-only record reading of EQ-009; direct lineage for the RMA Tape. The registered entry also contains a particular square-root split; RMA uses its ordered append rule, not that split or a square-root premise. |
 
 The retired root-weld parent identified by the custodian must not be used
-as an active parent. The baseline lineage patch and reconciled C10.5 copy
-remain required. IDM:READOUT, IDM:FOLD, IDM:DECISION are named IDM axioms,
+as an active parent. The integrated repository contains the active lineage corrections and reconciled C10.5; the A4 audit reports all eight frozen references retired. IDM:READOUT, IDM:FOLD, IDM:DECISION are named IDM axioms,
 not canonical Toledo equation codes. Internal RMA dependencies are local
 identifiers with registry status PROPOSAL even if their formal tier is
 Th_coqc. No newly discovered canonical duplicate has been registered here.
@@ -461,7 +459,7 @@ comparison is bounded by the sources actually retrieved. M07 registry closure re
 custodian checks the active contamination ledger, verifies canonical and
 formal-source duplicates (including the two strong weld candidates), attaches
 actual accepted declaration names, and records registration or reuse.
-M05/M06 formal acceptance is complete (19/19 EXACT, 29/29 Closed, custodian report); integration build remains outstanding. No Coq source is supplied or
+M05/M06 formal acceptance is complete (19/19 EXACT, 29/29 Closed, custodian report); the integrated build and independent A4 audit are reported complete for mathematical evidence (124/124 Closed, coqchk no axioms; every paper number reproduced); bookkeeping and registration remain separate gates. No Coq source is supplied or
 changed. No registry or repository write is performed.
 
 The next paper must retain these attributions, distinguish reported formal
@@ -473,8 +471,8 @@ acceptance from diagnostics, and preserve the separation between Toledo lineage 
 | Item | v1 | v2 | Basis |
 |---|---|---|---|
 | A3 | (61)–(62) | (74)–(75) | Exact equations read in the linked Langtangen chapter. |
-| A6 / C9.3–C9.4 | E | K | Bilbao 2009 pp. 53–54, 64–65, eqs. (3.22), (3.51), (3.55); finite substitution and energy factor of two above. |
-| C9.6 | K, A3 | K, A6 | Positivity text after (3.22) and eq. (3.54). |
+| A6 / C9.3–C9.4 | E | K | Bilbao 2009 chapter 3, centered scheme with loss and its energy balance; finite substitution and energy factor of two above. Print numbering, not independently verified. |
+| C9.6 | K, A3 | K, A6 | Chapter 3 discrete energy positivity condition; print numbering, not independently verified. |
 | C7.4 | E | K | Diagonal evaluation identity. |
 | C7.5 | F | K | General elementary rank classification, not a fixed instance. |
 | Q2 | institutional handle | DOI and author/journal metadata | Bibliographic records corroborate DOI; direct publisher access unavailable. |
@@ -483,13 +481,5 @@ acceptance from diagnostics, and preserve the separation between Toledo lineage 
 | R1 | author absent | Charles M. Fiduccia | SIAM author record. |
 | Registry scan | count only | named local snapshot and content digest | Actual file schema and array length checked; custodian snapshot differs. |
 
-Locator discrepancy: the reviewer proposed Bilbao (3.81) and (3.40).
-The accessible 2009 edition's extracted chapter text gives the loss
-balance as (3.55), positivity as (3.54), and (3.40) as a parameter choice
-for a different exact-recursion scheme. The (3.81) locator was not
-confirmed. The verified textual locators are used instead; attempted
-PDF page-image retrieval failed, so visual page inspection is pending.
-The known-mathematics classification is supported by the explicit
-finite algebraic substitution regardless of this locator discrepancy.
-No mathematical statement, formal tier, or reported Mathlib verdict
-was changed.
+Source access: the maker read searchable chapter text extracted from a PDF hosted on a third-party university site during the earlier search; page-image retrieval failed. An authorized 2009 print text was not independently accessible to the A4 auditor. The reviewer reports author-online-draft equation numbers (3.81)/(3.80); neither those numbers nor the previously reported (3.22)/(3.51)/(3.54)/(3.55) are established as print locators. Print numbering, not independently verified. Only the publisher DOI is linked. Langtangen (74)–(75) remains the independently checked algebraic comparator.
+The algebraic correspondence is checked by finite substitution into the independently checked Langtangen recurrence; K classifications remain unchanged. No mathematical statement, formal tier, or reported Mathlib verdict was changed.

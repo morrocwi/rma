@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 **Yaoharee Lahtee** — sole author
 
-Target release: rma v1.0.0 | Release candidate v3 | Acceptance: HOLD  
+Release: rma 1.0.0rc1 | Release candidate | Acceptance: HOLD  
 Accepted executable baseline: v0.3.1 | Evidence cutoff: 2026-12-08  
 Repository: <https://github.com/morrocwi/rma> (PRIVATE)
 
@@ -33,7 +33,7 @@ Fix a supplied natural number $d\geq 1$. Write $\operatorname{Vec}(d)=\mathbb Q^
 
 The root is Retained Difference. The native retained-distinction record unit `EQ-009` (root definition) and its Toledo append-only record reading `EQ-009/E.01.v1` (Definition) supply the lineage of the RMA Tape and its ordered-retention rules. The finite rational operator and quadratic append realizations have their own declared carriers and local registry status. The active lineage uses `EQ-015/M.01.v1` and `EQ-015/M.02.v1` for that interface; `weld/M.02.v1` for commuting admission; `weld/M.03.v1` for question-relative equivalence; `weld/E.06.v1` for sufficiency and noncollapse; and `EQ-009/E.01.v1` for append-only record semantics. The IDM named axioms READOUT, FOLD and DECISION are identified as IDM axioms, not as Toledo codes. The normalized scalar Reader equation is a declared restriction of IFP ME v2.6, page 3. Its coefficients are supplied, not inferred from a root axiom. Local RMA objects are not registered Toledo equations; their registry status remains PROPOSAL even where formal acceptance has occurred. Full contamination clearance and duplicate resolution remain registry gates.
 
-The normative sources are `STATEMENTS_v0.3.1.md`, `STATEMENTS_C6_6.md`, `STATEMENTS_C10_5_RECONCILED.md` and `STATEMENTS_M05_M06.md`, read with `STATEMENTS_ERRATA_v4.md`. The historical `STATEMENTS.md` is preserved. Later addenda retain their original proposal labels as historical records; the acceptance inventory below records the subsequent custodian findings. All formulas in this paper are summaries or direct restatements of those contracts, not replacements for their full hypotheses.
+The normative sources are `STATEMENTS_v0.3.1.md`, `STATEMENTS_C6_6.md`, `docs/STATEMENTS_C10_5.md` and `STATEMENTS_M05_M06.md`, read with `docs/STATEMENTS_ERRATA.md`. The historical `STATEMENTS.md` is preserved. Later addenda retain their original proposal labels as historical records; the acceptance inventory below records the subsequent custodian findings. All formulas in this paper are summaries or direct restatements of those contracts, not replacements for their full hypotheses.
 
 Evidence labels: **Definition** specifies a carrier or procedure; **Th_coqc** records independently accepted, assumption-closed formal statements; **finite_diagnostic** records execution of declared bounded cases; **PROPOSAL** records statements awaiting acceptance; **OPEN** records unresolved obligations. A measured computation is not promoted to a universal theorem. A formal theorem does not establish its physical applicability.
 
@@ -108,7 +108,7 @@ The successor $u=ax+by$ is unique and the append is $\rho=\lambda(u-y)^2\geq0$. 
 
 $$z^TG_kz=\frac{k}{4}(x+y)^2+\frac{4-k}{4}(x-y)^2,$$
 
-so it is positive on nonzero rational vectors in the declared domain. The balance is $q_{G_k}(z)=q_{G_k}(Az)+\rho$, equivalently $H=G_k-A^TG_kA$. The active matrix has explicit inverse $\begin{pmatrix}0&1\\1/b&-a/b\end{pmatrix}$; this does not erase a Tape. The centered recurrence, discrete energy and nonnegative loss balance are established mathematics (M07 class K for C9.1–C9.7). In particular, Bilbao (2009), eqs. (3.22), (3.51), (3.54), (3.55), identifies the corresponding energy, recurrence, positivity condition and loss balance; Langtangen, eqs. (74)–(75), gives the centered damping recurrence. Appending the loss to the ordered Tape follows the RMA retention rule with parent `EQ-009/E.01.v1`. The loss identity is credited as matching comparator mathematics; the particular scalar realization is not yet in Toledo. The scalar equation and its domain are assumptions of this restricted realization, not an autonomous derivation of all coupled sectors. Proof pointers: all seven C9 declarations in `main:coq/RMA_M01_Scalar.v`, individually named in Appendix A.
+so it is positive on nonzero rational vectors in the declared domain. The balance is $q_{G_k}(z)=q_{G_k}(Az)+\rho$, equivalently $H=G_k-A^TG_kA$. The active matrix has explicit inverse $\begin{pmatrix}0&1\\1/b&-a/b\end{pmatrix}$; this does not erase a Tape. The centered recurrence, discrete energy and nonnegative loss balance are established mathematics (M07 class K for C9.1–C9.7). In particular, Bilbao (2009), chapter 3, centered scheme with loss and its energy balance (print numbering, not independently verified), describes the corresponding energy, recurrence, positivity condition and loss balance; Langtangen, eqs. (74)–(75), gives the centered damping recurrence. Appending the loss to the ordered Tape follows the RMA retention rule with parent `EQ-009/E.01.v1`. The loss identity is credited as matching comparator mathematics; the particular scalar realization is not yet in Toledo. The scalar equation and its domain are assumptions of this restricted realization, not an autonomous derivation of all coupled sectors. Proof pointers: all seven C9 declarations in `main:coq/RMA_M01_Scalar.v`, individually named in Appendix A.
 
 **Finite ledger (C4.1–C4.4, Th_coqc).** If each local form obeys $H_i=G_i-A_i^TG_iA_i$, with supplied symmetric metrics and prefix products as above, the pulled-back forms satisfy, for $n\geq1$,
 
@@ -325,7 +325,7 @@ The complete 60 records are in `M05_M06_RESULTS.json`, including the empty-word 
 
 RMA is the retention/Tape algebra of our own Retained Difference root. The Tape and ordered-retention rules are RMA objects with native lineage in `EQ-009` and the registered Toledo append-only record step `EQ-009/E.01.v1`. Existing mathematical results are credited here as comparators where their finite algebra corresponds to RMA; they are not the source of the Tape or the derivational parents of RMA objects.
 
-The comparison table is drawn from `M07_RECONCILIATION_v3.md`, covering 107/107 statement groups. K credits identical known results; E denotes our object (Toledo parent named) with the stated delta and comparator overlap credited; F is a specific fixture, D a diagnostic or counting record, and O an open proposition group. The reconciled counts remain K=65, E=23, F=9, D=9, O=1. These correspondence labels are independent of formal proof tier and registration. M07 names direct registered parents and inherited Tape lineage separately; where the particular construction is not yet in Toledo, it says so explicitly.
+The comparison table is drawn from `docs/M07_RECONCILIATION.md`, covering 107/107 statement groups. K credits identical known results; E denotes our object (Toledo parent named) with the stated delta and comparator overlap credited; F is a specific fixture, D a diagnostic or counting record, and O an open proposition group. The reconciled counts remain K=65, E=23, F=9, D=9, O=1. These correspondence labels are independent of formal proof tier and registration. M07 names direct registered parents and inherited Tape lineage separately; where the particular construction is not yet in Toledo, it says so explicitly.
 
 | RMA family | Credited comparator correspondence | Exact RMA scope |
 |---|---|---|
@@ -340,7 +340,9 @@ The comparison table is drawn from `M07_RECONCILIATION_v3.md`, covering 107/107 
 
 For the ordered operator, define the matrix monoid with execution-ordered product $A\mathbin{\circ}B=BA$ and the list monoid with concatenation. Pullback acts by list endomorphisms, and the RMA multiplication is a semidirect-product instance. The use of an ordered form list rather than a sum is part of the carrier, so loss of order under aggregation is expected and is witnessed concretely by C11. A finite quadratic lift is the degree-two coordinate representation of the linear action. The construction of a minimal invariant row space by adding independent propagated rows is related to standard finite observability span calculations; its mode and edge restrictions are explicitly supplied. RMA does not assert controllability, a minimal realization of the full physical source, or equality with a statistical estimation method.
 
-In the scalar realization, use the book's tick symbol $h_B$ to distinguish it from the RMA restoring coefficient $k$. With $h_B=1$, $\sigma_0=\lambda$, $\omega_0^2=k$ and successive coordinates $(u,x,y)$, Bilbao (3.51) gives the declared centered recurrence. Doubling the energy in (3.22) gives $2h^n=(x-y)^2+kxy$; the loss identity (3.55) gives $2h^{n+1}-2h^n=-\lambda(u-y)^2$. The positivity restriction from the text after (3.22) and (3.54) becomes $0<k<4$. Thus C9.3–C9.5 express a known discrete energy balance and its matrix form; C9.6 gives its explicit rational positivity certificate. The append-only Tape is RMA’s own retention object from `EQ-009/E.01.v1`; its ordered-retention rule is distinct from the credited energy identity. The cited book is identified by its publisher DOI only; the textual equation locators remain subject to final source audit. No external physical law is used as a derivation of the RMA axioms.
+In the scalar realization, use the book's tick symbol $h_B$ to distinguish it from the RMA restoring coefficient $k$. With $h_B=1$, $\sigma_0=\lambda$, $\omega_0^2=k$ and successive coordinates $(u,x,y)$, the centered scheme with loss in Bilbao, chapter 3, corresponds to the declared recurrence. Doubling the discrete energy gives $2h^n=(x-y)^2+kxy$; the loss identity gives $2h^{n+1}-2h^n=-\lambda(u-y)^2$. The positivity condition $h_B<2/\omega_0$ becomes $0<k<4$ for positive restoring coefficient. Thus C9.3–C9.5 express a known discrete energy balance and its matrix form; C9.6 gives its explicit rational positivity certificate. The append-only Tape is RMA’s own retention object from `EQ-009/E.01.v1`; its ordered-retention rule is distinct from the credited energy identity. Langtangen (74)–(75) independently supplies the centered recurrence; substitution directly checks the balance and positivity over the declared rational domain. No external physical law is used as a derivation of the RMA axioms.
+
+Source access: the maker read searchable chapter text extracted from a PDF hosted on a third-party university site during the earlier search; page-image retrieval failed. An authorized 2009 print text was not independently accessible to the A4 auditor. The reviewer reports author-online-draft equation numbers (3.81)/(3.80); neither those numbers nor the previously reported (3.22)/(3.51)/(3.54)/(3.55) are established as print locators. Print numbering, not independently verified. Only the publisher DOI is linked. Langtangen (74)–(75) remains the independently checked algebraic comparator.
 
 ### 4.1 Library reconciliation
 
@@ -363,7 +365,7 @@ The reference keys and citation scope are retained from M07. External works are 
 - **[A3]** H. P. Langtangen, *Finite Difference Computing for Oscillatory Phenomena*, section “A centered scheme for linear damping”, equations (74)–(75): https://hplgit.github.io/fdm-book/doc/pub/vib/html/._vib003.html . With unit mass and tick, linear damping coefficient 2*lambda, restoring term k*x and zero excitation, the equations give the RMA scalar recurrence. Algebraic comparison only.
 - **[A4]** M. Baştuğ, M. Petreczky, R. Wisniewski, J. Leth, *Reachability and observability reduction for linear switched systems with constrained switching*, Automatica 74, 162–170 (2016), https://doi.org/10.1016/j.automatica.2016.08.002 . Related arXiv manuscript has a different title, *Model Reduction of Linear Switched Systems by Restricting Discrete Dynamics*, https://arxiv.org/abs/1409.1444 . Comparison for mode/edge-constrained invariant query spaces.
 - **[A5]** Standard exact arithmetic loop counting and dense matrix multiplication; counts in C15 follow directly from the explicit kernels, not a cited performance bound. Integer payload convention is a declared finite definition.
-- **[A6]** Stefan Bilbao, *Numerical Sound Synthesis: Finite Difference Schemes and Simulation in Musical Acoustics*, Wiley (2009), chapter 3, sec. 3.2.6, eq. (3.22), pp. 53–54; sec. 3.5.2, eqs. (3.51), (3.54), (3.55), pp. 64–65. <https://doi.org/10.1002/9780470749012>. Known centered discrete energy and loss balance; positivity domain. Compare only; no physical oscillator or continuum axiom is imported.
+- **[A6]** Stefan Bilbao, *Numerical Sound Synthesis: Finite Difference Schemes and Simulation in Musical Acoustics*, Wiley (2009), chapter 3, sections on the centered scheme with loss and its discrete energy balance and positivity. <https://doi.org/10.1002/9780470749012>. Print numbering, not independently verified. Comparator only; no physical oscillator or continuum axiom is imported.
 - **[R1]** Standard companion-matrix recurrence representation; e.g. Charles M. Fiduccia, *An Efficient Formula for Linear Recurrences*, SIAM Journal on Computing 14(1), 106–112 (1985), https://doi.org/10.1137/0214007 ; University of Puget Sound, *Linear Recurrence Relations*, https://linear.pugetsound.edu/scla/html/section-recurrence-relations.html . Elementary powers and monomial matrices.
 - **[W1]** S. Kiefer, *Notes on Equivalence and Minimization of Weighted Automata* (2020), https://arxiv.org/abs/2009.01217 ; S. Kiefer, A. S. Murawski, J. Ouaknine, B. Wachter and J. Worrell, *On the Complexity of Equivalence and Minimisation for Q-weighted Automata*, Logical Methods in Computer Science 9(1), article 8 (2013), https://doi.org/10.2168/LMCS-9(1:8)2013 . Compare finite span exploration and rank minimality.
 - **[L1]** Custodian Lean 4.36.0 / Mathlib v4.36.0 results; public documentation for Hermitian congruence https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html and rank porting index https://leanprover-community.github.io/mathlib-port-status/file/data/matrix/rank . Library names reported by checker are version-specific.
@@ -383,8 +385,8 @@ The reference keys and citation scope are retained from M07. External works are 
 | Implementation | The Coq mathematical constructor is accepted; Python interpreter correctness is not proved. The full adaptive certificate, C14 combined-query/adaptive integration and a unified v1.0 reproduction entrypoint remain integration requirements. |
 | M05–M06 | 19/19 groups EXACT; actual saturation output satisfies the proved provenance and certificate conditions needed by C14.7. C14.9 is accepted on its abstract interface; concrete instantiation is not asserted. Independent supplemental Python rerun has not been reported. Counts are descriptive under the declared conventions, and finite diagnostics are not theorems. |
 | Registry | Duplicate resolution and registration remain release requirements. Internal RMA parents remain registration PROPOSAL even where their proof tier is Th_coqc. |
-| Release | Release candidate; acceptance HOLD. The integrated formal build, Python tests, coverage, Ruff, citation validation and leak checks are reported complete. Integrated REUSE measurement, release manifest, remaining A4 reproduction and lineage checks, and author release decision remain required. |
-| Integration build | v1.0-rc, custodian MEASURED: four formal branches merged without .v or STATEMENTS conflicts; Coq 124/124 Closed (59 + 9 + 27 + 29), 0 errors, 0 warnings; MathComp 71/71 Closed; Lean lake build OK, 20 theorems with the standard three axioms only, no sorryAx; pytest 86 passed, 100% statement coverage; Ruff and cffconvert pass; leak checks clean. Integrated REUSE: measurement in progress. |
+| Release | Release candidate; acceptance HOLD. The integrated formal build, Python tests, coverage, Ruff, citation validation and leak checks are reported complete. Integrated REUSE lint is compliant. The independent A4 audit reproduced every paper number and confirmed formal fidelity; bookkeeping reconciliation, final manifest and author release decision remain required. |
+| Integration build | v1.0-rc, custodian MEASURED: four formal branches merged without .v or STATEMENTS conflicts; Coq 124/124 Closed (59 + 9 + 27 + 29), 0 errors, 0 warnings; MathComp 71/71 Closed; Lean lake build OK, 20 theorems with the standard three axioms only, no sorryAx; pytest 86 passed, 100% statement coverage; Ruff and cffconvert pass; leak checks clean. Integrated REUSE lint: compliant. |
 
 The work begins from declared finite retained differences and representations, not from an externally imposed physical ontology. The unit-mass normalization, zero source, supplied coefficients, sign classifier, finite mode machine, allowed edge list, observations and comparison workload are declared choices. Changing any of them requires checking the appropriate certificate. Generalized inverses need not be orthogonal. The reduced representation does not delete the universal Tape. Neither minimum linear query dimension nor exact reconstruction implies a minimum number of nonlinear observations, minimum bit storage, a particular physical agency, or a global physical conservation law.
 
@@ -467,16 +469,16 @@ The custodian reports the following measured integrated v1.0-rc results. The fou
 
 | Integrated check | Custodian result |
 |---|---|
-| Coq 8.20.1 | 124/124 Closed (59 + 9 + 27 + 29); 0 errors, 0 warnings |
+| Coq 8.20.1 | 124/124 Closed (59 + 9 + 27 + 29); 0 errors, 0 warnings; coqchk reports no axioms |
 | MathComp / Rocq | 71/71 Closed |
 | Lean / Mathlib | lake build OK; 20 theorems with the standard three axioms only (`propext`, `Classical.choice`, `Quot.sound`); no `sorryAx` |
 | Python | pytest 86 passed; 100% statement coverage |
 | Ruff | PASS |
 | cffconvert | PASS |
 | Leak checks | Clean |
-| Integrated REUSE lint | Measurement in progress |
+| Integrated REUSE lint | Compliant |
 
-The maker has not rerun the merged build. The reported checks satisfy their respective measured gates; they do not imply that the integrated manifest, one-command reproduction of all supplemental diagnostics, minimum Python-version check, remaining executable interface integration or registry reconciliation has been completed. Preserve the integrated logs and the immutable release reference in the final manifest. A failed run remains in the evidence history. Author release decision and remaining A4 gates are required; acceptance remains HOLD.
+The maker has not rerun the merged build. The reported checks satisfy their respective measured gates; they do not imply that the integrated manifest, one-command reproduction of all supplemental diagnostics, minimum Python-version check, remaining executable interface integration or registry reconciliation has been completed. Preserve the integrated logs and the immutable release reference in the final manifest. A failed run remains in the evidence history. The independent A4 audit reports 25/25 sampled theorems EXACT with quoted carriers, seven compiling vacuity witnesses, coqchk with no axioms, reproduction of every number in this paper, byte-identical frozen statement files and retirement of all eight historical root-weld parent citations. Acceptance remains HOLD for bookkeeping reconciliation, final manifest and author decision. No release authorization is inferred.
 
 ## Appendix A — Accepted Coq declaration index
 
@@ -514,7 +516,7 @@ Each row is transcribed from the independent checker report named in section 6.2
 | C6.2 | `rma_c6_2_linear_decode` | `main` | `RMA_M04_Readout.v` | Th_coqc |
 | C6.3 | `rma_c6_3_coefficient_witness` | `main` | `RMA_M04_Readout.v` | Th_coqc |
 | C6.4 | `rma_c6_4_minimum_dimension` | `main` | `RMA_M04_Readout.v` | Th_coqc |
-| C6.4 auxiliary | `rma_c6_4_aux_rank_bound` | `main` | `RMA_M00_Rank.v` | Th_coqc |
+| C6.4 auxiliary | `rma_c6_4_aux_rank_bound` | `main` | `RMA_M04_Readout.v` | Th_coqc |
 | C6.5 | `rma_c6_5_finite_seed_minimum` | `main` | `RMA_M04_Readout.v` | Th_coqc |
 | C7.1 | `rma_c7_1_two_tick` | `main` | `RMA_M05_Rotation.v` | Th_coqc |
 | C7.2 | `rma_c7_2_prefix_parity` | `main` | `RMA_M05_Rotation.v` | Th_coqc |
@@ -564,7 +566,6 @@ Each row is transcribed from the independent checker report named in section 6.2
 | C10.5g | `rma_c10_5g_decision` | `c10-5-check` | `RMA_C105.v` | Th_coqc |
 | C10.5h | `rma_c10_5h_empty_image` | `c10-5-check` | `RMA_C105.v` | Th_coqc |
 | C10.5i | `rma_c10_5i_fixture` | `c10-5-check` | `RMA_C105.v` | Th_coqc |
-
 | C14.1 | `rma_c14_1_lift_transfer` | `m05-m06-check` | `RMA_M05.v` | Th_coqc |
 | C14.2 | `rma_c14_2_edge_intertwine` | `m05-m06-check` | `RMA_M05.v` | Th_coqc |
 | C14.3 | `rma_c14_3_path_closure` | `m05-m06-check` | `RMA_M05.v` | Th_coqc |
