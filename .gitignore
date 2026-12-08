@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
+# SPDX-License-Identifier: MIT
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.audit/
+.env
+.env.*
+*.pem
+*.key
+secrets/
+local/
+private_data/
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+.lia.cache
+.nia.cache
+__pycache__
+.venv
+*.egg-info
+.coverage

@@ -1,0 +1,19 @@
+SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
+SPDX-License-Identifier: CC-BY-4.0
+
+rma — licensing notice
+
+Copyright (c) 2026 Yaoharee Lahtee.
+
+Source code, tests, scripts and software configuration: MIT.
+See LICENSES/MIT.txt.
+
+Research manuscripts and documentation: CC-BY-4.0.
+See LICENSES/CC-BY-4.0.txt.
+
+The immutable historical statement contract retains its original SPDX marker.
+The current documentation license supersedes that historical marker, as
+recorded in REUSE.toml and docs/STATEMENTS_ERRATA.md.
+
+Repository visibility remains PRIVATE until separately authorized.
+This does not alter the terms of either license.

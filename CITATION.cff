@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
+# SPDX-License-Identifier: MIT
+cff-version: 1.2.0
+message: "Please cite rma using the following metadata."
+title: "rma: Retained Matrix Algebra"
+type: software
+authors:
+  - family-names: Lahtee
+    given-names: Yaoharee
+version: "0.3.1"
+repository-code: "https://github.com/morrocwi/rma"
+license: MIT
+abstract: >
+  Finite rational representation of retained dynamics,
+  ordered record composition and sufficient readout.
+keywords:
+  - retained dynamics
+  - matrix algebra
+  - exact rational arithmetic
+  - ordered records
+  - readout sufficiency

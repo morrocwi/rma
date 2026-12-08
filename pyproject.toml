@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
+# SPDX-License-Identifier: MIT
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rma"
+version = "0.3.1"
+description = "Finite algebra of retained dynamics"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Yaoharee Lahtee"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "coverage>=7", "ruff>=0.11", "reuse>=5", "cffconvert==2.0.0"]
+
+[project.urls]
+Repository = "https://github.com/morrocwi/rma"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.coverage.run]
+source = ["rma"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true

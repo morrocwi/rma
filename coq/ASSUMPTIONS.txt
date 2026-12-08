@@ -1,0 +1,118 @@
+Constant RMA.RMA_M01_Scalar.rma_c9_1_scalar_residual
+Closed under the global context
+Constant RMA.RMA_M01_Scalar.rma_c9_2_scalar_unique
+Closed under the global context
+Constant RMA.RMA_M01_Scalar.rma_c9_3_quadratic_append
+Closed under the global context
+Constant RMA.RMA_M01_Scalar.rma_c9_4_tape_balance
+Closed under the global context
+Constant RMA.RMA_M01_Scalar.rma_c9_5_matrix_balance
+Closed under the global context
+Constant RMA.RMA_M01_Scalar.rma_c9_6_positive_metric
+Closed under the global context
+Constant RMA.RMA_M01_Scalar.rma_c9_7_scalar_inverse
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c1_1_compose_run
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c1_2_assoc
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c1_3_identity
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c1_4_append_noninverse
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c1_5_word_fold
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c1_6_symmetry
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c2_1_equivalence_chain
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c2_2_aggregate_compose
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c2_3_congruence
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c2_4_form_witness
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c2_5_operator_witness
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c2_6_strictness
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c3_1_coordinate_action
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c3_2_coordinate_compose
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c3_3_coordinate_roundtrip
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c4_1_fixed_ledger
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c4_2_endpoint_aggregate
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c4_3_variable_ledger
+Closed under the global context
+Constant RMA.RMA_M02_Compose.rma_c4_4_evaluated_ledger
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c10_1_replay
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c10_2_tape_prefix
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c10_3_execution_append
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c10_4_history_sensitive
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c12_1_quotient_step
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c12_2_quotient_horizon
+Closed under the global context
+Constant RMA.RMA_M03_Adaptive.rma_c12_3_quotient_refusal
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_1_residual_certificate
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_2_quadratic_decoder
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_3_finite_necessity
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_4_noncollapse_witness
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_5_ordered_decoder
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_6_endpoint_decoder
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c5_7_row_factor
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c6_1_quadratic_lift
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c6_2_linear_decode
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c6_3_coefficient_witness
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c6_4_aux_rank_bound
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c6_4_minimum_dimension
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c6_5_finite_seed_minimum
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c11_1_collision_aggregate
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c11_2_collision_order
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c11_3_collision_decoder
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c13_1_append_admission
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c13_2_ordered_replay
+Closed under the global context
+Constant RMA.RMA_M04_Readout.rma_c13_3_append_refusal
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c7_1_two_tick
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c7_2_prefix_parity
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c7_3_diagonal_history
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c7_4_two_queries
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c7_5_parity_rank
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c7_6_mixed_rank_witness
+Closed under the global context
+Constant RMA.RMA_M05_Rotation.rma_c8_6_rotation_fixtures
+Closed under the global context
