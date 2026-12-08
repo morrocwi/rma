@@ -140,9 +140,9 @@ hold initially and after every append. The mode is not inferred from
 physical access. The entire Tape remains retained, even when the
 selector uses only the mode as working information.
 
-Parent: weld/M.01.v1 (transition interface only); EQ-015/M.02.v1;
-IDM:FOLD (IDM axiom, not yet in Toledo).
-Specific mode/branch construction: none in Toledo.
+Parent: none in Toledo for the finite mode/branch construction.
+IDM:FOLD (IDM axiom, not yet in Toledo); weld/M.03.v1
+(question-relative finite-horizon readout scope only).
 Tier: Definition.
 
 ### D105.3 — Projection and section
@@ -395,7 +395,9 @@ a pair from Pair(j0) witnesses unequal quadratic observations at h.
 All pairs have identical q_work and identical prior Tape.
 Consequently no deterministic reduced successor/append/observation
 rule receiving only the retained triple and same context can satisfy
-the respective required equality on both witness inputs.
+the respective required equality on both witness inputs. Here a
+deterministic reduced rule is a function respecting rational equality
+of the retained vector, with the same mode, ordered Tape and context.
 
 Proof sketch:
 1. SEC implies P*N=0, so P*w_j0=0 for each column.
@@ -436,6 +438,9 @@ index lists, not an unbounded search:
             if QUAD(a,i) fails: return Residual("quadratic",a,i)
     return Admitted(Abar,Hbar,Cbar,Kbar,delta,beta,m0)
 
+Loop order is SEC first; then k in ascending order, SUCC(k) before
+APP(k,i) with i ascending; then a in ascending order, LIN(a) before
+QUAD(a,i) with i ascending. Return at the first failed equality.
 In each matrix equality scan use row-major order on its explicit shape.
 On residual failure a nonzero entry can be retained as an additional
 certificate; no division or tolerance is used. InvalidSection is a
@@ -555,7 +560,13 @@ final projected state is (1,-1), final mode is 0 and final Tape is
 mathematical state reduction remains sufficient.
 
 Statement C:
-Modify one object at a time, retaining the rest of Statement A:
+Modify one object at a time, retaining the rest of Statement A.
+Each modified family, including the off-diagonal append alternative
+below, still satisfies the carrier conditions of D105.1-D105.4:
+finite shapes, rational entries, symmetric quadratic forms, valid
+mode and context tables, and the supplied section certificate.
+The admission residual equalities in D105.5 are the tests under
+examination, not additional carrier conditions. The modifications are:
 
     successor: A_0[0,2]=1 instead of 0
     append: H_0=[diag(0,0,1)] instead of [O_(3,3)]
