@@ -30,6 +30,14 @@ Constant RMA.RMA_M05.rma_c14_8_seed_identification
 Closed under the global context
 Constant RMA.RMA_M05.rma_c14_9_adaptive_replay
 Closed under the global context
+Constant RMA.RMA_M05_Sat.rma_c14_5_saturation
+Closed under the global context
+Constant RMA.RMA_M05_Sat.rma_c14_6A_provenance
+Closed under the global context
+Constant RMA.RMA_M05_Sat.rma_c14_6C_degenerate
+Closed under the global context
+Constant RMA.RMA_M05_Sat.rma_c14_7_on_output
+Closed under the global context
 Constant RMA.RMA_M06.rma_c15_1_primitive_counts
 Closed under the global context
 Constant RMA.RMA_M06.rma_c15_2_direct_counts
