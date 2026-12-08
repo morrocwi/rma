@@ -38,8 +38,12 @@ are recorded in [STATEMENTS_ERRATA.md](STATEMENTS_ERRATA.md). Formal tiers
 follow the [custodian report](FORMAL_ACCEPTANCE.md): 57/57 EXACT groups are Th_coqc; C6.6 and C10.5 remain OPEN. C8 is finite_diagnostic.
 Local dependencies and all registry admissions remain PROPOSAL until registered.
 
-The root lineage is Retained Difference, graph Laplacian, and the context
-sensitive finite transition (`weld/M.01.v1`). A candidate representation
+The foundational vocabulary is Retained Difference, graph Laplacian,
+and the finite transition interface. `L_R/M.20.v1`, `L_R/M.21.v1` and
+`L_R/M.22.v1` establish the stated Laplacian symmetry, zero row sum and
+constant-vector kernel properties, respectively; they do not derive the
+RMA step. `EQ-015/M.02.v1` records the root transition interface only.
+A candidate representation
 must commute with the source successor and preserve required readouts
 (`weld/M.02.v1`). Equivalence is relative to declared questions and finite
 horizon (`weld/M.03.v1`); distinguishing required future results cannot be
@@ -134,7 +138,7 @@ coordinate substitution, not a claimed physical gauge symmetry.
 
 ## 5. Restricted scalar Reader realization (C9)
 
-Tier: Th_coqc (custodian report; restricted statements only). Parents: weld/M.01.v1, MQ08-stepper/P.01.v1,
+Tier: Th_coqc (custodian report; restricted statements only). Parents: IFP ME v2.6, page 3 (declared Reader realization),
 EQ-009/E.01.v1, IDM:READOUT / IDM:FOLD / IDM:DECISION (IDM axioms, not yet in Toledo). Specific scalar realization: none in Toledo.
 
 With unit normalized mass, zero external source, supplied k and lambda,
@@ -263,7 +267,7 @@ It does not classify arbitrary IFP rotation or number-theoretic objects.
 
 ## 10. History-sensitive execution (C10)
 
-Tier: Th_coqc (custodian report; restricted statements only). Parents: weld/M.01.v1, weld/M.02.v1, EQ-009/E.01.v1,
+Tier: Th_coqc (custodian report; restricted statements only). Parents: weld/M.02.v1, EQ-009/E.01.v1,
 weld/E.06.v1, IDM:FOLD (IDM axiom, not yet in Toledo).
 
 For a finite context list, a supplied deterministic selector takes the active
