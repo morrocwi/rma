@@ -14,11 +14,11 @@ as a transcription correction, not a change of proposition.
 
 | ID | Old | New (proposed or metadata only) | Reason | Class |
 |---|---|---|---|---|
-| Header | Version 0.1.0; LicenseRef-Research | Current package 0.3.0; docs CC-BY-4.0 | Historical contract frozen; current license and version apply to the handoff. REUSE override records current license without editing the source. | metadata |
+| Header | Version 0.1.0; LicenseRef-Research | Current package 0.3.0; docs CC-BY-4.0 | Historical contract frozen; current license and version apply to the handoff. REUSE override records current license without editing the source. | status |
 | C5.2 | Equivalently, the finite matrix certificate is | Under the stated hypotheses, the finite matrix certificate also holds; equality for every seed in Seeds(d) is equivalent to matrix equality | Equality at one supplied seed alone does not imply matrix equality. Both original conclusions follow from the stated hypotheses. | wording |
 | C6.6 / O02 / O03 | Extension must expose R and J; section construction pending | Python now returns checked W,B,L,R,J and constructs D=J*R with PDP=P | Implementation supplied; universal correctness/termination and minimality remain formal obligations. | status |
 | C8.6 | Check RMA-C7.1 | Frozen runner checks the two-tick equality; `test_c7_1` additionally checks the fourth-power and special cases | Do not expand the old frozen count retroactively. | wording |
-| C8.8 | 17 pytest tests; 275/275 statements | Historical Part 2 result retained; current maker rerun 86 tests, 435/435 statements | Separate execution records, not amendments to the freeze. | status |
+| C8.8 | 17 pytest tests; 275/275 statements | Historical Part 2 result retained; historical maker baseline rerun 86 tests, 435/435 statements | Separate execution records, not amendments to the freeze. | status |
 | C12–C13 | Not included in the current Part 2 package | `FiniteSystem`, `admit` and their indexed tests now implement the finite-table checks | Current package evidence only. | status |
 | Parents | Some parent fields include RMA-C identifiers | Those identifiers are local dependencies, not registered Toledo parents | Canonical lineage remains distinct from local dependencies. | lineage |
 | Section 1 / C7 | EQ-001/P.11.v1 supplies conditional orientation structure | It is an existing complexification-gate entry, untagged/unverified; no formal status inherited | Registry existence is not proof status. | lineage |
@@ -48,13 +48,13 @@ are edited in this handoff.
 
 | ID | Old | New | Reason | Class |
 |---|---|---|---|---|
-| C4.3 | Local hypothesis starts "For each i=1,...,n" | Explicit local hypothesis n>=1, then the same local ledger identity | Clarification only. The custodian confirmed C4.3 EXACT because the frozen common C4 carrier already declares n>=1. Restating it locally avoids an out-of-context reading. No formula or domain changes. | hypothesis |
+| C4.3 | Local hypothesis starts "For each i=1,...,n" | Explicit local hypothesis n>=1, then the same local ledger identity | Clarification only. The custodian confirmed C4.3 EXACT because the frozen common C4 carrier already declares n>=1. Restating it locally avoids an out-of-context reading. No formula or domain changes.  Proposition changed: no; n>=1 was already in the common C4 carrier. | hypothesis |
 | C8.7 | Counts only: 1 + 27 + 2 + 2 | Explicit ordered words, 9 seeds per word, exact output table, two projection inputs and boolean outcomes, two adaptive inputs and complete expected outputs in corrected C8.7 | ILL-POSED fixture description; clarify existing frozen cases, no retroactive count changes. | wording |
 | C8.6 | Check RMA-C7.1 | Frozen check is the two-tick equality on the three declared damping values; other conclusions checked separately | Preserve the original finite runner scope. | wording |
-| C7.1 | q tied to restricted lambda for both identities | A(q)^2=-q*I_2 and A(q)^4=q^2*I_2 for every supplied q in Q; retain scalar-domain hypotheses for the lambda special cases | Stronger exact algebraic result reported by checker; no expansion of physical admissibility. | hypothesis |
+| C7.1 | q tied to restricted lambda for both identities | A(q)^2=-q*I_2 and A(q)^4=q^2*I_2 for every supplied q in Q; retain scalar-domain hypotheses for the lambda special cases | Stronger exact algebraic result reported by checker; no expansion of physical admissibility.  Proposition changed: yes, in the corrected contract only. Old: q=(1-lambda)/(1+lambda) on the C7 domain. New: the two matrix-power identities hold for every rational q; special cases keep their original scalar hypotheses. | hypothesis |
 | C7.5 | Rank machinery pending; rank equals parity count | Rank equals parity count, with rank defined as smallest dimension through which W factors; remove pending-rank note | Full proof reported. | status |
 | C7.6 | Statement C conditional on rank bridge | rank(W)=3; remove conditional note; give explicit inverse V for exact witness | Full proof via explicit inverse reported. | status |
-| IDM parent labels | IDM A1 READOUT, IDM A2 FOLD, IDM A3 DECISION as parent labels | IDM:READOUT, IDM:FOLD, IDM:DECISION, each marked IDM axiom, not yet in Toledo | These are not Toledo registry codes. | Class |
+| IDM parent labels | IDM A1 READOUT, IDM A2 FOLD, IDM A3 DECISION as parent labels | IDM:READOUT, IDM:FOLD, IDM:DECISION, each marked IDM axiom, not yet in Toledo | These are not Toledo registry codes. | lineage |
 | C7.1, C7.2, O05 and source boundary | EQ-001/P.11.v1 as parent | Unverified, tier untagged, historical background only; derivation uses local C9/C7.1 and finite FOLD | No inherited proof status or unverified derivational premise. | lineage |
 | Internal RMA parents | Local RMA IDs in parent fields | Local dependencies only; registry admission PROPOSAL, even for Th_coqc results | Formal acceptance is not Toledo registration. | lineage |
 | Formal tiers | PROPOSAL across the inventory | 57/57 EXACT groups: Th_coqc per custodian; C6.6 and C10.5 OPEN; C8.1-C8.8 finite_diagnostic | 59 compiled declarations reported; no C8 execution row promoted to Th_coqc. | status |
@@ -71,7 +71,7 @@ claimed or accepted. The maker does not assign unreported theorem names.
 
 | ID | Old | New | Reason | Class |
 |---|---|---|---|---|
-| Historical footer | SRC/RSN/EVAL/Simulation footer at end of STATEMENTS.md | Moved verbatim to STATEMENTS_PROVENANCE.md | Metadata relocation already applied in v0.3.1; explicitly logged now. No mathematical statement change. | metadata |
+| Historical footer | SRC/RSN/EVAL/Simulation footer at end of STATEMENTS.md | Moved verbatim to STATEMENTS_PROVENANCE.md | Metadata relocation already applied in v0.3.1; explicitly logged now. No mathematical statement change. | wording |
 | D105.2 | Prior transition parent `weld/M.01.v1` (RETIRED; prohibited as an active parent) plus EQ-015/M.02.v1 and IDM:FOLD | none in Toledo for finite mode/branch construction; IDM:FOLD (named IDM axiom); weld/M.03.v1 for question-relative finite-horizon scope only | Custodian verified BORROWED-LOADBEARING status of the retired parent and SPLIT-IMPORT-COQ-LINK action. Mode and branch tables are declared finite definitions, not derived from that parent. | lineage |
 | C10.5f | deterministic reduced rule | A function respecting rational equality of the retained vector, with the same mode, ordered Tape and context | Clarification of extensionality; no change to accepted rational statement. | wording |
 | C10.5g | Nested finite loops as displayed | SEC first; ascending branches, SUCC then ascending APP; ascending modes, LIN then ascending QUAD; row-major matrix scan; stop at first failure | Clarification of existing pseudocode order; unchanged bound and test predicates. | wording |
@@ -79,10 +79,7 @@ claimed or accepted. The maker does not assign unreported theorem names.
 | C10.5a-i | PROPOSAL in original delivery | Th_coqc per custodian; registry admission PROPOSAL | Independent formal acceptance of nine restricted groups; no transfer to full IFP. | status |
 | C10.5 / O-IFP-BRIDGE | OPEN | OPEN | Full source carrier, autonomous generation and commuting/readout lemma remain unresolved. | status |
 
-The file STATEMENTS_C10_5_RECONCILED.md applies the D105.2 lineage fix
-and three clarifications only. Its original proposal-tier labels remain
-historical in the statement text; use this acceptance record for current
-formal status. The accepted source STATEMENTS_C10_5.md is preserved.
+The repository file docs/STATEMENTS_C10_5.md contains the accepted D105.2 lineage fix and three clarifications only. Its proposal-tier labels are historical; use this acceptance record for current formal status.
 
 ## Active baseline lineage cleanup before v1.0
 
@@ -127,7 +124,7 @@ verification is implied. Preserve the original STATEMENTS_C6_6.md.
 |---|---|---|---|---|
 | C6.6l | shape errors refuse admission before elimination | the validator returns false on a shape mismatch | Clarification of validator rather than Python exception layer. | wording |
 | C6.6b | dependency wording in the pivot/termination statement | for the supplied fixed shape p,n, the result depends only on the p x (n+1) entries of [A\|t] | Clarification of finite input dependence, unchanged truth. | wording |
-| Section 17 | proposed group-level proof identifier targets | replace with actual split compiled names, including rma_c6_6g_bounds_a as reported; remaining split names require the custodian inventory | Do not invent declaration names; maintain exact group-to-declaration correspondence. | metadata |
+| Section 17 | proposed group-level proof identifier targets | replace with actual split compiled names, including rma_c6_6g_bounds_a as reported; remaining split names require the custodian inventory | Do not invent declaration names; maintain exact group-to-declaration correspondence. | wording |
 | Section 15 | Actual maker execution (RELAYED until custodian rerun) | Custodian independently reproduced: 591 solved, 270 refused, 1621 basis/section cases, including 15 zero-rank | Evidence update; no change to frozen fixtures. | status |
 | C6.6a-l | PROPOSAL | Th_coqc per custodian; registry status PROPOSAL | 12/12 EXACT, 27 Closed. | status |
 
@@ -150,16 +147,16 @@ custodian measured report and branch reports `mathcomp-crosscheck:coq_mathcomp/M
 |---|---|---|---|---|
 | Frozen STATEMENTS.md lines 53–54 (source boundary) | The parent weld/M.01.v1 licenses the root transition lineage, not the particular scalar coefficients. | RETIRED citation; none in Toledo for the restricted construction. Retained difference is motivation, and the declared Reader realization is sourced from IFP ME v2.6 page 3. | Custodian contamination finding BORROWED-LOADBEARING; no active derivational use. Historical text remains frozen. | lineage |
 | Frozen STATEMENTS.md line 245 (D04) | Parent: weld/M.01.v1; EQ-009/E.01.v1. | RETIRED citation; EQ-009/E.01.v1 for ordered append semantics only; none in Toledo for the finite operator construction. | Same lineage finding; no change to the operator definition. Historical text remains frozen. | lineage |
-| C14.9 | Mode advance on ordered append values | The mode advance respects rational equality of the ordered append list: for the same starting mode, equal-length lists with entrywise equal rational values produce the same next mode. The C10.5 sign advance has this property. | Clarification of D01 equality. Accepted abstract interface, not yet a concrete RMA_C105 table instantiation. | hypothesis |
-| C15.4 | Rotation word with k=2 and 0<=lambda_i<1; mixed word in C9 domain | Rotation word in the C9 domain with k=2 at every step; mixed word in C9 domain. No independent additional damping condition. | Matches actual compiled rotdom = k=2 and c9dom. Nonzero 1+lambda suffices for the rotation algebra, but the accepted theorem uses c9dom; no unverified broader theorem is claimed. | hypothesis |
-| C6.6 Section 17 | Remaining split names pending | Actual 27 declarations mapped in PAPER_v2 Appendix A and the table below. | Independent report now available. | metadata |
+| C14.9 | Mode advance on ordered append values | The mode advance respects rational equality of the ordered append list: for the same starting mode, equal-length lists with entrywise equal rational values produce the same next mode. The C10.5 sign advance has this property. | Clarification of D01 equality. Accepted abstract interface, not yet a concrete RMA_C105 table instantiation.  Proposition changed: no under D01 rational-value equality; this explicitly states the extensionality already required of the mode advance on rational lists. | hypothesis |
+| C15.4 | Rotation word with k=2 and 0<=lambda_i<1; mixed word in C9 domain | Rotation word in the C9 domain with k=2 at every step; mixed word in C9 domain. No independent additional damping condition. | Matches actual compiled rotdom = k=2 and c9dom. Nonzero 1+lambda suffices for the rotation algebra, but the accepted theorem uses c9dom; no unverified broader theorem is claimed.  Proposition changed: no on the declared carrier; k=2 and the C9 domain already entail 0<=lambda<1. The compiled domain is retained. | hypothesis |
+| C6.6 Section 17 | Remaining split names pending | Actual 27 declarations mapped in docs/PAPER.md Appendix A and the table below. | Independent report now available. | wording |
 | C10.5a-i | Restricted acceptance, reconciled wording and lineage awaiting confirmation | 9/9 EXACT, 9/9 Closed; reconciliation accepted on c10-5-check and m05-m06-check. | No theorem changes; D105.2 is the only parent change. Other edits are clarifications. | status |
 | C14.1-C14.4, C14.7-C14.12, C15.1-C15.7 | PROPOSAL | Th_coqc, 17/19 groups EXACT. | Custodian measured 25/25 Closed declarations including C14.6B, zero errors/warnings on m05-m06-check. C14.7 retains its provenance hypothesis. | status |
 | C14.6B | PROPOSAL | Th_coqc, rma_c14_6B_span. | Partial group acceptance; not closure of A or C. | status |
 | C14.5, C14.6A, C14.6C | PROPOSAL | PENDING, PROPOSAL. | D56.4 unchanged. No inference of algorithm correctness from an accepted conditional result. | status |
 | C15.7 | Frozen measurement table, formal acceptance pending | All 60 rows match count definitions, Th_coqc for the formal fixture proposition. | Separate Python execution remains finite_diagnostic; no ranking. | status |
 | MathComp cross-check | 48/57 EXACT, 62/62 Closed snapshot | 57/57 EXACT, 71/71 Closed, zero errors, Rocq 9.1.1 / MathComp 2.5.0, rat only. | Final custodian report; bridge includes rank. No additional primary Coq declarations counted. | status |
-| C7.4, C7.5, C9.3, C9.4, C9.6 | Earlier M07 E/F classifications | K (known mathematics); ordered Tape semantics remain declared RMA choices. | M07 v2 clean and custodian acceptance; no change in mathematical truth or proof tier. | metadata |
+| C7.4, C7.5, C9.3, C9.4, C9.6 | Earlier M07 E/F classifications | K (known mathematics); ordered Tape semantics remain declared RMA choices. | Earlier reconciliation and custodian acceptance; no change in mathematical truth or proof tier. | wording |
 
 All earlier retirement entries remain in force. In particular, no occurrence
 of the retired identifier in the historical contract or in an errata Old column
@@ -173,20 +170,20 @@ Branch `c6-6-check`, source `coq/RMA_C66.v`, 27/27 Closed:
 
 | ID | Actual declaration(s) | Class |
 |---|---|---|
-| C6.6a | `rma_c6_6a_row_invariant`, `rma_c6_6a_elementary` | metadata |
+| C6.6a | `rma_c6_6a_row_invariant`, `rma_c6_6a_elementary` | status |
 | C6.6b | `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds` | wording |
-| C6.6c | `rma_c6_6c_solver_success` | metadata |
-| C6.6d | `rma_c6_6d_refusal`, `rma_c6_6d_empty_rows`, `rma_c6_6d_dichotomy` | metadata |
-| C6.6e | `rma_c6_6e_greedy_invariant` | metadata |
-| C6.6f | `rma_c6_6f_constructor`, `rma_c6_6f_seed_minimum` | metadata |
-| C6.6g | `rma_c6_6g_bounds_a`, `rma_c6_6g_zero_rank_b`, `rma_c6_6g_deficient_c`, `rma_c6_6g_solver_no_rows_d`, `rma_c6_6g_solver_no_columns_d` | metadata |
-| C6.6h | `rma_c6_6h_identities`, `rma_c6_6h_section` | metadata |
-| C6.6i | `rma_c6_6i_validator_a`, `rma_c6_6i_validator_b`, `rma_c6_6i_validator_c` | metadata |
-| C6.6j | `rma_c6_6j_row_span`, `rma_c6_6j_linear_sufficient` | metadata |
-| C6.6k | `rma_c6_6k_form_constructor_a`, `rma_c6_6k_form_constructor_b` | metadata |
+| C6.6c | `rma_c6_6c_solver_success` | status |
+| C6.6d | `rma_c6_6d_refusal`, `rma_c6_6d_empty_rows`, `rma_c6_6d_dichotomy` | status |
+| C6.6e | `rma_c6_6e_greedy_invariant` | status |
+| C6.6f | `rma_c6_6f_constructor`, `rma_c6_6f_seed_minimum` | status |
+| C6.6g | `rma_c6_6g_bounds_a`, `rma_c6_6g_zero_rank_b`, `rma_c6_6g_deficient_c`, `rma_c6_6g_solver_no_rows_d`, `rma_c6_6g_solver_no_columns_d` | status |
+| C6.6h | `rma_c6_6h_identities`, `rma_c6_6h_section` | status |
+| C6.6i | `rma_c6_6i_validator_a`, `rma_c6_6i_validator_b`, `rma_c6_6i_validator_c` | status |
+| C6.6j | `rma_c6_6j_row_span`, `rma_c6_6j_linear_sufficient` | status |
+| C6.6k | `rma_c6_6k_form_constructor_a`, `rma_c6_6k_form_constructor_b` | status |
 | C6.6l | `rma_c6_6l_finite_witnesses`, `rma_c6_6l_negative_controls` | wording |
 
-Historical v2 recorded 25 M05/M06 declarations. The current 29 declarations are listed in PAPER.md Appendix A, including the four subsequently accepted declarations. Formal acceptance is
+Historical v2 recorded 25 M05/M06 declarations. The 29 M05/M06 declarations are listed in docs/PAPER.md Appendix A, including the four subsequently accepted declarations. Formal acceptance is
 not Toledo registration. O-IFP-BRIDGE remains OPEN.
 
 
@@ -235,7 +232,7 @@ repository is to be verified by the custodian. No new Toledo codes are assigned.
 
 D56.4 and every accepted statement remain unchanged. C14.9 stays accepted on
 the abstract rational-equality-respecting interface. O-IFP-BRIDGE stays OPEN.
-The paper's current theorem inventory is PAPER_v3.md Appendix A; earlier
+The paper's current theorem inventory is docs/PAPER.md Appendix A; earlier
 v3 references to pending formal conclusions and the earlier Appendix B are
 historical and superseded by this section. Formal proof acceptance remains
 separate from Toledo registration and from executable diagnostics.
@@ -248,11 +245,24 @@ The preceding records are historical; current formal scope and release evidence 
 |---|---|---|---|---|
 | CLAIM_LEDGER C6.6 | OPEN in active ledger | CLOSED: C6.6a–l, 12/12 EXACT, 27/27 Closed; 40 addenda groups linked to their actual branch and theorem names | Formal algorithm acceptance, not interpreter verification. | status |
 | RMA.md stepper lineage | MQ08-stepper/P.01.v1 unqualified | lineage only; no status inherited; untagged and not an active derivational parent | Toledo tier is untagged. | lineage |
-| PAPER Appendix A rank auxiliary | RMA_M00_Rank.v | RMA_M04_Readout.v | Custodian verified actual declaration source; theorem name unchanged. | metadata |
-| PAPER contract paths and table | delivery suffixes and interrupted table | repository paths docs/STATEMENTS_C10_5.md, docs/STATEMENTS_ERRATA.md, docs/M07_RECONCILIATION.md; contiguous appendix | Repository filenames and rendering only. | metadata |
-| Release version | v1.0 target | 1.0.0rc1, acceptance HOLD | Custodian release candidate designation. | metadata |
+| PAPER Appendix A rank auxiliary | RMA_M00_Rank.v | RMA_M04_Readout.v | Custodian verified actual declaration source; theorem name unchanged. | wording |
+| PAPER contract paths and table | delivery suffixes and interrupted table | repository paths docs/STATEMENTS_C10_5.md, docs/STATEMENTS_ERRATA.md, docs/M07_RECONCILIATION.md; contiguous appendix | Repository filenames and rendering only. | wording |
+| Release version | v1.0 target | 1.0.0rc1, acceptance HOLD | Custodian release candidate designation. | status |
 | Integrated REUSE | measurement in progress | compliant | Custodian measured integrated licensing check. | status |
-| Integrated A4 | awaiting final audit | 124/124 Coq Closed; coqchk no axioms; MathComp 71/71 Closed; Lean 20 declarations, standard three axioms only; 25/25 sampled theorem fidelity EXACT with carriers quoted; seven compiling vacuity witnesses; all paper numbers reproduced; frozen statements byte-identical, all eight retired citations covered | Independent custodian measured report. Mathematical evidence accepted; bookkeeping and author release decision remain separate. | status |
-| M07 A6 / PAPER Bilbao | specific print equation locators presented as verified | cite Bilbao 2009 chapter 3, centered scheme with loss and energy balance; print numbering, not independently verified. Langtangen (74)–(75) independently checked | Earlier maker access was searchable extracted PDF chapter text at a third-party university site, not independently verified authorized print; screenshot retrieval failed. Reviewer reports author-online-draft numbers (3.81)/(3.80). Neither numbering set is settled. Publisher DOI only. No classification or theorem changed. | metadata |
-| Historical proof inventories | earlier pending or partial entries | PAPER.md Appendix A and CLAIM_LEDGER.md give 97/97 groups and 124/124 distinct primary declarations; C14.5, C14.6A/C and C14.7 output application accepted | Supersedes the earlier pending inventory. | metadata |
+| Integrated A4 | awaiting final audit | 124/124 Coq Closed; coqchk no axioms; MathComp 71/71 Closed; Lean 20 declarations, standard three axioms only; 25/25 sampled theorem fidelity EXACT with carriers quoted; seven compiling vacuity witnesses; all paper numbers reproduced; frozen statements byte-identical, all eight retired citations covered | Independent A4 auditor measured report (relayed by custodian). Mathematical evidence accepted; bookkeeping and author release decision remain separate. | status |
+| Historical proof inventories | earlier pending or partial entries | Earlier docs/PAPER.md Appendix A and docs/CLAIM_LEDGER.md recorded 97/97 groups and 124/124 distinct primary declarations; C14.5, C14.6A/C and C14.7 output application accepted | Supersedes the earlier pending inventory. | status |
 | Release | HOLD | HOLD | Mathematical audit complete; no author release decision or final bookkeeping acceptance inferred. | status |
+
+## v6 — current re-audit and founder public-algebra ruling
+
+Historical branch and integrated counts above remain records of their respective runs. The current documents are docs/CLAIM_LEDGER.md, docs/RMA.md, docs/STATEMENTS_ERRATA.md, docs/PAPER.md and docs/M07_RECONCILIATION.md. No frozen statement is edited.
+
+| ID / location | Old | New | Reason | Class |
+|---|---|---|---|---|
+| C6.6b public theorem boundary | Existing public pivot and scan bounds did not export the full column invariant; A4 fidelity narrower | Custodian reports exported `rma_c6_6b_column_invariant` in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`; push pending. Includes the frozen processed-column invariant. | No contract change. Adds one declaration to the inventory, from 124 to 125; no extra proposition group. Integrated 125-declaration rerun not reported. | status |
+| Integrated Python suite | 86 tests, 100% statement coverage | 88 tests, 100% statement and branch coverage | Independent A4 re-audit measured. Earlier baseline counts remain historical. | status |
+| A4 fidelity | 25 sampled groups | 97/107 read directly; 96 EXACT or STRONGER, C6.6b narrower at public boundary with repair reported | Independent A4 auditor; preserve the earlier sample as historical evidence. | status |
+| Clean clone | Earlier integration evidence | make all exit 0 in 274 s; 124 Closed, coqchk no axioms; MathComp 71, Lean 20; 13 of 17 prior FAILs now PASS | Independent A4 re-audit measured before the C6.6b export push. | status |
+| C9.1–C9.7 / related mathematics | Author-specific comparator framing | K: elementary rational identity (public algebra); proved in Coq, see theorem names in docs/PAPER.md Appendix A. Tape append is RMA retention, parent EQ-009/E.01.v1. | Founder ruling; comparator credit and formal evidence remain distinct; no change to propositions or K classifications. | wording |
+| Errata class vocabulary | Mixed labels | wording, lineage, hypothesis, status only | Editorial normalization; hypothesis rows state proposition-change status explicitly. | wording |
+| Release | HOLD | HOLD | Final push, re-audit and author acceptance remain separate. | status |

@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 # Claim ledger — 1.0.0rc1
 
 Source: [corrected contract](STATEMENTS_v0.3.1.md); [frozen history](STATEMENTS.md); [errata](STATEMENTS_ERRATA.md).
-Formal evidence: [baseline custodian report](FORMAL_ACCEPTANCE.md), [paper Appendix A](PAPER.md), and independent checker reports under ../coq/. Current integrated branch: `v1.0-rc`; 97/97 complete proposition groups EXACT, 124/124 primary declarations Closed; coqchk reports no axioms. Branch pointers below are original proof branches. The historical baseline table is retained with its diagnostic provenance.
+Formal evidence: [baseline custodian report](FORMAL_ACCEPTANCE.md), [paper Appendix A](PAPER.md), and independent checker reports under ../coq/. Current integrated branch: `v1.0-rc`; 97 proposition groups; revised inventory 125 primary declarations, of which 124 were Closed in the measured clean-clone build; the additional C6.6b export awaits push and integrated verification. coqchk reports no axioms in the measured build. Branch pointers below are original proof branches. The historical baseline table is retained with its diagnostic provenance.
 Local RMA-C parents are dependencies, not Toledo codes; their registry status remains PROPOSAL until registered, even where formal tier is Th_coqc. IDM names below are axioms, not registry codes.
 
 | ID | Claim | Tier | Exact check | Fixture status | Formal status | Parents/dependencies |
@@ -42,7 +42,7 @@ Local RMA-C parents are dependencies, not Toledo codes; their registry status re
 | RMA-C6.3 | Finite completeness of coefficient identification | Th_coqc | [`test_c6_3`](../tests/test_statements.py) | PASS (maker; relayed) | EXACT; [report](FORMAL_ACCEPTANCE.md) | IDM:DECISION (IDM axiom, not yet in Toledo) |
 | RMA-C6.4 | Minimum linear query dimension certificate | Th_coqc | [`test_c6_4`](../tests/test_statements.py) | PASS (maker; relayed) | EXACT; [report](FORMAL_ACCEPTANCE.md) | IDM:READOUT (IDM axiom, not yet in Toledo) |
 | RMA-C6.5 | Minimum dimension from finite seed agreement | Th_coqc | [`test_c6_5`](../tests/test_statements.py) | PASS (maker; relayed) | EXACT; [report](FORMAL_ACCEPTANCE.md) | IDM:DECISION (IDM axiom, not yet in Toledo); weld/E.06.v1 |
-| RMA-C6.6 | Basis construction obligation (parent group; not separately counted) | Th_coqc | [`test_c6_6`](../tests/test_statements.py); C6.6a–l below | PASS; supplemental exact diagnostic independently rerun | CLOSED: 12/12 EXACT, 27/27 Closed; `c6-6-check`, [RMA_C66.v](../coq/RMA_C66.v) | IDM:DECISION (IDM axiom, not yet in Toledo) |
+| RMA-C6.6 | Basis construction obligation (parent group; not separately counted) | Th_coqc | [`test_c6_6`](../tests/test_statements.py); C6.6a–l below | PASS; supplemental exact diagnostic independently rerun | Historical branch: 12/12 EXACT, 27/27 Closed; C6.6b export repair reported in current re-audit; `c6-6-check`, [RMA_C66.v](../coq/RMA_C66.v) | IDM:DECISION (IDM axiom, not yet in Toledo) |
 | RMA-C7.1 | Two-tick rotation identity | Th_coqc | [`test_c7_1`](../tests/test_statements.py) | PASS (maker; relayed) | EXACT + stronger result; [report](FORMAL_ACCEPTANCE.md) | EQ-001/P.11.v1 (unverified background, not derivational); RMA-C9 |
 | RMA-C7.2 | Alternating prefix structure | Th_coqc | [`test_c7_2`](../tests/test_statements.py) | PASS (maker; relayed) | EXACT; [report](FORMAL_ACCEPTANCE.md) | EQ-001/P.11.v1 (unverified background, not derivational); IDM:FOLD (IDM axiom, not yet in Toledo) |
 | RMA-C7.3 | Diagonal history closure | Th_coqc | [`test_c7_3`](../tests/test_statements.py) | PASS (maker; relayed) | EXACT; [report](FORMAL_ACCEPTANCE.md) | IDM:FOLD (IDM axiom, not yet in Toledo) |
@@ -82,12 +82,12 @@ Local RMA-C parents are dependencies, not Toledo codes; their registry status re
 
 ## Accepted addenda — 40 proposition groups
 
-All rows: Th_coqc, EXACT, Closed per custodian, with registry admission separate. These are mathematical statements, not claims of Python interpreter verification. The combined C14.6 row covers A/B/C; C14.7 includes the output application without counting it as an extra group. The source links resolve on integrated branch `v1.0-rc`; the branch column preserves independent proof provenance.
+Rows record the prior branch-level Th_coqc acceptance, with the C6.6b public-boundary fidelity repair explicitly qualified below; registry admission remains separate. These are mathematical statements, not claims of Python interpreter verification. The combined C14.6 row covers A/B/C; C14.7 includes the output application without counting it as an extra group. The source links resolve on integrated branch `v1.0-rc`; the branch column preserves independent proof provenance.
 
 | ID | Claim | Tier | Formal status | Original branch | Source / declaration(s) |
 |---|---|---|---|---|---|
 | RMA-C6.6a | Elementary row-operation invariant | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6a_row_invariant`, `rma_c6_6a_elementary` |
-| RMA-C6.6b | Pivot invariant and finite termination | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds` |
+| RMA-C6.6b | Pivot invariant and finite termination | Th_coqc (existing declarations); export reported | A4 narrower public boundary; repair reported, push pending | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds`; additional `rma_c6_6b_column_invariant` (`v1.0-rc`, push pending) |
 | RMA-C6.6c | Successful elimination is sound and complete | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6c_solver_success` |
 | RMA-C6.6d | Refusal is a constructive inconsistency certificate | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6d_refusal`, `rma_c6_6d_empty_rows`, `rma_c6_6d_dichotomy` |
 | RMA-C6.6e | Greedy basis selection preserves span and independence | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6e_greedy_invariant` |
@@ -134,8 +134,8 @@ All rows: Th_coqc, EXACT, Closed per custodian, with registry admission separate
 | C8 frozen cases | `python -m rma.check` | 1807 | v0.3.0 PASS, custodian reported; current archive rerun required |
 | Optimized equivalence | `python scripts/reproduce.py` | identical output | v0.3.0 PASS |
 | All indexed fixture rows | `python scripts/reproduce.py` | 66 PASS; C10.5 NOT RUN | v0.3.0 PASS |
-| Full pytest suite | `python -m pytest -q` | 86 passed | v0.3.0 PASS |
-| Package statement coverage | `coverage run -m pytest -q`; `coverage report --fail-under=100` | 435/435 | v0.3.0 PASS |
+| Full pytest suite | `python -m pytest -q` | 86 passed (historical maker baseline) | historical baseline PASS; integrated re-audit: 88 passed |
+| Package statement coverage | `coverage run -m pytest -q`; `coverage report --fail-under=100` | 435/435 (historical baseline) | integrated re-audit: 100% statement and branch coverage |
 | Previous expanded coverage run | prior maker execution | 98%; retained finding | not an acceptance pass |
 | Hypothesis mutation | [`test_hypothesis_controls`](../tests/test_statements.py) and indexed negative controls | partial | pending |
 | Coq statement and assumption acceptance | [custodian report](FORMAL_ACCEPTANCE.md) | not run by maker | Historical baseline: 59 Closed; 57/57 EXACT; current pointers in PAPER.md Appendix A |
@@ -147,4 +147,12 @@ No fixture result is Th_coqc. The formal tiers are based on the independent chec
 
 ## Integrated independent A4 evidence
 
-Custodian MEASURED: 124/124 Coq Closed, coqchk no axioms; MathComp 71/71 Closed; Lean 20 declarations with standard three axioms only; 25/25 sampled theorems EXACT with carriers quoted; seven compiling vacuity witnesses; every paper number reproduced; frozen statements byte-identical and all eight historical parent citations retired. Integrated pytest 86 passed, statement coverage 100%, Ruff and cffconvert PASS, REUSE compliant, leak checks clean. These do not prove interpreter correctness or physical applicability. Overall release acceptance HOLD for bookkeeping and author decision.
+Independent A4 auditor MEASURED (earlier audit): 124/124 Coq Closed, coqchk no axioms; MathComp 71/71 Closed; Lean 20 declarations with standard three axioms only; 25/25 sampled theorems EXACT with carriers quoted; seven compiling vacuity witnesses; every paper number reproduced; frozen statements byte-identical and all eight historical parent citations retired. Earlier integrated pytest 86 passed, statement coverage 100%, Ruff and cffconvert PASS, REUSE compliant, leak checks clean. These do not prove interpreter correctness or physical applicability. Overall release acceptance HOLD for bookkeeping and author decision.
+
+### Current re-audit and C6.6b export
+
+Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; clean-clone `make all` exit 0 in 274 s; Coq 124 Closed, coqchk no axioms; MathComp 71; Lean 20; pytest 88 passed, 100% statement and branch coverage.
+
+The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, push pending). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is not yet reported.
+
+Release acceptance HOLD.

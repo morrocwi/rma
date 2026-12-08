@@ -3,14 +3,14 @@ SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# M07 — Search-first mathematical reconciliation (v4)
+# M07 — Search-first mathematical reconciliation (v5)
 
 Author: Yaoharee Lahtee
 Repository: https://github.com/morrocwi/rma
 Target: v1.0
 Date: 2026-12-08
-Status: maker reconciliation v4; registration OPEN.
-Revision: founder lineage and comparator framing retained; A4 source-access and bibliography reconciliation, 2026-12-08. Release 1.0.0rc1; registration OPEN.
+Status: maker reconciliation v5; registration OPEN.
+Revision: founder lineage and comparator framing retained; A4 bookkeeping and founder public-algebra reconciliation, 2026-12-08. Release 1.0.0rc1; registration OPEN.
 
 ## 1. Scope and evidence separation
 
@@ -44,7 +44,7 @@ Custodian evidence at this handoff:
 | C10.5a-i | 9 groups, 9 declarations | EXACT; Closed; zero errors/warnings |
 | C14-C15 | 19 groups, 29 declarations | EXACT; Closed; zero errors/warnings |
 
-These separate branch inventories give 97 accepted groups and 124 distinct primary declarations, not a merged-build count. C6.6 mathematical constructor is accepted per custodian; Python interpreter verification is not implied. Full IFP bridge remains OPEN. Baseline C8 records are finite_diagnostic; C15.7 has an accepted finite count theorem and a separate execution record. MathComp final: 57/57 baseline groups EXACT, 71/71 declarations Closed (custodian report). C14.9 is accepted on the abstract C10.5 interface.
+These historical separate branch inventories record 97 accepted groups and 124 distinct primary declarations, not a merged-build count. C6.6 mathematical constructor is accepted per custodian; Python interpreter verification is not implied. Full IFP bridge remains OPEN. Baseline C8 records are finite_diagnostic; C15.7 has an accepted finite count theorem and a separate execution record. MathComp final: 57/57 baseline groups EXACT, 71/71 declarations Closed (custodian report). C14.9 is accepted on the abstract C10.5 interface.
 
 ## 2. Classification rules
 
@@ -77,12 +77,10 @@ are cited only for the finite algebraic overlap.
 | Q2 | Shipley, *State Estimation in Discrete-Time Linear Systems with Quadratic Form Observers* (1973): https://digitalrepository.unm.edu/ece_etds/471/ ; A. Fasano, A. Germani and A. Monteriù, *Reduced-Order Quadratic Kalman-Like Filtering of Non-Gaussian Systems*, IEEE Transactions on Automatic Control 58(7), 1744–1757 (2013), https://doi.org/10.1109/TAC.2013.2246474 . Related second-Kronecker-power observable system; noise and estimation claims are not used. DOI and bibliographic metadata verified against institutional and bibliographic records; publisher full text not retrieved. |
 | G1 | R. Penrose, *A generalized inverse for matrices* (1955), Math. Proc. Cambridge Philos. Soc. 51, 406–413: https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/generalized-inverse-for-matrices/5F4516D6B9989BB6563A4B267CC7D615 ; Ben-Israel and Greville, *Generalized Inverses: Theory and Applications*, 2nd ed. (2003). Standard rank factorization and inner/reflexive generalized inverses. |
 | G2 | G. Strang, *Elimination and Factorization* (2023): https://arxiv.org/abs/2304.02659 . Standard row elimination, independent columns and row/null spaces. RMA's explicit shadow, fuel and empty-shape contracts specify its algorithm, not a different linear algebra. |
-| A1 | Standard finite discrete Lyapunov (Stein) differences and telescoping; see Kalman [A2] for linear-system context and [A3] for discrete energy context. Exact finite identity shown in section 4, the sources are comparison context, not C4 parent statements. |
+| A1 | Standard finite discrete Lyapunov (Stein) differences and telescoping; see Kalman [A2] for linear-system context. Exact finite identity shown in section 4, the sources are comparison context, not C4 parent statements. |
 | A2 | R. E. Kalman, *Mathematical Description of Linear Dynamical Systems* (1963): https://doi.org/10.1137/0301010 . Observability, controllability, irreducible realizations. RMA does not assert reachability or a minimal realization of an entire physical system. |
-| A3 | H. P. Langtangen, *Finite Difference Computing for Oscillatory Phenomena*, section “A centered scheme for linear damping”, equations (74)–(75): https://hplgit.github.io/fdm-book/doc/pub/vib/html/._vib003.html . With unit mass and tick, linear damping coefficient 2*lambda, restoring term k*x and zero excitation, the equations give the RMA scalar recurrence. Algebraic comparison only. |
 | A4 | M. Baştuğ, M. Petreczky, R. Wisniewski, J. Leth, *Reachability and observability reduction for linear switched systems with constrained switching*, Automatica 74, 162–170 (2016), https://doi.org/10.1016/j.automatica.2016.08.002 . Related arXiv manuscript has a different title, *Model Reduction of Linear Switched Systems by Restricting Discrete Dynamics*, https://arxiv.org/abs/1409.1444 . Comparison for mode/edge-constrained invariant query spaces. |
 | A5 | Standard exact arithmetic loop counting and dense matrix multiplication; counts in C15 follow directly from the explicit kernels, not a cited performance bound. Integer payload convention is a declared finite definition. |
-| A6 | Stefan Bilbao, *Numerical Sound Synthesis: Finite Difference Schemes and Simulation in Musical Acoustics*, Wiley (2009), chapter 3, sections on the centered scheme with loss and its discrete energy balance and positivity. <https://doi.org/10.1002/9780470749012>. Print numbering, not independently verified. Comparator only; no physical oscillator or continuum axiom is imported. |
 | R1 | Standard companion-matrix recurrence representation; e.g. Charles M. Fiduccia, *An Efficient Formula for Linear Recurrences*, SIAM Journal on Computing 14(1), 106–112 (1985), https://doi.org/10.1137/0214007 ; University of Puget Sound, *Linear Recurrence Relations*, https://linear.pugetsound.edu/scla/html/section-recurrence-relations.html . Elementary powers and monomial matrices. |
 | W1 | S. Kiefer, *Notes on Equivalence and Minimization of Weighted Automata* (2020), https://arxiv.org/abs/2009.01217 ; S. Kiefer, A. S. Murawski, J. Ouaknine, B. Wachter and J. Worrell, *On the Complexity of Equivalence and Minimisation for Q-weighted Automata*, Logical Methods in Computer Science 9(1), article 8 (2013), https://doi.org/10.2168/LMCS-9(1:8)2013 . Compare finite span exploration and rank minimality. |
 | L1 | Custodian Lean 4.36.0 / Mathlib v4.36.0 results; public documentation for Hermitian congruence https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html and rank porting index https://leanprover-community.github.io/mathlib-port-status/file/data/matrix/rank . Library names reported by checker are version-specific. |
@@ -184,22 +182,7 @@ replaced by its cache. The RMA retention rule comes from its own append-only lin
 
 ### 4.6 Scalar recurrence, metric and rotation
 
-The declared normalized centered update agrees algebraically with the
-centered linear-damping recurrence in A3 and A6. These correspondences
-are comparisons only. In A6, denote the book's time step by h_B to avoid
-confusing its notation k with RMA's restoring coefficient k. Choose
-h_B=1, sigma_0=lambda, omega_0^2=k and identify (u^(n+1),u^n,u^(n-1))
-with (u,x,y). The centered scheme with loss in chapter 3 corresponds to C9.1.
-The discrete energy h^n becomes
-
-    2*h^n = (x-y)^2+k*x*y = quad(G_k,(x,y)).
-
-The discrete loss identity, evaluated at the unit tick and multiplied by 2,
-gives 2*h^(n+1)-2*h^n=-lambda*(u-y)^2. Thus C9.3–C9.5 are the known
-discrete loss/energy balance and its matrix representation. RMA's
-ordered Tape append is its own retention rule, with parent `EQ-009/E.01.v1`; the known loss identity is credited as comparator algebra. The specific quadratic loss realization is not yet in Toledo. The chapter’s energy positivity condition gives h_B<2/omega_0; with the declared positive restoring
-coefficient this translates to 0<k<4. The C9.6 sum/difference identity
-is an explicit rational positivity certificate. C7.4 and C7.5 are
+C9.1–C9.7 are class K: elementary rational identity (public algebra); proved in Coq, see theorem names in the C9 rows and docs/PAPER.md Appendix A. On the declared C9 carrier, expanding the quadratic energy and subtracting its value at the successor gives the loss identity by substitution of the centered damped recurrence. Its positivity follows from the explicit rational sum-of-squares identity in C9.6. The ordered Tape append is RMA retention, with parent `EQ-009/E.01.v1`; the specific scalar loss realization is not yet in Toledo. No author-specific origin claim or external physical premise is made. C7.4 and C7.5 are
 elementary consequences of the diagonal pulled-back forms and their
 independent parity directions, not separate extensions or fixtures.
 The companion representation and its inverse are standard finite identities. For fixed G, each local H=G-A^TGA telescopes under
@@ -296,13 +279,13 @@ sections 3–4, not additional formal propositions. A dash in the library-verdic
 | RMA-C8.6 | Rotation fixtures | D | R1 | Three two-tick cases; broader rotation theorem separately accepted. | — | — |
 | RMA-C8.7 | Readout and adaptive controls | D | G1; S2 | 32 explicit readout and adaptive fixtures; corrected contract specifies inputs. | — | — |
 | RMA-C8.8 | Diagnostic outcome | D | RMA execution record | 1807 counted cases; bounded execution record. | — | — |
-| RMA-C9.1 | Scalar step residual | K | R1; A3; A6 | Centered damped recurrence solved for successor; identical normalized recurrence in Bilbao chapter 3 (print numbering, not independently verified) and independently checked Langtangen (74)–(75), with supplied parameter choices. | NOT-FOUND | — |
-| RMA-C9.2 | Unique scalar successor | K | R1 | Unique solution to a scalar linear equation with nonzero coefficient. | NOT-FOUND | — |
-| RMA-C9.3 | Quadratic append | K | Q1; A3; A6 | Nonnegative discrete loss square from the known centered energy balance (Bilbao chapter 3, centered scheme with loss), represented by a symmetric rank-one form. Appending that value follows the RMA retention lineage; the loss identity is comparator credit. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific quadratic loss not yet in Toledo. |
-| RMA-C9.4 | Scalar Tape balance | K | A1; A3; A6 | Known discrete energy balance: Bilbao chapter 3, centered scheme with loss and its energy balance, with unit tick and doubled energy. RMA records the loss in an ordered append-only Tape; this does not change the balance. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific scalar balance not yet in Toledo. |
-| RMA-C9.5 | Matrix form of scalar balance | K | Q1; A1; A6 | Polarize the known scalar discrete energy difference to obtain H=G-A^TGA. | — | — |
-| RMA-C9.6 | Positive retention metric | K | Q1; A6 | Known positivity condition in Bilbao chapter 3, discrete energy positivity condition; normalized 0<k<4, with the explicit rational sum-of-squares certificate. | EXTENDS | — |
-| RMA-C9.7 | Explicit restricted inverse | K | R1 | Explicit inverse of a two-by-two companion matrix when b nonzero. | — | — |
+| RMA-C9.1 | Scalar step residual | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_1_scalar_residual`. Centered recurrence and successor by substitution. | NOT-FOUND | — |
+| RMA-C9.2 | Unique scalar successor | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_2_scalar_unique`. Nonzero denominator gives uniqueness. | NOT-FOUND | — |
+| RMA-C9.3 | Quadratic append | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_3_quadratic_append`. Symmetric loss form and nonnegative square; ordered Tape append follows the native RMA retention rule. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific quadratic loss not yet in Toledo. |
+| RMA-C9.4 | Scalar Tape balance | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_4_tape_balance`. Exact discrete energy difference equals the loss; RMA retains the loss as an ordered record. | NOT-FOUND | `EQ-009/E.01.v1`; Direct append parent; specific scalar balance not yet in Toledo. |
+| RMA-C9.5 | Matrix form of scalar balance | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_5_matrix_balance`. Polarization gives the matrix balance. | — | — |
+| RMA-C9.6 | Positive retention metric | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_6_positive_metric`. Rational sum-of-squares positivity certificate on the declared C9 domain. | EXTENDS | — |
+| RMA-C9.7 | Explicit restricted inverse | K | Public algebra; `main:coq/RMA_M01_Scalar.v` | Elementary rational identity (public algebra); proved in Coq: `rma_c9_7_scalar_inverse`. Explicit two-by-two inverse on the declared domain. | — | — |
 | RMA-C10.1 | Executed-word replay | E | S1; S2 | Replay actual selected finite word with ordered record state; no global linearization of selector. | — | not yet in Toledo; Adaptive execution construction; inherited `EQ-009/E.01.v1` via D04 and C1.1; retired parent excluded by lineage patch. |
 | RMA-C10.2 | Tape prefix preservation | K | S1; L1 | Prefix invariant from list concatenation; append semantics, not irreversibility of all state variables. | — | — |
 | RMA-C10.3 | Finite execution composition | K | S2 | Deterministic finite execution composition with exact continuation state. | — | — |
@@ -459,7 +442,7 @@ comparison is bounded by the sources actually retrieved. M07 registry closure re
 custodian checks the active contamination ledger, verifies canonical and
 formal-source duplicates (including the two strong weld candidates), attaches
 actual accepted declaration names, and records registration or reuse.
-M05/M06 formal acceptance is complete (19/19 EXACT, 29/29 Closed, custodian report); the integrated build and independent A4 audit are reported complete for mathematical evidence (124/124 Closed, coqchk no axioms; every paper number reproduced); bookkeeping and registration remain separate gates. No Coq source is supplied or
+M05/M06 formal acceptance is complete (19/19 EXACT, 29/29 Closed, custodian report); the earlier integrated build and independent A4 audit were reported complete for mathematical evidence (124/124 Closed, coqchk no axioms; every previously audited paper number reproduced); the later C6.6b export repair is recorded in section 12; bookkeeping and registration remain separate gates. No Coq source is supplied or
 changed. No registry or repository write is performed.
 
 The next paper must retain these attributions, distinguish reported formal
@@ -470,9 +453,6 @@ acceptance from diagnostics, and preserve the separation between Toledo lineage 
 
 | Item | v1 | v2 | Basis |
 |---|---|---|---|
-| A3 | (61)–(62) | (74)–(75) | Exact equations read in the linked Langtangen chapter. |
-| A6 / C9.3–C9.4 | E | K | Bilbao 2009 chapter 3, centered scheme with loss and its energy balance; finite substitution and energy factor of two above. Print numbering, not independently verified. |
-| C9.6 | K, A3 | K, A6 | Chapter 3 discrete energy positivity condition; print numbering, not independently verified. |
 | C7.4 | E | K | Diagonal evaluation identity. |
 | C7.5 | F | K | General elementary rank classification, not a fixed instance. |
 | Q2 | institutional handle | DOI and author/journal metadata | Bibliographic records corroborate DOI; direct publisher access unavailable. |
@@ -481,5 +461,11 @@ acceptance from diagnostics, and preserve the separation between Toledo lineage 
 | R1 | author absent | Charles M. Fiduccia | SIAM author record. |
 | Registry scan | count only | named local snapshot and content digest | Actual file schema and array length checked; custodian snapshot differs. |
 
-Source access: the maker read searchable chapter text extracted from a PDF hosted on a third-party university site during the earlier search; page-image retrieval failed. An authorized 2009 print text was not independently accessible to the A4 auditor. The reviewer reports author-online-draft equation numbers (3.81)/(3.80); neither those numbers nor the previously reported (3.22)/(3.51)/(3.54)/(3.55) are established as print locators. Print numbering, not independently verified. Only the publisher DOI is linked. Langtangen (74)–(75) remains the independently checked algebraic comparator.
-The algebraic correspondence is checked by finite substitution into the independently checked Langtangen recurrence; K classifications remain unchanged. No mathematical statement, formal tier, or reported Mathlib verdict was changed.
+
+## 12. Current evidence reconciliation
+
+Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; clean-clone `make all` exit 0 in 274 s; Coq 124 Closed, coqchk no axioms; MathComp 71; Lean 20; pytest 88 passed, 100% statement and branch coverage.
+
+The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, push pending). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is not yet reported.
+
+C9.1–C9.7 retain K, with elementary public-algebra proof pointers; all 107 classifications and the native Tape lineage remain unchanged. Release acceptance HOLD.
