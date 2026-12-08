@@ -100,6 +100,24 @@ Constant RMAMC.RMA_MC_C7_C11.mc_C11_2
 Closed under the global context
 Constant RMAMC.RMA_MC_C7_C11.mc_C11_3
 Closed under the global context
+Constant RMAMC.RMA_MC_C6L.mc_C6_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C6L.mc_C6_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C6L.mc_C6_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C6L.mc_C6_5
+Closed under the global context
+Constant RMAMC.RMA_MC_C7R.mc_C7_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C7R.mc_C7_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C7R.mc_C7_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C7R.mc_C7_5
+Closed under the global context
+Constant RMAMC.RMA_MC_C76.mc_C7_6
+Closed under the global context
 Constant RMAMC.RMA_MC_Bridge.bridge_sum
 Closed under the global context
 Constant RMAMC.RMA_MC_Bridge.bridge_mmul

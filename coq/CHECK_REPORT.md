@@ -21,17 +21,17 @@ Checked: 2026-12-08 17:37 +07.
 - `make assumptions` runs `Print Assumptions` on every `Theorem rma_c*`.
   **59/59 report "Closed under the global context"**. The output is in `ASSUMPTIONS.txt`.
 
-Files (sha256 prefix):
+Files (sha256 prefix, recomputed with sha256sum after the SPDX header changed to MIT; no proof text changed):
 
 | file | content | sha256 |
 |---|---|---|
-| RMA_M00_Base.v | carrier D01-D07: finite sums, matrices, quadratic forms, operators, words, seeds | 2e1fa543be8cd1d0 |
-| RMA_M00_Rank.v | finite rank: kernel lemma, `rank_bound`, `rank_is`, `rank_lower_cert` | b11baf6038580bca |
-| RMA_M01_Scalar.v | C9 | 693e01acb91a2f0c |
-| RMA_M02_Compose.v | C1, C2, C3, C4 | c7ffdb4f082d23c4 |
-| RMA_M03_Adaptive.v | C10, C12 | cfb7a626af8b726c |
-| RMA_M04_Readout.v | C5, C6, C11, C13 | 9af078c79fe96796 |
-| RMA_M05_Rotation.v | C7, C8.6 | 599733136932ad32 |
+| RMA_M00_Base.v | carrier D01-D07: finite sums, matrices, quadratic forms, operators, words, seeds | 960f8e8256a2fd95 |
+| RMA_M00_Rank.v | finite rank: kernel lemma, `rank_bound`, `rank_is`, `rank_lower_cert` | 313dfa09cae0637e |
+| RMA_M01_Scalar.v | C9 | 6bdd7c37c387bffd |
+| RMA_M02_Compose.v | C1, C2, C3, C4 | 4c72185e1dd2fd7c |
+| RMA_M03_Adaptive.v | C10, C12 | 754a9b79d6944b8b |
+| RMA_M04_Readout.v | C5, C6, C11, C13 | 58ef38051ea92252 |
+| RMA_M05_Rotation.v | C7, C8.6 | 051b71f2f7eeb681 |
 
 ## 2. Modelling conventions (declared choices)
 

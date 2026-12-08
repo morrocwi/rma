@@ -1,5 +1,5 @@
 (* SPDX-License-Identifier: MIT *)
-From RMAMC Require Import RMA_MC_Tac RMA_MC_Base RMA_MC_C1_C4 RMA_MC_C5_C6 RMA_MC_C10_C13 RMA_MC_C9 RMA_MC_C7_C11 RMA_MC_Bridge.
+From RMAMC Require Import RMA_MC_Tac RMA_MC_Base RMA_MC_C1_C4 RMA_MC_C5_C6 RMA_MC_C10_C13 RMA_MC_C9 RMA_MC_C7_C11 RMA_MC_C6L RMA_MC_C7R RMA_MC_C76 RMA_MC_Bridge.
 Locate mc_C1_1. Print Assumptions mc_C1_1.
 Locate mc_C1_2. Print Assumptions mc_C1_2.
 Locate mc_C1_3. Print Assumptions mc_C1_3.
@@ -51,6 +51,15 @@ Locate mc_C10_4. Print Assumptions mc_C10_4.
 Locate mc_C11_1. Print Assumptions mc_C11_1.
 Locate mc_C11_2. Print Assumptions mc_C11_2.
 Locate mc_C11_3. Print Assumptions mc_C11_3.
+Locate mc_C6_1. Print Assumptions mc_C6_1.
+Locate mc_C6_2. Print Assumptions mc_C6_2.
+Locate mc_C6_3. Print Assumptions mc_C6_3.
+Locate mc_C6_5. Print Assumptions mc_C6_5.
+Locate mc_C7_2. Print Assumptions mc_C7_2.
+Locate mc_C7_3. Print Assumptions mc_C7_3.
+Locate mc_C7_4. Print Assumptions mc_C7_4.
+Locate mc_C7_5. Print Assumptions mc_C7_5.
+Locate mc_C7_6. Print Assumptions mc_C7_6.
 Locate bridge_sum. Print Assumptions bridge_sum.
 Locate bridge_mmul. Print Assumptions bridge_mmul.
 Locate bridge_mv. Print Assumptions bridge_mv.

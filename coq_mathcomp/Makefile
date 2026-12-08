@@ -5,7 +5,8 @@ COQC ?= coqc
 FLAGS := -w -all -Q . RMAMC -Q _first RMA
 FIRST := RMA_M00_Base.v RMA_M00_Rank.v
 VFILES := RMA_MC_Tac.v RMA_MC_Base.v RMA_MC_C1_C4.v RMA_MC_C5_C6.v \
-          RMA_MC_C10_C13.v RMA_MC_C9.v RMA_MC_C7_C11.v RMA_MC_Bridge.v
+          RMA_MC_C10_C13.v RMA_MC_C9.v RMA_MC_C7_C11.v RMA_MC_C6L.v \
+          RMA_MC_C7R.v RMA_MC_C76.v RMA_MC_Bridge.v
 
 .PHONY: all first assumptions
 
@@ -21,7 +22,7 @@ first:
 
 assumptions: all
 	@echo '(* SPDX-License-Identifier: MIT *)' > Assumptions_check.v
-	@echo 'From RMAMC Require Import RMA_MC_Tac RMA_MC_Base RMA_MC_C1_C4 RMA_MC_C5_C6 RMA_MC_C10_C13 RMA_MC_C9 RMA_MC_C7_C11 RMA_MC_Bridge.' >> Assumptions_check.v
+	@echo 'From RMAMC Require Import RMA_MC_Tac RMA_MC_Base RMA_MC_C1_C4 RMA_MC_C5_C6 RMA_MC_C10_C13 RMA_MC_C9 RMA_MC_C7_C11 RMA_MC_C6L RMA_MC_C7R RMA_MC_C76 RMA_MC_Bridge.' >> Assumptions_check.v
 	@for t in $$(grep -ho '^Theorem [a-zA-Z0-9_]*' $(VFILES) | awk '{print $$2}'); do \
 	  echo "Locate $$t. Print Assumptions $$t." >> Assumptions_check.v; done
 	@$(COQC) $(FLAGS) Assumptions_check.v > ASSUMPTIONS.txt
