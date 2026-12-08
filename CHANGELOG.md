@@ -19,6 +19,8 @@ research candidates, not public releases or Git tags.
 
 Release candidate for v1.0. Not a public release and not a Git tag.
 
+- Editorial status updates after final A4 re-check (no statement or proof change).
+
 ### Added
 
 - Formal additions checked in Coq 8.20.1 under `coq/`: C6.6a-l (`RMA_C66.v`,

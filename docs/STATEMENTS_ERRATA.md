@@ -6,6 +6,17 @@ SPDX-License-Identifier: CC-BY-4.0
 # Statement errata and metadata notes
 
 Historical proposals and current accepted corrections are recorded below.
+
+## Class legend
+
+| Class value | Audit class |
+|---|---|
+| status | EXECUTION-RECORD |
+| lineage | METADATA |
+| wording | METADATA or CLARIFICATION-EQUIVALENT |
+| hypothesis, with "proposition changed: no" | CLARIFICATION-EQUIVALENT |
+| the C7.1 row | PROPOSITION-CHANGE (corrected contract only) |
+
 None of these entries alter STATEMENTS.md. That file is a
 manual raw-text reconstruction of the original chat contract, not a verified
 byte-identical export. The custodian's already accepted text is the formal

@@ -87,7 +87,7 @@ Rows record the prior branch-level Th_coqc acceptance, with the C6.6b public-bou
 | ID | Claim | Tier | Formal status | Original branch | Source / declaration(s) |
 |---|---|---|---|---|---|
 | RMA-C6.6a | Elementary row-operation invariant | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6a_row_invariant`, `rma_c6_6a_elementary` |
-| RMA-C6.6b | Pivot invariant and finite termination | Th_coqc (existing declarations); export reported | A4 narrower public boundary; repair reported, push pending | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds`; additional `rma_c6_6b_column_invariant` (`v1.0-rc`, push pending) |
+| RMA-C6.6b | Pivot invariant and finite termination | Th_coqc (existing declarations); export reported | A4 narrower public boundary; repair pushed; measured Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88 | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds`; additional `rma_c6_6b_column_invariant` (`v1.0-rc`, pushed) |
 | RMA-C6.6c | Successful elimination is sound and complete | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6c_solver_success` |
 | RMA-C6.6d | Refusal is a constructive inconsistency certificate | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6d_refusal`, `rma_c6_6d_empty_rows`, `rma_c6_6d_dichotomy` |
 | RMA-C6.6e | Greedy basis selection preserves span and independence | Th_coqc | EXACT; Closed | `c6-6-check` | [RMA_C66.v](../coq/RMA_C66.v) — `rma_c6_6e_greedy_invariant` |
@@ -153,6 +153,6 @@ Independent A4 auditor MEASURED (earlier audit): 124/124 Coq Closed, coqchk no a
 
 Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; clean-clone `make all` exit 0 in 274 s; Coq 124 Closed, coqchk no axioms; MathComp 71; Lean 20; pytest 88 passed, 100% statement and branch coverage.
 
-The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, push pending). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is not yet reported.
+The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, pushed). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is measured: Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88.
 
 Release acceptance HOLD.

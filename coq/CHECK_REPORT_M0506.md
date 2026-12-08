@@ -13,9 +13,9 @@ Inputs (SHA-256, byte-identical copies committed under docs/):
 |---|---|
 | docs/STATEMENTS_M05_M06.md | e6287cb58c883180cd0329a64eef5a826342ad7a8a3adba40d7b36d315e6649c |
 | docs/STATEMENTS_C6_6.md (merged from c6-6-check) | 890ccf65fa0d8df5d762a6a8facc7e0b66cdd7200c42770e3231b0e9f1c2ef20 |
-| coq/RMA_C66.v (merged from c6-6-check; only the SPDX header line differs) | 3acc6044cea56c99b057f22160697af6e3350647287296bd63ea859bdf4c285a |
+| coq/RMA_C66.v (merged from c6-6-check; only the SPDX header line differs) | 3acc6044cea56c99b057f22160697af6e3350647287296bd63ea859bdf4c285a (round-2 input, historical; current file `9a3abe81def3a8df` after the round-3 addition of `rma_c6_6b_column_invariant`) |
 | docs/STATEMENTS_C10_5.md (reconciled) | b59df56ab2d44fbb628ac1d0d5d87a8cc3e036d3a995cbacb62839cda2086133 |
-| docs/STATEMENTS_ERRATA.md | 1811005540e1932c134333dfe99203f7f53e4b80c147b427832e51a7657d7f95 |
+| docs/STATEMENTS_ERRATA.md | 1811005540e1932c134333dfe99203f7f53e4b80c147b427832e51a7657d7f95 (first delivery, historical; current repo errata `fa2d51904ded27ea` after the class legend (pre-legend `fafa04c7378c969b`)) |
 
 Round 2 (this revision): branch c6-6-check is merged in, bringing
 `RMA_C66.v` (C6.6a-l, all Closed) with its Makefile/_CoqProject
