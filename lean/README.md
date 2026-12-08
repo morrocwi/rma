@@ -10,7 +10,8 @@ The results and the per-ID table are in [LEAN_REPORT.md](LEAN_REPORT.md).
 - Mathlib: tag `v4.36.0` (in `lakefile.toml`). When checked, it resolved to commit `fc4f59e5`.
   After `lake update`, confirm the resolved commit in the generated `lake-manifest.json`.
 
-`.lake/` and `lake-manifest.json` are not committed.
+`.lake/` is not committed. `lake-manifest.json` is committed, so every
+transitive Mathlib dependency is pinned by commit.
 
 ## Reproduce
 

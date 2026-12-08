@@ -13,7 +13,7 @@ Inputs (SHA-256, byte-identical copies committed under docs/):
 |---|---|
 | docs/STATEMENTS_M05_M06.md | e6287cb58c883180cd0329a64eef5a826342ad7a8a3adba40d7b36d315e6649c |
 | docs/STATEMENTS_C6_6.md (merged from c6-6-check) | 890ccf65fa0d8df5d762a6a8facc7e0b66cdd7200c42770e3231b0e9f1c2ef20 |
-| coq/RMA_C66.v (merged from c6-6-check, unchanged) | e0bb9759ab6eb6e2edd7f3ddfcae98adbc86e4cd028b304f79d083de384f7f31 |
+| coq/RMA_C66.v (merged from c6-6-check; only the SPDX header line differs) | 3acc6044cea56c99b057f22160697af6e3350647287296bd63ea859bdf4c285a |
 | docs/STATEMENTS_C10_5.md (reconciled) | b59df56ab2d44fbb628ac1d0d5d87a8cc3e036d3a995cbacb62839cda2086133 |
 | docs/STATEMENTS_ERRATA.md | 1811005540e1932c134333dfe99203f7f53e4b80c147b427832e51a7657d7f95 |
 
@@ -204,3 +204,38 @@ active parent.
 | Provenance always carried in the D56.4 state (text: "Store provenance only if that witness is requested") | B (ghost field; control flow never reads it, so B_a, J_a, counts are those of the unannotated run) | declared here |
 | Edge identity = index into the ordered list E (parallel edges stay distinct) | B (same convention as RMA_M05.v `legal`) | declared here |
 | Mode index validity: every edge (a,k,c) has a,c < m (k needs no bound: A_k is a total family) | stated hypothesis = "all supplied shapes and edge indices valid" | C14.5 carrier |
+
+## Source hashes and Section-free refactor (2026-12-08)
+
+SHA-256 prefixes (sha256sum, 16 hex digits) of the Coq sources of this record:
+
+| file | sha256 prefix |
+|---|---|
+| RMA_M05.v | 0f31484ad3240850 |
+| RMA_M05_Sat.v | 57e6fd1013e86567 |
+| RMA_M06.v | cda6cfe133f44a38 |
+
+`RMA_M05.v` (`Section Graph`) and `RMA_M05_Sat.v` (`Section Saturation`) no
+longer use `Section`, `Variable` or `Hypothesis`. Every definition and lemma
+takes its former section variables and hypotheses as explicit binders, in the
+order Coq's section discipline had generalized them. No theorem name or
+statement changed: `Check` on all 29 `Theorem rma_c14_*` / `rma_c15_*`
+declarations prints byte-identical types before and after (202 lines compared
+with `cmp`). `make -C coq` gives 0 errors and 0 warnings;
+`make assumptions_m0506` gives 29 theorems, 29 "Closed under the global context".
+After the refactor no `Section`/`Variable`/`Hypothesis`/`Context` line occurs in
+any `coq/*.v` file.
+
+## Kernel computation note
+
+`vm_compute` (Coq's bytecode reduction; `native_compute` is never used) decides
+closed rational computations in the files below. Lines containing `vm_compute`
+(grep over `coq/*.v`): RMA_M02_Compose.v 2, RMA_M03_Adaptive.v 3 (C10.4,
+`rma_c10_4_history_sensitive`), RMA_M04_Readout.v 6 (C11 and others),
+RMA_M05_Rotation.v 6, RMA_M05.v 5 (`c14_5_witness`), RMA_M05_Sat.v 1,
+RMA_M06.v 2 (C15.7, `rma_c15_7_alphabet` and `table_okb`), RMA_C66.v 12,
+RMA_C105.v 53. Each result is a closed `eq_refl`-style term checked by the
+kernel, so it is part of the proof term, not an unchecked oracle. `Print
+Assumptions` stays "Closed under the global context" for all 124 theorems, and
+`coqchk` reports no axioms. The reliance is on the correctness of Coq's kernel
+virtual machine, as stated in `CHECK_REPORT.md`.

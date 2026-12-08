@@ -33,3 +33,16 @@ def test_invalid_selector() -> None:
         run_field(wrong, (0,), vector((1, 2)))
     with pytest.raises(ValueError):
         run_field(wrong, (), ())
+
+
+def test_invalid_selector_messages() -> None:
+    def wrong_dim(z: Vector, t: Tape, c: int) -> Operator:
+        return Operator(identity(1))
+
+    def not_operator(z: Vector, t: Tape, c: int) -> Operator:
+        return identity(2)  # type: ignore[return-value]
+
+    with pytest.raises(ValueError, match="selector returned an invalid operator"):
+        run_field(wrong_dim, (0,), vector((1, 2)))
+    with pytest.raises(ValueError, match="selector returned an invalid operator"):
+        run_field(not_operator, (0,), vector((1, 2)))

@@ -27,7 +27,7 @@ Checked: 2026-12-08 18:40 +07.
 
 | file | content | sha256 prefix |
 |---|---|---|
-| RMA_C66.v | D66.2, greedy, constructor, section, validator, row span, query_basis, C6.6a-l | e0bb9759ab6eb6e2 |
+| RMA_C66.v | D66.2, greedy, constructor, section, validator, row span, query_basis, C6.6a-l | 3acc6044cea56c99 |
 
 ## 2. Modelling conventions (declared choices)
 
@@ -134,3 +134,11 @@ No statement is false or needs a stronger hypothesis. Editorial items:
 4. Section 15: change "RELAYED until custodian rerun" to the rerun result above.
 5. Parents: IDM:READOUT, IDM:FOLD, IDM:DECISION are not Toledo codes; this is already
    stated in the addendum. weld/E.06.v1 is a motivation parent only.
+
+## Kernel computation note (2026-12-08)
+
+RMA_C66.v uses `vm_compute` on 12 lines (the witness of C6.6i, the closed
+instances of C6.6l and the sanity computations of section 4).
+`native_compute` is not used. The results are kernel-checked;
+`assumptions_c66` reports 27/27 "Closed under the global context" and `coqchk`
+reports no axioms.

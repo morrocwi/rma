@@ -190,3 +190,14 @@ Lineage:
 The parent-check column above was produced against the registry before the 2026-12-08 contamination review. weld/M.01.v1 has since been RETIRED as a parent for RMA (classification BORROWED-LOADBEARING); the 'ok' marks for weld/M.01.v1 in rows C9.1, C9.2, C10.1, C10.3 and C10.4 record that the code existed then, not that it is an active parent now. Active parents are those in docs/STATEMENTS_ERRATA.md. No theorem, statement or proof is affected: parents are lineage metadata, not proof hypotheses.
 
 Naming note: RMA_C105.v defines an inductive constructor named `Admitted` (the admission-decision outcome of C10.5g). It is a data constructor, not the Coq `Admitted.` command. A scan for incomplete proofs should match `Admitted\.` at the end of a proof and `admit\.`; both return 0 hits.
+
+## Kernel computation note (2026-12-08)
+
+The list of `vm_compute` uses above (C2.6, C7.1, C7.6, C8.6, C11) is
+incomplete. A grep over `coq/*.v` also finds `vm_compute` in
+RMA_M03_Adaptive.v (C10.4, `rma_c10_4_history_sensitive`, 3 lines),
+RMA_M02_Compose.v (2), RMA_M04_Readout.v (6) and RMA_M05_Rotation.v (6), and
+in the addenda files RMA_C66.v (12), RMA_C105.v (53), RMA_M05.v (5),
+RMA_M05_Sat.v (1) and RMA_M06.v (2; C15.7). `native_compute` is not used.
+All are kernel-checked: `Print Assumptions` is "Closed under the global context"
+for every theorem and `coqchk` reports no axioms.

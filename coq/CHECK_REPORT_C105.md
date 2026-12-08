@@ -30,7 +30,7 @@ Author: Yaoharee Lahtee. Checked: 2026-12-08 18:30 +0700.
 
 | file | content | sha256 prefix |
 |---|---|---|
-| RMA_C105.v | D105.1-D105.5, C10.5a-i (1516 lines, 62 lemmas, 9 theorems) | 37928a0de62963f1 |
+| RMA_C105.v | D105.1-D105.5, C10.5a-i (1516 lines, 62 lemmas, 9 theorems) | 3c9b9a49558bd72e |
 | Assumptions_C105.v | generated `Print Assumptions` script | bd3a8e93ea905dc5 |
 | ASSUMPTIONS_C105.txt | its output | c0072fddd5b51300 |
 
@@ -156,3 +156,11 @@ No limit, no continuum, no completed infinity, no probability rule, no physical 
 The three-symbol sign classifier and the mode automaton are supplied declared choices (class B in the
 addendum's table); the check proves statements about them and makes no claim that they are root-forced.
 The fixture's third register is a mathematical coordinate only.
+
+## Kernel computation note (2026-12-08)
+
+RMA_C105.v uses `vm_compute` on 53 lines (the closed rational fixtures of
+C10.5i and the boolean decision procedures `meqb`, `mleqb`, `veqb`, `leqb`,
+`row_okb` through their `*_spec` lemmas). `native_compute` is not used. The
+results are kernel-checked; `assumptions_c105` reports 9/9 "Closed under the
+global context" and `coqchk` reports no axioms.

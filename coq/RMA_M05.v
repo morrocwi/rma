@@ -105,144 +105,150 @@ Qed.
 (* ------------------------------------------------------------------ *)
 
 Section Graph.
-Variable d s : nat.
-Variable As : nat -> mat.          (* A_k, d-by-d *)
-Variable X : vec -> vec.           (* coordinate carrier, length s *)
-Variable TT : nat -> mat.          (* transfer T_k, s-by-s *)
-Variable E : list (nat * nat * nat).   (* ordered edge list (a,k,c) *)
-
-Definition esrc (x : nat) : nat := fst (fst (nth x E (0%nat, 0%nat, 0%nat))).
-Definition elab (x : nat) : nat := snd (fst (nth x E (0%nat, 0%nat, 0%nat))).
-Definition etgt (x : nat) : nat := snd (nth x E (0%nat, 0%nat, 0%nat)).
+Definition esrc (E : list (nat * nat * nat)) (x : nat) : nat := fst (fst (nth x E (0%nat, 0%nat, 0%nat))).
+Definition elab (E : list (nat * nat * nat)) (x : nat) : nat := snd (fst (nth x E (0%nat, 0%nat, 0%nat))).
+Definition etgt (E : list (nat * nat * nat)) (x : nat) : nat := snd (nth x E (0%nat, 0%nat, 0%nat)).
 
 (* A path is a finite list of edge indices into E (parallel edges keep
    their list identity). *)
-Fixpoint legal (a : nat) (p : list nat) : Prop :=
+Fixpoint legal (E : list (nat * nat * nat)) (a : nat) (p : list nat) : Prop :=
   match p with
   | [] => True
-  | x :: p' => (x < length E)%nat /\ esrc x = a /\ legal (etgt x) p'
+  | x :: p' => (x < length E)%nat /\ (esrc E) x = a /\ (legal E) ((etgt E) x) p'
   end.
 
-Fixpoint endm (a : nat) (p : list nat) : nat :=
-  match p with [] => a | x :: p' => endm (etgt x) p' end.
+Fixpoint endm (E : list (nat * nat * nat)) (a : nat) (p : list nat) : nat :=
+  match p with [] => a | x :: p' => (endm E) ((etgt E) x) p' end.
 
-Fixpoint zend (p : list nat) (z : vec) : vec :=
-  match p with [] => z | x :: p' => zend p' (mv d (As (elab x)) z) end.
+Fixpoint zend (d : nat) (As : nat -> mat) (E : list (nat * nat * nat)) (p : list nat) (z : vec) : vec :=
+  match p with [] => z | x :: p' => (zend d As E) p' (mv d (As ((elab E) x)) z) end.
 
 (* V_n = T_(k_n) * ... * T_(k_1). *)
-Fixpoint Vp (p : list nat) : mat :=
-  match p with [] => Iden | x :: p' => mmul s (Vp p') (TT (elab x)) end.
+Fixpoint Vp (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (p : list nat) : mat :=
+  match p with [] => Iden | x :: p' => mmul s ((Vp s TT E) p') (TT ((elab E) x)) end.
 
-Variable r : nat -> nat.
-Variable w : nat -> nat.
-Variable Bm Jm Lm Wm : nat -> mat.
-Variable Dm : nat -> mat.          (* D_e by edge index *)
+Fixpoint Zp (E : list (nat * nat * nat)) (r : nat -> nat) (Dm : nat -> mat) (p : list nat) : mat :=
+  match p with [] => Iden | x :: p' => mmul (r ((etgt E) x)) ((Zp E r Dm) p') (Dm x) end.
 
-Fixpoint Zp (p : list nat) : mat :=
-  match p with [] => Iden | x :: p' => mmul (r (etgt x)) (Zp p') (Dm x) end.
+Fixpoint yend (E : list (nat * nat * nat)) (r : nat -> nat) (Dm : nat -> mat) (p : list nat) (y : vec) : vec :=
+  match p with [] => y | x :: p' => (yend E r Dm) p' (mv (r ((esrc E) x)) (Dm x) y) end.
 
-Fixpoint yend (p : list nat) (y : vec) : vec :=
-  match p with [] => y | x :: p' => yend p' (mv (r (esrc x)) (Dm x) y) end.
+Definition EDGE (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (Bm : nat -> mat) (Dm : nat -> mat) (x : nat) : Prop :=
+  meq (r ((etgt E) x)) s (mmul s (Bm ((etgt E) x)) (TT ((elab E) x))) (mmul (r ((esrc E) x)) (Dm x) (Bm ((esrc E) x))).
+Definition OBS (s : nat) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (a : nat) : Prop := meq (w a) s (Wm a) (mmul (r a) (Lm a) (Bm a)).
+Definition BASIS (s : nat) (r : nat -> nat) (Bm : nat -> mat) (Jm : nat -> mat) (a : nat) : Prop := meq (r a) (r a) (mmul s (Bm a) (Jm a)) Iden.
 
-Definition EDGE (x : nat) : Prop :=
-  meq (r (etgt x)) s (mmul s (Bm (etgt x)) (TT (elab x))) (mmul (r (esrc x)) (Dm x) (Bm (esrc x))).
-Definition OBS (a : nat) : Prop := meq (w a) s (Wm a) (mmul (r a) (Lm a) (Bm a)).
-Definition BASIS (a : nat) : Prop := meq (r a) (r a) (mmul s (Bm a) (Jm a)) Iden.
-
-Hypothesis LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z)).
-Hypothesis Xm : forall z z', veq d z z' -> veq s (X z) (X z').
-
-Lemma zend_X : forall p z, veq s (X (zend p z)) (mv s (Vp p) (X z)).
+Lemma zend_X : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))),
+  forall p z, veq s (X ((zend d As E) p z)) (mv s ((Vp s TT E) p) (X z)).
 Proof.
+  intros d s As X TT E LIFT.
   induction p as [|x p IH]; intros z; simpl.
   - symmetry. apply mv_I.
-  - rewrite IH. rewrite (mv_compat s s _ _ _ _ (reflexivity _) (LIFT (elab x) z)).
+  - rewrite IH. rewrite (mv_compat s s _ _ _ _ (reflexivity _) (LIFT ((elab E) x) z)).
     symmetry. apply mv_mmul.
 Qed.
 
-Lemma legal_app : forall p q a, legal a (p ++ q) <-> legal a p /\ legal (endm a p) q.
+Lemma legal_app : forall (d : nat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Jm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat),
+  forall p q a, (legal E) a (p ++ q) <-> (legal E) a p /\ (legal E) ((endm E) a p) q.
 Proof.
+  intros d E r w Bm Jm Lm Wm Dm.
   induction p as [|x p IH]; intros q a; simpl; [tauto|].
   rewrite IH. tauto.
 Qed.
 
-Lemma endm_app : forall p q a, endm a (p ++ q) = endm (endm a p) q.
-Proof. induction p as [|x p IH]; intros q a; simpl; [reflexivity|apply IH]. Qed.
-
-Lemma legal_firstn : forall p a i, legal a p -> legal a (firstn i p).
+Lemma endm_app : forall (E : list (nat * nat * nat)),
+  forall p q a, (endm E) a (p ++ q) = (endm E) ((endm E) a p) q.
 Proof.
-  intros p a i H. rewrite <- (firstn_skipn i p) in H. apply legal_app in H. tauto.
+  intros E. induction p as [|x p IH]; intros q a; simpl; [reflexivity|apply IH]. Qed.
+
+Lemma legal_firstn : forall (d : nat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Jm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat),
+  forall p a i, (legal E) a p -> (legal E) a (firstn i p).
+Proof.
+  intros d E r w Bm Jm Lm Wm Dm.
+  intros p a i H. rewrite <- (firstn_skipn i p) in H. apply (legal_app d E r w Bm Jm Lm Wm Dm) in H. tauto.
 Qed.
 
 (* Core induction for C14.3 (i): B_(a_n) * V_n = Z_n * B_(a_0). *)
-Lemma path_B : forall p a, legal a p -> (forall x, In x p -> EDGE x) ->
-  meq (r (endm a p)) s (mmul s (Bm (endm a p)) (Vp p)) (mmul (r a) (Zp p) (Bm a)).
+Lemma path_B : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (Bm : nat -> mat) (Dm : nat -> mat),
+  forall p a, (legal E) a p -> (forall x, In x p -> (EDGE s TT E r Bm Dm) x) ->
+  meq (r ((endm E) a p)) s (mmul s (Bm ((endm E) a p)) ((Vp s TT E) p)) (mmul (r a) ((Zp E r Dm) p) (Bm a)).
 Proof.
+  intros s TT E r Bm Dm.
   induction p as [|x p IH]; intros a Hl He; simpl.
   - rewrite mmul_I_r. symmetry. apply mmul_I_l.
   - destruct Hl as [Hx [Hs Hl]].
-    rewrite <- (mmul_assoc _ _ _ _ (Bm (endm (etgt x) p)) (Vp p) (TT (elab x))).
-    rewrite (mmul_compat _ _ _ _ _ _ _ (IH (etgt x) Hl (fun y Hy => He y (or_intror Hy)))
-               (reflexivity (TT (elab x)))).
-    rewrite (mmul_assoc _ _ _ _ (Zp p) (Bm (etgt x)) (TT (elab x))).
+    rewrite <- (mmul_assoc _ _ _ _ (Bm ((endm E) ((etgt E) x) p)) ((Vp s TT E) p) (TT ((elab E) x))).
+    rewrite (mmul_compat _ _ _ _ _ _ _ (IH ((etgt E) x) Hl (fun y Hy => He y (or_intror Hy)))
+               (reflexivity (TT ((elab E) x)))).
+    rewrite (mmul_assoc _ _ _ _ ((Zp E r Dm) p) (Bm ((etgt E) x)) (TT ((elab E) x))).
     pose proof (He x (or_introl eq_refl)) as Hx'. unfold EDGE in Hx'. rewrite Hs in Hx'.
-    rewrite (mmul_compat _ _ _ _ _ _ _ (reflexivity (Zp p)) Hx').
-    rewrite <- (mmul_assoc _ _ _ _ (Zp p) (Dm x) (Bm a)). reflexivity.
+    rewrite (mmul_compat _ _ _ _ _ _ _ (reflexivity ((Zp E r Dm) p)) Hx').
+    rewrite <- (mmul_assoc _ _ _ _ ((Zp E r Dm) p) (Dm x) (Bm a)). reflexivity.
 Qed.
 
-Lemma yend_m : forall q b u u', veq (r b) u u' -> legal b q ->
-  veq (r (endm b q)) (yend q u) (yend q u').
+Lemma yend_m : forall (E : list (nat * nat * nat)) (r : nat -> nat) (Dm : nat -> mat),
+  forall q b u u', veq (r b) u u' -> (legal E) b q ->
+  veq (r ((endm E) b q)) ((yend E r Dm) q u) ((yend E r Dm) q u').
 Proof.
+  intros E r Dm.
   induction q as [|y q IHq]; intros b u u' Hu Hq; simpl; [exact Hu|].
   destruct Hq as [_ [Hb Hq]]. apply IHq; [|exact Hq].
   apply mv_compat; [reflexivity|]. rewrite Hb. exact Hu.
 Qed.
 
-Lemma edge_y : forall x a z, esrc x = a -> EDGE x ->
-  veq (r (etgt x)) (mv (r (esrc x)) (Dm x) (mv s (Bm a) (X z)))
-      (mv s (Bm (etgt x)) (X (mv d (As (elab x)) z))).
+Lemma edge_y : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (Bm : nat -> mat) (Dm : nat -> mat) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))),
+  forall x a z, (esrc E) x = a -> (EDGE s TT E r Bm Dm) x ->
+  veq (r ((etgt E) x)) (mv (r ((esrc E) x)) (Dm x) (mv s (Bm a) (X z)))
+      (mv s (Bm ((etgt E) x)) (X (mv d (As ((elab E) x)) z))).
 Proof.
+  intros d s As X TT E r Bm Dm LIFT.
   intros x a z Hs Hx. unfold EDGE in Hx. subst a.
   symmetry.
-  transitivity (mv s (Bm (etgt x)) (mv s (TT (elab x)) (X z))).
+  transitivity (mv s (Bm ((etgt E) x)) (mv s (TT ((elab E) x)) (X z))).
   { apply mv_compat; [reflexivity|apply LIFT]. }
-  transitivity (mv s (mmul s (Bm (etgt x)) (TT (elab x))) (X z)).
+  transitivity (mv s (mmul s (Bm ((etgt E) x)) (TT ((elab E) x))) (X z)).
   { symmetry. apply mv_mmul. }
-  transitivity (mv s (mmul (r (esrc x)) (Dm x) (Bm (esrc x))) (X z)).
+  transitivity (mv s (mmul (r ((esrc E) x)) (Dm x) (Bm ((esrc E) x))) (X z)).
   { apply mv_compat; [exact Hx|reflexivity]. }
   apply mv_mmul.
 Qed.
 
-Lemma path_y : forall p a z, legal a p -> (forall x, In x p -> EDGE x) ->
-  veq (r (endm a p)) (yend p (mv s (Bm a) (X z))) (mv s (Bm (endm a p)) (X (zend p z))).
+Lemma path_y : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (Bm : nat -> mat) (Dm : nat -> mat) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))),
+  forall p a z, (legal E) a p -> (forall x, In x p -> (EDGE s TT E r Bm Dm) x) ->
+  veq (r ((endm E) a p)) ((yend E r Dm) p (mv s (Bm a) (X z))) (mv s (Bm ((endm E) a p)) (X ((zend d As E) p z))).
 Proof.
+  intros d s As X TT E r Bm Dm LIFT.
   induction p as [|x p IH]; intros a z Hl He; simpl; [reflexivity|].
   destruct Hl as [Hx [Hs Hl]].
-  rewrite (yend_m p (etgt x) _ _ (edge_y x a z Hs (He x (or_introl eq_refl))) Hl).
+  rewrite ((yend_m E r Dm) p ((etgt E) x) _ _ ((edge_y d s As X TT E r Bm Dm LIFT) x a z Hs (He x (or_introl eq_refl))) Hl).
   apply IH; [exact Hl|]. intros y Hy. apply He. right. exact Hy.
 Qed.
 
-Lemma Zp_app : forall p q a, legal a p ->
-  meq (r (endm a (p ++ q))) (r a) (Zp (p ++ q)) (mmul (r (endm a p)) (Zp q) (Zp p)).
+Lemma Zp_app : forall (E : list (nat * nat * nat)) (r : nat -> nat) (Dm : nat -> mat),
+  forall p q a, (legal E) a p ->
+  meq (r ((endm E) a (p ++ q))) (r a) ((Zp E r Dm) (p ++ q)) (mmul (r ((endm E) a p)) ((Zp E r Dm) q) ((Zp E r Dm) p)).
 Proof.
+  intros E r Dm.
   induction p as [|x p IH]; intros q a Hl; simpl.
   - symmetry. apply mmul_I_r.
   - destruct Hl as [_ [Hs Hl]].
-    rewrite (mmul_compat _ _ _ _ _ _ _ (IH q (etgt x) Hl) (reflexivity (Dm x))).
+    rewrite (mmul_compat _ _ _ _ _ _ _ (IH q ((etgt E) x) Hl) (reflexivity (Dm x))).
     apply mmul_assoc.
 Qed.
 
 (* RMA-C14.2 (generic carrier; the quadratic instance is below). *)
-Theorem c14_2_generic : forall x z, EDGE x -> OBS (etgt x) ->
-  veq (r (etgt x)) (mv s (Bm (etgt x)) (X (mv d (As (elab x)) z)))
-                   (mv (r (esrc x)) (Dm x) (mv s (Bm (esrc x)) (X z)))
-  /\ veq (w (etgt x)) (mv s (Wm (etgt x)) (X (mv d (As (elab x)) z)))
-                      (mv (r (etgt x)) (Lm (etgt x)) (mv (r (esrc x)) (Dm x) (mv s (Bm (esrc x)) (X z)))).
+Theorem c14_2_generic : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))),
+  forall x z, (EDGE s TT E r Bm Dm) x -> (OBS s r w Bm Lm Wm) ((etgt E) x) ->
+  veq (r ((etgt E) x)) (mv s (Bm ((etgt E) x)) (X (mv d (As ((elab E) x)) z)))
+                   (mv (r ((esrc E) x)) (Dm x) (mv s (Bm ((esrc E) x)) (X z)))
+  /\ veq (w ((etgt E) x)) (mv s (Wm ((etgt E) x)) (X (mv d (As ((elab E) x)) z)))
+                      (mv (r ((etgt E) x)) (Lm ((etgt E) x)) (mv (r ((esrc E) x)) (Dm x) (mv s (Bm ((esrc E) x)) (X z)))).
 Proof.
+  intros d s As X TT E r w Bm Lm Wm Dm LIFT.
   intros x z He Ho.
-  assert (H1 : veq (r (etgt x)) (mv s (Bm (etgt x)) (X (mv d (As (elab x)) z)))
-                   (mv (r (esrc x)) (Dm x) (mv s (Bm (esrc x)) (X z)))).
-  { symmetry. apply edge_y; [reflexivity|exact He]. }
+  assert (H1 : veq (r ((etgt E) x)) (mv s (Bm ((etgt E) x)) (X (mv d (As ((elab E) x)) z)))
+                   (mv (r ((esrc E) x)) (Dm x) (mv s (Bm ((esrc E) x)) (X z)))).
+  { symmetry. apply (edge_y d s As X TT E r Bm Dm LIFT); [reflexivity|exact He]. }
   split; [exact H1|].
   rewrite (mv_compat _ _ _ _ _ _ Ho (reflexivity _)). rewrite mv_mmul.
   apply mv_compat; [reflexivity|exact H1].
@@ -250,47 +256,51 @@ Qed.
 
 (* RMA-C14.3 (generic carrier): closure under allowed compositions, at
    every prefix i in [0..n], plus the concatenation law. *)
-Theorem c14_3_generic : forall p a z,
-  legal a p -> (forall x, In x p -> EDGE x) ->
-  (forall i, (i <= length p)%nat -> OBS (endm a (firstn i p))) ->
+Theorem c14_3_generic : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Jm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))),
+  forall p a z,
+  (legal E) a p -> (forall x, In x p -> (EDGE s TT E r Bm Dm) x) ->
+  (forall i, (i <= length p)%nat -> (OBS s r w Bm Lm Wm) ((endm E) a (firstn i p))) ->
   (forall i, (i <= length p)%nat ->
      let q := firstn i p in
-     meq (r (endm a q)) s (mmul s (Bm (endm a q)) (Vp q)) (mmul (r a) (Zp q) (Bm a))
-     /\ veq (r (endm a q)) (yend q (mv s (Bm a) (X z))) (mv s (Bm (endm a q)) (X (zend q z)))
-     /\ veq (w (endm a q)) (mv (r (endm a q)) (Lm (endm a q)) (yend q (mv s (Bm a) (X z))))
-                           (mv s (Wm (endm a q)) (X (zend q z)))
-     /\ veq s (X (zend q z)) (mv s (Vp q) (X z)))
-  /\ Zp [] = Iden
+     meq (r ((endm E) a q)) s (mmul s (Bm ((endm E) a q)) ((Vp s TT E) q)) (mmul (r a) ((Zp E r Dm) q) (Bm a))
+     /\ veq (r ((endm E) a q)) ((yend E r Dm) q (mv s (Bm a) (X z))) (mv s (Bm ((endm E) a q)) (X ((zend d As E) q z)))
+     /\ veq (w ((endm E) a q)) (mv (r ((endm E) a q)) (Lm ((endm E) a q)) ((yend E r Dm) q (mv s (Bm a) (X z))))
+                           (mv s (Wm ((endm E) a q)) (X ((zend d As E) q z)))
+     /\ veq s (X ((zend d As E) q z)) (mv s ((Vp s TT E) q) (X z)))
+  /\ (Zp E r Dm) [] = Iden
   /\ (forall q1 q2, p = q1 ++ q2 ->
-        meq (r (endm a p)) (r a) (Zp p) (mmul (r (endm a q1)) (Zp q2) (Zp q1))).
+        meq (r ((endm E) a p)) (r a) ((Zp E r Dm) p) (mmul (r ((endm E) a q1)) ((Zp E r Dm) q2) ((Zp E r Dm) q1))).
 Proof.
+  intros d s As X TT E r w Bm Jm Lm Wm Dm LIFT.
   intros p a z Hl He Ho. split; [|split; [reflexivity|]].
   - intros i Hi q.
-    assert (Hlq : legal a q) by (apply legal_firstn; exact Hl).
-    assert (Heq : forall x, In x q -> EDGE x)
+    assert (Hlq : (legal E) a q) by (apply (legal_firstn d E r w Bm Jm Lm Wm Dm); exact Hl).
+    assert (Heq : forall x, In x q -> (EDGE s TT E r Bm Dm) x)
       by (intros x Hx; apply He; rewrite <- (firstn_skipn i p); apply in_or_app; left; exact Hx).
-    split; [apply path_B; assumption|].
-    assert (Hy := path_y q a z Hlq Heq).
-    split; [exact Hy|]. split; [|apply zend_X].
+    split; [apply (path_B s TT E r Bm Dm); assumption|].
+    assert (Hy := (path_y d s As X TT E r Bm Dm LIFT) q a z Hlq Heq).
+    split; [exact Hy|]. split; [|apply (zend_X d s As X TT E LIFT)].
     rewrite (mv_compat _ _ _ _ _ _ (reflexivity _) Hy). rewrite <- mv_mmul.
     symmetry. apply mv_compat; [exact (Ho i Hi)|reflexivity].
-  - intros q1 q2 ->. apply Zp_app. apply legal_app in Hl. tauto.
+  - intros q1 q2 ->. apply (Zp_app E r Dm). apply (legal_app d E r w Bm Jm Lm Wm Dm) in Hl. tauto.
 Qed.
 
 
 (* RMA-C14.6 Statement B (generic): any supplied legal path from a ending
    at c pulls the required rows of W_c back into the span of B_a with the
    explicit coefficient rows L_c * Z_n. *)
-Theorem c14_6B_generic : forall p a, legal a p -> (forall x, In x p -> EDGE x) ->
-  OBS (endm a p) ->
-  meq (w (endm a p)) s (mmul s (Wm (endm a p)) (Vp p))
-      (mmul (r a) (mmul (r (endm a p)) (Lm (endm a p)) (Zp p)) (Bm a)).
+Theorem c14_6B_generic : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat),
+  forall p a, (legal E) a p -> (forall x, In x p -> (EDGE s TT E r Bm Dm) x) ->
+  (OBS s r w Bm Lm Wm) ((endm E) a p) ->
+  meq (w ((endm E) a p)) s (mmul s (Wm ((endm E) a p)) ((Vp s TT E) p))
+      (mmul (r a) (mmul (r ((endm E) a p)) (Lm ((endm E) a p)) ((Zp E r Dm) p)) (Bm a)).
 Proof.
+  intros s TT E r w Bm Lm Wm Dm.
   intros p a Hl He Ho.
-  transitivity (mmul s (mmul (r (endm a p)) (Lm (endm a p)) (Bm (endm a p))) (Vp p)).
+  transitivity (mmul s (mmul (r ((endm E) a p)) (Lm ((endm E) a p)) (Bm ((endm E) a p))) ((Vp s TT E) p)).
   { apply mmul_compat; [exact Ho|reflexivity]. }
   rewrite mmul_assoc.
-  rewrite (mmul_compat _ _ _ _ _ _ _ (reflexivity (Lm (endm a p))) (path_B p a Hl He)).
+  rewrite (mmul_compat _ _ _ _ _ _ _ (reflexivity (Lm ((endm E) a p))) ((path_B s TT E r Bm Dm) p a Hl He)).
   symmetry. apply mmul_assoc.
 Qed.
 
@@ -303,51 +313,47 @@ Qed.
 (* sign advance does).  eidx a k c names the edge used for (a,k,c).    *)
 (* ------------------------------------------------------------------ *)
 
-Variable Ctx : Type.
-Variable sel : nat -> Ctx -> nat.
-Variable idx : nat -> nat -> list nat.
-Variable adv : nat -> nat -> list Q -> nat.
-Variable eidx : nat -> nat -> nat -> nat.
+Definition sapp (s : nat) (X : vec -> vec) (Wm : nat -> mat) (idx : nat -> nat -> list nat) (a k : nat) (z : vec) : list Q := map (fun i => mv s (Wm a) (X z) i) (idx a k).
+Definition rapp (r : nat -> nat) (Lm : nat -> mat) (idx : nat -> nat -> list nat) (a k : nat) (y : vec) : list Q := map (fun i => mv (r a) (Lm a) y i) (idx a k).
 
-Definition sapp (a k : nat) (z : vec) : list Q := map (fun i => mv s (Wm a) (X z) i) (idx a k).
-Definition rapp (a k : nat) (y : vec) : list Q := map (fun i => mv (r a) (Lm a) y i) (idx a k).
-
-Definition sstep (st : nat * vec * list Q) (x : Ctx) : nat * vec * list Q :=
+Definition sstep (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (Wm : nat -> mat) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (st : nat * vec * list Q) (x : Ctx) : nat * vec * list Q :=
   let '(a, z, T) := st in
   let k := sel a x in
-  let app := sapp a k z in
+  let app := (sapp s X Wm idx) a k z in
   (adv a k app, mv d (As k) z, T ++ app).
 
-Definition rstep (st : nat * vec * list Q) (x : Ctx) : nat * vec * list Q :=
+Definition rstep (r : nat -> nat) (Lm : nat -> mat) (Dm : nat -> mat) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (eidx : nat -> nat -> nat -> nat) (st : nat * vec * list Q) (x : Ctx) : nat * vec * list Q :=
   let '(a, y, T) := st in
   let k := sel a x in
-  let app := rapp a k y in
+  let app := (rapp r Lm idx) a k y in
   let c := adv a k app in
   (c, mv (r a) (Dm (eidx a k c)) y, T ++ app).
 
-Fixpoint srun (st : nat * vec * list Q) (ctx : list Ctx) : nat * vec * list Q :=
-  match ctx with [] => st | x :: ctx' => srun (sstep st x) ctx' end.
-Fixpoint rrun (st : nat * vec * list Q) (ctx : list Ctx) : nat * vec * list Q :=
-  match ctx with [] => st | x :: ctx' => rrun (rstep st x) ctx' end.
+Fixpoint srun (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (Wm : nat -> mat) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (st : nat * vec * list Q) (ctx : list Ctx) : nat * vec * list Q :=
+  match ctx with [] => st | x :: ctx' => (srun d s As X Wm Ctx sel idx adv) ((sstep d s As X Wm Ctx sel idx adv) st x) ctx' end.
+Fixpoint rrun (r : nat -> nat) (Lm : nat -> mat) (Dm : nat -> mat) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (eidx : nat -> nat -> nat -> nat) (st : nat * vec * list Q) (ctx : list Ctx) : nat * vec * list Q :=
+  match ctx with [] => st | x :: ctx' => (rrun r Lm Dm Ctx sel idx adv eidx) ((rstep r Lm Dm Ctx sel idx adv eidx) st x) ctx' end.
 
 (* Actual (mode, branch, next mode) triples of the source execution. *)
-Definition triple (st : nat * vec * list Q) (x : Ctx) : nat * nat * nat :=
-  let '(a, z, _) := st in (a, sel a x, adv a (sel a x) (sapp a (sel a x) z)).
-Fixpoint strace (st : nat * vec * list Q) (ctx : list Ctx) : list (nat * nat * nat) :=
-  match ctx with [] => [] | x :: ctx' => triple st x :: strace (sstep st x) ctx' end.
+Definition triple (s : nat) (X : vec -> vec) (Wm : nat -> mat) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (st : nat * vec * list Q) (x : Ctx) : nat * nat * nat :=
+  let '(a, z, _) := st in (a, sel a x, adv a (sel a x) ((sapp s X Wm idx) a (sel a x) z)).
+Fixpoint strace (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (Wm : nat -> mat) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (st : nat * vec * list Q) (ctx : list Ctx) : list (nat * nat * nat) :=
+  match ctx with [] => [] | x :: ctx' => (triple s X Wm Ctx sel idx adv) st x :: (strace d s As X Wm Ctx sel idx adv) ((sstep d s As X Wm Ctx sel idx adv) st x) ctx' end.
 
-Definition COVER (t : nat * nat * nat) : Prop :=
+Definition COVER (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (Bm : nat -> mat) (Dm : nat -> mat) (eidx : nat -> nat -> nat -> nat) (t : nat * nat * nat) : Prop :=
   let '(a, k, c) := t in
-  esrc (eidx a k c) = a /\ elab (eidx a k c) = k /\ etgt (eidx a k c) = c /\ EDGE (eidx a k c).
+  (esrc E) (eidx a k c) = a /\ (elab E) (eidx a k c) = k /\ (etgt E) (eidx a k c) = c /\ (EDGE s TT E r Bm Dm) (eidx a k c).
 
 (* Reduced state relation: same mode, y = B_a lift(z), same ordered Tape. *)
-Definition RREL (st st' : nat * vec * list Q) : Prop :=
+Definition RREL (s : nat) (X : vec -> vec) (r : nat -> nat) (Bm : nat -> mat) (st st' : nat * vec * list Q) : Prop :=
   let '(a, z, T) := st in let '(a', y, T') := st' in
   a' = a /\ veq (r a) y (mv s (Bm a) (X z)) /\ leq T' T.
 
-Lemma obs_entry : forall a y z i, OBS a -> (i < w a)%nat ->
+Lemma obs_entry : forall (s : nat) (X : vec -> vec) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat),
+  forall a y z i, (OBS s r w Bm Lm Wm) a -> (i < w a)%nat ->
   veq (r a) y (mv s (Bm a) (X z)) -> mv (r a) (Lm a) y i == mv s (Wm a) (X z) i.
 Proof.
+  intros s X r w Bm Lm Wm.
   intros a y z i Ho Hi Hy.
   transitivity (mv (r a) (Lm a) (mv s (Bm a) (X z)) i).
   { apply (mv_compat (w a) (r a)); [intros p q _ _; reflexivity|exact Hy|exact Hi]. }
@@ -356,47 +362,53 @@ Proof.
   symmetry. apply (mv_compat (w a) s); [exact Ho|intros p _; reflexivity|exact Hi].
 Qed.
 
-Lemma app_agree : forall a k y z, OBS a -> Forall (fun i => (i < w a)%nat) (idx a k) ->
-  veq (r a) y (mv s (Bm a) (X z)) -> leq (rapp a k y) (sapp a k z).
+Lemma app_agree : forall (s : nat) (X : vec -> vec) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (idx : nat -> nat -> list nat),
+  forall a k y z, (OBS s r w Bm Lm Wm) a -> Forall (fun i => (i < w a)%nat) (idx a k) ->
+  veq (r a) y (mv s (Bm a) (X z)) -> leq ((rapp r Lm idx) a k y) ((sapp s X Wm idx) a k z).
 Proof.
+  intros s X r w Bm Lm Wm idx.
   intros a k y z Ho Hi Hy. unfold rapp, sapp. induction Hi as [|i l Hi _ IH]; simpl; constructor.
-  - apply obs_entry; assumption.
+  - apply (obs_entry s X r w Bm Lm Wm); assumption.
   - exact IH.
 Qed.
 
 Lemma leq_app2 : forall l1 l2 l3 l4, leq l1 l2 -> leq l3 l4 -> leq (l1 ++ l3) (l2 ++ l4).
 Proof. intros l1 l2 l3 l4 H1 H2. induction H1; simpl; [exact H2|constructor; assumption]. Qed.
 
-Lemma rstep_rel : forall st st' x,
-  (forall a, OBS a) -> (forall a k, Forall (fun i => (i < w a)%nat) (idx a k)) ->
+Lemma rstep_rel : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (eidx : nat -> nat -> nat -> nat),
+  forall st st' x,
+  (forall a, (OBS s r w Bm Lm Wm) a) -> (forall a k, Forall (fun i => (i < w a)%nat) (idx a k)) ->
   (forall a k u v, leq u v -> adv a k u = adv a k v) ->
-  COVER (triple st x) -> RREL st st' -> RREL (sstep st x) (rstep st' x).
+  (COVER s TT E r Bm Dm eidx) ((triple s X Wm Ctx sel idx adv) st x) -> (RREL s X r Bm) st st' -> (RREL s X r Bm) ((sstep d s As X Wm Ctx sel idx adv) st x) ((rstep r Lm Dm Ctx sel idx adv eidx) st' x).
 Proof.
+  intros d s As X TT E r w Bm Lm Wm Dm LIFT Ctx sel idx adv eidx.
   intros [[a z] T] [[a' y] T'] x Ho Hi Hadv Hc [Ha [Hy HT]]. subst a'.
   unfold sstep, rstep, triple in *. cbn [RREL].
   set (k := sel a x) in *.
-  assert (HA : leq (rapp a k y) (sapp a k z)) by (apply app_agree; auto).
+  assert (HA : leq ((rapp r Lm idx) a k y) ((sapp s X Wm idx) a k z)) by (apply (app_agree s X r w Bm Lm Wm idx); auto).
   rewrite (Hadv a k _ _ HA).
-  set (c := adv a k (sapp a k z)) in *.
+  set (c := adv a k ((sapp s X Wm idx) a k z)) in *.
   destruct Hc as [Hs [Hl [Ht He]]].
   split; [reflexivity|]. split; [|apply leq_app2; assumption].
-  pose proof (edge_y (eidx a k c) a z Hs He) as Hey.
+  pose proof ((edge_y d s As X TT E r Bm Dm LIFT) (eidx a k c) a z Hs He) as Hey.
   rewrite Ht, Hl, Hs in Hey.
   intros i Hi'. rewrite <- (Hey i Hi').
   apply (mv_compat (r c) (r a)); [intros p q _ _; reflexivity|exact Hy|exact Hi'].
 Qed.
 
-Theorem c14_9_generic : forall ctx st st',
-  (forall a, OBS a) -> (forall a k, Forall (fun i => (i < w a)%nat) (idx a k)) ->
+Theorem c14_9_generic : forall (d : nat) (s : nat) (As : nat -> mat) (X : vec -> vec) (TT : nat -> mat) (E : list (nat * nat * nat)) (r : nat -> nat) (w : nat -> nat) (Bm : nat -> mat) (Lm : nat -> mat) (Wm : nat -> mat) (Dm : nat -> mat) (LIFT : forall k z, veq s (X (mv d (As k) z)) (mv s (TT k) (X z))) (Ctx : Type) (sel : nat -> Ctx -> nat) (idx : nat -> nat -> list nat) (adv : nat -> nat -> list Q -> nat) (eidx : nat -> nat -> nat -> nat),
+  forall ctx st st',
+  (forall a, (OBS s r w Bm Lm Wm) a) -> (forall a k, Forall (fun i => (i < w a)%nat) (idx a k)) ->
   (forall a k u v, leq u v -> adv a k u = adv a k v) ->
-  Forall COVER (strace st ctx) -> RREL st st' ->
-  forall i, RREL (srun st (firstn i ctx)) (rrun st' (firstn i ctx)).
+  Forall (COVER s TT E r Bm Dm eidx) ((strace d s As X Wm Ctx sel idx adv) st ctx) -> (RREL s X r Bm) st st' ->
+  forall i, (RREL s X r Bm) ((srun d s As X Wm Ctx sel idx adv) st (firstn i ctx)) ((rrun r Lm Dm Ctx sel idx adv eidx) st' (firstn i ctx)).
 Proof.
+  intros d s As X TT E r w Bm Lm Wm Dm LIFT Ctx sel idx adv eidx.
   induction ctx as [|x ctx IH]; intros st st' Ho Hi Hadv Hc Hr i.
   - destruct i; exact Hr.
   - destruct i as [|i]; [exact Hr|]. cbn [firstn srun rrun].
     inversion Hc as [|? ? Hc1 Hc2]; subst.
-    apply IH; auto. apply rstep_rel; auto.
+    apply IH; auto. apply (rstep_rel d s As X TT E r w Bm Lm Wm Dm LIFT Ctx sel idx adv eidx); auto.
 Qed.
 
 End Graph.

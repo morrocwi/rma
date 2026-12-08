@@ -173,12 +173,6 @@ Qed.
 (* ------------------------------------------------------------------ *)
 
 Section Saturation.
-Variable s : nat.                      (* lifted dimension; s = d(d+1)/2 on the quadratic carrier *)
-Variable TT : nat -> mat.              (* T_k, s-by-s *)
-Variable E : list (nat * nat * nat).   (* ordered edge list (a,k,c) *)
-Variable m : nat.                      (* number of modes *)
-Variable w : nat -> nat.               (* w_a *)
-Variable Wm : nat -> mat.              (* W_a, w_a-by-s *)
 
 (* Retained state: per-mode row lists with provenance, per-mode right
    inverses, insertion count, row-membership-test count. *)
@@ -191,7 +185,7 @@ Definition upd {X : Type} (f : nat -> X) (a : nat) (x : X) : nat -> X :=
    member of B_a, append it (provenance (x::path, index)), construct and
    check a new right inverse, count one insertion.  Every row is one
    membership test. *)
-Definition step_row (x : nat) (o : option sst) (vr : prow) : option sst :=
+Definition step_row (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (x : nat) (o : option sst) (vr : prow) : option sst :=
   match o with
   | None => None
   | Some st =>
@@ -211,72 +205,72 @@ Definition step_row (x : nat) (o : option sst) (vr : prow) : option sst :=
 
 (* One edge: the snapshot sR st c is taken once, before any row of the
    edge is processed (also when a = c). *)
-Definition step_edge (o : option sst) (x : nat) : option sst :=
+Definition step_edge (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (o : option sst) (x : nat) : option sst :=
   match o with
   | None => None
-  | Some st => fold_left (step_row x) (sR st (etgt E x)) (Some st)
+  | Some st => fold_left ((step_row s TT E) x) (sR st (etgt E x)) (Some st)
   end.
 
 (* One sweep traverses E in supplied order. *)
-Definition sweep (st : sst) : option sst := fold_left step_edge (seq 0 (length E)) (Some st).
+Definition sweep (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (st : sst) : option sst := fold_left (step_edge s TT E) (seq 0 (length E)) (Some st).
 
 (* SatFail 0: fuel exhausted; 1: constructor/check failure;
    2: final certificate check failure. *)
 Inductive sat_out : Type := SatOk (st : sst) (nsw : nat) | SatFail (code : nat).
 
-Fixpoint sat_loop (fuel : nat) (st : sst) (nsw : nat) : sat_out :=
+Fixpoint sat_loop (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (fuel : nat) (st : sst) (nsw : nat) : sat_out :=
   match fuel with
   | O => SatFail 0
   | S f =>
-      match sweep st with
+      match (sweep s TT E) st with
       | None => SatFail 1
       | Some st' => if Nat.eqb (sins st') (sins st) then SatOk st' (S nsw)
-                    else sat_loop f st' (S nsw)
+                    else (sat_loop s TT E) f st' (S nsw)
       end
   end.
 
 (* Initialization: rows selected greedily from W_a by the C6.6
    constructor, each with provenance (empty path, its row index). *)
-Definition sel0 (a : nat) : list nat := select (w a) s (Wm a).
-Definition rows0 (a : nat) : list prow := map (B:=prow) (fun i => (rowv (Wm a) i, ([], i))) (sel0 a).
+Definition sel0 (s : nat) (w : nat -> nat) (Wm : nat -> mat) (a : nat) : list nat := select (w a) s (Wm a).
+Definition rows0 (s : nat) (w : nat -> nat) (Wm : nat -> mat) (a : nat) : list prow := map (B:=prow) (fun i => (rowv (Wm a) i, ([], i))) ((sel0 s w Wm) a).
 (* One C6.6 constructor call per mode on W_a; its right inverse is
    accepted only if it matches the selected rows and B*J = I checks. *)
-Definition cinit (a : nat) : option mat :=
+Definition cinit (s : nat) (w : nat -> nat) (Wm : nat -> mat) (a : nat) : option mat :=
   match construct (w a) s (Wm a) with
   | None => None
   | Some c =>
-      if Nat.eqb (cr c) (length (rows0 a))
-         && meqb (length (rows0 a)) (length (rows0 a)) (mmul s (rowsM (rows0 a)) (cJ c)) Iden
+      if Nat.eqb (cr c) (length ((rows0 s w Wm) a))
+         && meqb (length ((rows0 s w Wm) a)) (length ((rows0 s w Wm) a)) (mmul s (rowsM ((rows0 s w Wm) a)) (cJ c)) Iden
       then Some (cJ c) else None
   end.
-Definition J0 (a : nat) : mat := match cinit a with Some J => J | None => Ozero end.
-Definition init_ok : bool :=
-  forallb (fun a => match cinit a with Some _ => true | None => false end) (seq 0 m).
+Definition J0 (s : nat) (w : nat -> nat) (Wm : nat -> mat) (a : nat) : mat := match (cinit s w Wm) a with Some J => J | None => Ozero end.
+Definition init_ok (s : nat) (m : nat) (w : nat -> nat) (Wm : nat -> mat) : bool :=
+  forallb (fun a => match (cinit s w Wm) a with Some _ => true | None => false end) (seq 0 m).
 
 Fixpoint totn (n : nat) (R : nat -> list prow) : nat :=
   match n with O => O | S n' => (totn n' R + length (R n'))%nat end.
-Definition R0 : nat := totn m rows0.
-Definition fuel0 : nat := (m * s - R0 + 1)%nat.
-Definition st0 : sst := mkS rows0 J0 0 0.
+Definition R0 (s : nat) (m : nat) (w : nat -> nat) (Wm : nat -> mat) : nat := totn m (rows0 s w Wm).
+Definition fuel0 (s : nat) (m : nat) (w : nat -> nat) (Wm : nat -> mat) : nat := (m * s - (R0 s m w Wm) + 1)%nat.
+Definition st0 (s : nat) (w : nat -> nat) (Wm : nat -> mat) : sst := mkS (rows0 s w Wm) (J0 s w Wm) 0 0.
 
 (* Certificate read from a state. *)
 Definition rk (st : sst) (a : nat) : nat := length (sR st a).
 Definition Bfin (st : sst) (a : nat) : mat := rowsM (sR st a).
-Definition Lfin (st : sst) (a : nat) : mat := mmul s (Wm a) (sJ st a).
-Definition Dfin (st : sst) (x : nat) : mat :=
+Definition Lfin (s : nat) (Wm : nat -> mat) (st : sst) (a : nat) : mat := mmul s (Wm a) (sJ st a).
+Definition Dfin (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (st : sst) (x : nat) : mat :=
   mmul s (mmul s (Bfin st (etgt E x)) (TT (elab E x))) (sJ st (esrc E x)).
 
-Definition final_check (st : sst) : bool :=
+Definition final_check (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (st : sst) : bool :=
   forallb (fun a => meqb (rk st a) (rk st a) (mmul s (Bfin st a) (sJ st a)) Iden
-                    && meqb (w a) s (Wm a) (mmul (rk st a) (Lfin st a) (Bfin st a))) (seq 0 m)
+                    && meqb (w a) s (Wm a) (mmul (rk st a) ((Lfin s Wm) st a) (Bfin st a))) (seq 0 m)
   && forallb (fun x => meqb (rk st (etgt E x)) s (mmul s (Bfin st (etgt E x)) (TT (elab E x)))
-                            (mmul (rk st (esrc E x)) (Dfin st x) (Bfin st (esrc E x))))
+                            (mmul (rk st (esrc E x)) ((Dfin s TT E) st x) (Bfin st (esrc E x))))
              (seq 0 (length E)).
 
-Definition saturate : sat_out :=
-  if init_ok then
-    match sat_loop fuel0 st0 0 with
-    | SatOk st n => if final_check st then SatOk st n else SatFail 2
+Definition saturate (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) : sat_out :=
+  if (init_ok s m w Wm) then
+    match (sat_loop s TT E) (fuel0 s m w Wm) (st0 s w Wm) 0 with
+    | SatOk st n => if (final_check s TT E m w Wm) st then SatOk st n else SatFail 2
     | SatFail k => SatFail k
     end
   else SatFail 1.
@@ -285,26 +279,27 @@ Definition saturate : sat_out :=
 (* Invariants                                                          *)
 (* ------------------------------------------------------------------ *)
 
-Hypothesis HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat.
 
 (* Provenance of a retained row of mode a, path length at most n. *)
-Definition prov (a : nat) (vr : prow) (n : nat) : Prop :=
+Definition prov (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (w : nat -> nat) (Wm : nat -> mat) (a : nat) (vr : prow) (n : nat) : Prop :=
   legal E a (fst (snd vr))
   /\ (snd (snd vr) < w (endm E a (fst (snd vr))))%nat
   /\ (length (fst (snd vr)) <= n)%nat
   /\ veq s (fst vr) (fun c => mmul s (Wm (endm E a (fst (snd vr))))
                                     (Vp s TT E (fst (snd vr))) (snd (snd vr)) c).
 
-Lemma prov_mono : forall a vr n n', prov a vr n -> (n <= n')%nat -> prov a vr n'.
-Proof. intros a vr n n' [H1 [H2 [H3 H4]]] Hn. repeat split; auto. lia. Qed.
+Lemma prov_mono : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (w : nat -> nat) (Wm : nat -> mat),
+  forall a vr n n', (prov s TT E w Wm) a vr n -> (n <= n')%nat -> (prov s TT E w Wm) a vr n'.
+Proof.
+  intros s TT E w Wm. intros a vr n n' [H1 [H2 [H3 H4]]] Hn. repeat split; auto. lia. Qed.
 
-Definition INV (st : sst) : Prop :=
+Definition INV (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (st : sst) : Prop :=
   (forall a, (a < m)%nat -> meq (rk st a) (rk st a) (mmul s (Bfin st a) (sJ st a)) Iden)
-  /\ (forall a, (a < m)%nat -> exists ext, sR st a = rows0 a ++ ext)
-  /\ totn m (sR st) = (R0 + sins st)%nat
-  /\ (forall a vr, (a < m)%nat -> In vr (sR st a) -> prov a vr (sins st)).
+  /\ (forall a, (a < m)%nat -> exists ext, sR st a = (rows0 s w Wm) a ++ ext)
+  /\ totn m (sR st) = ((R0 s m w Wm) + sins st)%nat
+  /\ (forall a vr, (a < m)%nat -> In vr (sR st a) -> (prov s TT E w Wm) a vr (sins st)).
 
-Definition FINAL (st : sst) : Prop :=
+Definition FINAL (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (st : sst) : Prop :=
   forall x, (x < length E)%nat -> forall vr, In vr (sR st (etgt E x)) ->
     member s (rk st (esrc E x)) (vm s (fst vr) (TT (elab E x)))
            (Bfin st (esrc E x)) (sJ st (esrc E x)).
@@ -324,27 +319,35 @@ Proof.
   - specialize (IH R a l ltac:(lia)). lia.
 Qed.
 
-Lemma totn_le : forall n R, (forall a, (a < n)%nat -> (length (R a) <= s)%nat) ->
+Lemma totn_le : forall (s : nat),
+  forall n R, (forall a, (a < n)%nat -> (length (R a) <= s)%nat) ->
   (totn n R <= n * s)%nat.
 Proof.
+  intros s.
   induction n as [|n IH]; intros R H; simpl; [lia|].
   specialize (IH R (fun a Ha => H a ltac:(lia))). specialize (H n ltac:(lia)). lia.
 Qed.
 
-Lemma rk_le : forall st a, INV st -> (a < m)%nat -> (rk st a <= s)%nat.
-Proof. intros st a [HB _] Ha. exact (rank_bound _ s _ _ (HB a Ha)). Qed.
-
-Lemma sins_le : forall st, INV st -> (R0 + sins st <= m * s)%nat.
+Lemma rk_le : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall st a, (INV s TT E m w Wm) st -> (a < m)%nat -> (rk st a <= s)%nat.
 Proof.
+  intros s TT E m w Wm. intros st a [HB _] Ha. exact (rank_bound _ s _ _ (HB a Ha)). Qed.
+
+Lemma sins_le : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall st, (INV s TT E m w Wm) st -> ((R0 s m w Wm) + sins st <= m * s)%nat.
+Proof.
+  intros s TT E m w Wm.
   intros st Hi. pose proof Hi as [_ [_ [HT _]]]. rewrite <- HT.
-  apply totn_le. intros a Ha. exact (rk_le st a Hi Ha).
+  apply (totn_le s). intros a Ha. exact ((rk_le s TT E m w Wm) st a Hi Ha).
 Qed.
 
 (* Inserted row: provenance (x::path, index). *)
-Lemma prov_insert : forall x vr n, (x < length E)%nat ->
-  prov (etgt E x) vr n ->
-  prov (esrc E x) (vm s (fst vr) (TT (elab E x)), (x :: fst (snd vr), snd (snd vr))) (S n).
+Lemma prov_insert : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (w : nat -> nat) (Wm : nat -> mat),
+  forall x vr n, (x < length E)%nat ->
+  (prov s TT E w Wm) (etgt E x) vr n ->
+  (prov s TT E w Wm) (esrc E x) (vm s (fst vr) (TT (elab E x)), (x :: fst (snd vr), snd (snd vr))) (S n).
 Proof.
+  intros s TT E w Wm.
   intros x [v [p j]] n Hx [Hl [Hj [Hn Hv]]]. unfold prov. simpl in *.
   split; [split; [exact Hx|split; [reflexivity|exact Hl]]|].
   split; [exact Hj|]. split; [lia|].
@@ -352,15 +355,17 @@ Proof.
   apply sum_ext. intros c' Hc'. rewrite (Hv c' Hc'). reflexivity.
 Qed.
 
-Lemma step_row_ok : forall x st vr, (x < length E)%nat -> INV st ->
-  prov (etgt E x) vr (sins st) ->
-  exists st', step_row x (Some st) vr = Some st' /\ INV st'
+Lemma step_row_ok : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall x st vr, (x < length E)%nat -> (INV s TT E m w Wm) st ->
+  (prov s TT E w Wm) (etgt E x) vr (sins st) ->
+  exists st', (step_row s TT E) x (Some st) vr = Some st' /\ (INV s TT E m w Wm) st'
    /\ stest st' = S (stest st)
    /\ ((sins st' = sins st /\ sR st' = sR st /\ sJ st' = sJ st
         /\ member s (rk st (esrc E x)) (vm s (fst vr) (TT (elab E x)))
                   (Bfin st (esrc E x)) (sJ st (esrc E x)))
        \/ sins st' = S (sins st)).
 Proof.
+  intros s TT E m w Wm HE.
   intros x st vr Hx Hi Hp. pose proof Hi as [HB [HP [HT HV]]].
   destruct (HE x Hx) as [Ha Hc].
   set (a := esrc E x) in *. set (u := vm s (fst vr) (TT (elab E x))).
@@ -383,27 +388,29 @@ Proof.
       rewrite length_app in Hu. simpl in Hu. rewrite HT in Hu. lia.
     + intros b vr' Hb Hin. unfold upd in Hin. destruct (Nat.eqb_spec b a) as [->|].
       * apply in_app_or in Hin. destruct Hin as [Hin|[<-|[]]].
-        -- apply (prov_mono _ _ (sins st)); [apply HV; assumption|lia].
-        -- apply (prov_insert x vr (sins st) Hx Hp).
-      * apply (prov_mono _ _ (sins st)); [apply HV; assumption|lia].
+        -- apply ((prov_mono s TT E w Wm) _ _ (sins st)); [apply HV; assumption|lia].
+        -- apply ((prov_insert s TT E w Wm) x vr (sins st) Hx Hp).
+      * apply ((prov_mono s TT E w Wm) _ _ (sins st)); [apply HV; assumption|lia].
 Qed.
 
-Lemma fold_rows_ok : forall x snap st, (x < length E)%nat -> INV st ->
-  (forall vr, In vr snap -> prov (etgt E x) vr (sins st)) ->
-  exists st', fold_left (step_row x) snap (Some st) = Some st' /\ INV st'
+Lemma fold_rows_ok : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall x snap st, (x < length E)%nat -> (INV s TT E m w Wm) st ->
+  (forall vr, In vr snap -> (prov s TT E w Wm) (etgt E x) vr (sins st)) ->
+  exists st', fold_left ((step_row s TT E) x) snap (Some st) = Some st' /\ (INV s TT E m w Wm) st'
    /\ (sins st <= sins st')%nat /\ stest st' = (stest st + length snap)%nat
    /\ (sins st' = sins st -> sR st' = sR st /\ sJ st' = sJ st
         /\ forall vr, In vr snap ->
              member s (rk st (esrc E x)) (vm s (fst vr) (TT (elab E x)))
                     (Bfin st (esrc E x)) (sJ st (esrc E x))).
 Proof.
+  intros s TT E m w Wm HE.
   intros x snap. induction snap as [|vr snap IH]; intros st Hx Hi Hp.
   - exists st. simpl. split; [reflexivity|]. split; [exact Hi|]. split; [lia|].
     split; [lia|]. intros _. split; [reflexivity|]. split; [reflexivity|]. intros vr [].
-  - destruct (step_row_ok x st vr Hx Hi (Hp vr (or_introl eq_refl)))
+  - destruct ((step_row_ok s TT E m w Wm HE) x st vr Hx Hi (Hp vr (or_introl eq_refl)))
       as [st1 [H1 [Hi1 [Ht1 Hor]]]].
     assert (Hle1 : (sins st <= sins st1)%nat) by (destruct Hor as [[Hq _]|Hq]; rewrite Hq; lia).
-    destruct (IH st1 Hx Hi1 (fun vr' Hin => prov_mono _ _ _ _ (Hp vr' (or_intror Hin)) Hle1))
+    destruct (IH st1 Hx Hi1 (fun vr' Hin => (prov_mono s TT E w Wm) _ _ _ _ (Hp vr' (or_intror Hin)) Hle1))
       as [st' [H2 [Hi2 [Hle2 [Ht2 Hno]]]]].
     exists st'. cbn [fold_left]. rewrite H1. split; [exact H2|]. split; [exact Hi2|].
     split; [lia|]. split; [rewrite Ht2, Ht1; simpl; lia|].
@@ -414,25 +421,27 @@ Proof.
     pose proof (Hm2 vr' Hin) as Hm. unfold rk, Bfin in *. rewrite HR1, HJ1 in Hm. exact Hm.
 Qed.
 
-Lemma fold_edges_ok : forall xs st, (forall x, In x xs -> (x < length E)%nat) -> INV st ->
-  exists st', fold_left step_edge xs (Some st) = Some st' /\ INV st'
+Lemma fold_edges_ok : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall xs st, (forall x, In x xs -> (x < length E)%nat) -> (INV s TT E m w Wm) st ->
+  exists st', fold_left (step_edge s TT E) xs (Some st) = Some st' /\ (INV s TT E m w Wm) st'
    /\ (sins st <= sins st')%nat /\ (stest st' <= stest st + length xs * s)%nat
    /\ (sins st' = sins st -> sR st' = sR st /\ sJ st' = sJ st
         /\ forall x, In x xs -> forall vr, In vr (sR st (etgt E x)) ->
              member s (rk st (esrc E x)) (vm s (fst vr) (TT (elab E x)))
                     (Bfin st (esrc E x)) (sJ st (esrc E x))).
 Proof.
+  intros s TT E m w Wm HE.
   intros xs. induction xs as [|x xs IH]; intros st Hxs Hi.
   - exists st. simpl. split; [reflexivity|]. split; [exact Hi|]. split; [lia|].
     split; [lia|]. intros _. split; [reflexivity|]. split; [reflexivity|]. intros x [].
   - assert (Hx : (x < length E)%nat) by (apply Hxs; left; reflexivity).
     destruct (HE x Hx) as [_ Hc]. pose proof Hi as [_ [_ [_ HV]]].
-    destruct (fold_rows_ok x (sR st (etgt E x)) st Hx Hi (fun vr Hin => HV _ vr Hc Hin))
+    destruct ((fold_rows_ok s TT E m w Wm HE) x (sR st (etgt E x)) st Hx Hi (fun vr Hin => HV _ vr Hc Hin))
       as [st1 [H1 [Hi1 [Hle1 [Ht1 Hno1]]]]].
-    pose proof (rk_le st (etgt E x) Hi Hc) as Hsnap. unfold rk in Hsnap.
+    pose proof ((rk_le s TT E m w Wm) st (etgt E x) Hi Hc) as Hsnap. unfold rk in Hsnap.
     destruct (IH st1 (fun y Hy => Hxs y (or_intror Hy)) Hi1)
       as [st' [H2 [Hi2 [Hle2 [Ht2 Hno2]]]]].
-    exists st'. cbn [fold_left]. change (step_edge (Some st) x) with (fold_left (step_row x) (sR st (etgt E x)) (Some st)). rewrite H1. split; [exact H2|]. split; [exact Hi2|].
+    exists st'. cbn [fold_left]. change ((step_edge s TT E) (Some st) x) with (fold_left ((step_row s TT E) x) (sR st (etgt E x)) (Some st)). rewrite H1. split; [exact H2|]. split; [exact Hi2|].
     split; [lia|]. split; [change (length (x :: xs)) with (S (length xs)); rewrite Nat.mul_succ_l; lia|].
     intros Heq. destruct (Hno1 ltac:(lia)) as [HR1 [HJ1 Hm1]].
     destruct (Hno2 ltac:(lia)) as [HR2 [HJ2 Hm2]].
@@ -442,13 +451,15 @@ Proof.
     unfold rk, Bfin in *. rewrite HR1, HJ1 in Hm. exact Hm.
 Qed.
 
-Lemma sweep_ok : forall st, INV st ->
-  exists st', sweep st = Some st' /\ INV st'
+Lemma sweep_ok : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall st, (INV s TT E m w Wm) st ->
+  exists st', (sweep s TT E) st = Some st' /\ (INV s TT E m w Wm) st'
    /\ (sins st <= sins st')%nat /\ (stest st' <= stest st + length E * s)%nat
-   /\ (sins st' = sins st -> sR st' = sR st /\ sJ st' = sJ st /\ FINAL st').
+   /\ (sins st' = sins st -> sR st' = sR st /\ sJ st' = sJ st /\ (FINAL s TT E) st').
 Proof.
+  intros s TT E m w Wm HE.
   intros st Hi.
-  destruct (fold_edges_ok (seq 0 (length E)) st (fun x Hx => proj2 (proj1 (in_seq _ _ _) Hx)) Hi)
+  destruct ((fold_edges_ok s TT E m w Wm HE) (seq 0 (length E)) st (fun x Hx => proj2 (proj1 (in_seq _ _ _) Hx)) Hi)
     as [st' [H1 [Hi1 [Hle [Ht Hno]]]]].
   rewrite length_seq in Ht. exists st'. unfold sweep. rewrite H1.
   split; [reflexivity|]. split; [exact Hi1|]. split; [exact Hle|]. split; [exact Ht|].
@@ -458,15 +469,17 @@ Proof.
   apply (Hm x (proj2 (in_seq (length E) 0 x) ltac:(lia)) vr Hin).
 Qed.
 
-Lemma loop_ok : forall f st nsw, INV st -> (m * s - R0 < sins st + f)%nat ->
-  exists st' nsw', sat_loop f st nsw = SatOk st' nsw' /\ INV st' /\ FINAL st'
+Lemma loop_ok : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall f st nsw, (INV s TT E m w Wm) st -> (m * s - (R0 s m w Wm) < sins st + f)%nat ->
+  exists st' nsw', (sat_loop s TT E) f st nsw = SatOk st' nsw' /\ (INV s TT E m w Wm) st' /\ (FINAL s TT E) st'
    /\ (nsw < nsw')%nat /\ (nsw' <= nsw + f)%nat
    /\ (nsw' - nsw <= sins st' - sins st + 1)%nat /\ (sins st <= sins st')%nat
    /\ (stest st' <= stest st + (nsw' - nsw) * (length E * s))%nat.
 Proof.
+  intros s TT E m w Wm HE.
   induction f as [|f IH]; intros st nsw Hi Hf.
-  - exfalso. pose proof (sins_le st Hi). lia.
-  - destruct (sweep_ok st Hi) as [st1 [H1 [Hi1 [Hle1 [Ht1 Hno1]]]]].
+  - exfalso. pose proof ((sins_le s TT E m w Wm) st Hi). lia.
+  - destruct ((sweep_ok s TT E m w Wm HE) st Hi) as [st1 [H1 [Hi1 [Hle1 [Ht1 Hno1]]]]].
     simpl. rewrite H1. destruct (Nat.eqb_spec (sins st1) (sins st)) as [Heq|Hne].
     + destruct (Hno1 Heq) as [_ [_ HF]]. exists st1, (S nsw).
       split; [reflexivity|]. split; [exact Hi1|]. split; [exact HF|].
@@ -483,49 +496,61 @@ Qed.
 (* Initialization                                                      *)
 (* ------------------------------------------------------------------ *)
 
-Lemma rows0_len : forall a, length (rows0 a) = length (sel0 a).
-Proof. intros. unfold rows0. apply length_map. Qed.
-
-Lemma rows0_mat : forall a h b, (h < length (sel0 a))%nat ->
-  rowsM (rows0 a) h b = selB (Wm a) (sel0 a) h b.
+Lemma rows0_len : forall (s : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall a, length ((rows0 s w Wm) a) = length ((sel0 s w Wm) a).
 Proof.
+  intros s w Wm. intros. unfold rows0. apply length_map. Qed.
+
+Lemma rows0_mat : forall (s : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall a h b, (h < length ((sel0 s w Wm) a))%nat ->
+  rowsM ((rows0 s w Wm) a) h b = selB (Wm a) ((sel0 s w Wm) a) h b.
+Proof.
+  intros s w Wm.
   intros a h b Hh. unfold rowsM, rows0. rewrite nth_map_prow by exact Hh. reflexivity.
 Qed.
 
-Lemma sel0_below : forall a, below (w a) (sel0 a).
+Lemma sel0_below : forall (s : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall a, below (w a) ((sel0 s w Wm) a).
 Proof.
+  intros s w Wm.
   intros a. destruct (rma_c6_6e_greedy_invariant s (Wm a) (w a)) as [_ [_ [Hb _]]]. exact Hb.
 Qed.
 
-Lemma cinit_ok : forall a, exists J, cinit a = Some J
-  /\ meq (length (rows0 a)) (length (rows0 a)) (mmul s (rowsM (rows0 a)) J) Iden.
+Lemma cinit_ok : forall (s : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall a, exists J, (cinit s w Wm) a = Some J
+  /\ meq (length ((rows0 s w Wm) a)) (length ((rows0 s w Wm) a)) (mmul s (rowsM ((rows0 s w Wm) a)) J) Iden.
 Proof.
+  intros s w Wm.
   intros a. destruct (construct_spec (w a) s (Wm a)) as [c [Hc [Hr [HB [_ [_ [_ [_ [_ [HJ _]]]]]]]]]].
   cbv zeta in Hr, HB, HJ. fold (sel0 a) in Hr, HB, HJ.
-  assert (HJ' : meq (length (rows0 a)) (length (rows0 a)) (mmul s (rowsM (rows0 a)) (cJ c)) Iden).
-  { rewrite rows0_len. intros i k Hi Hk. rewrite <- (HJ i k Hi Hk). rewrite HB.
-    unfold mmul. apply sum_ext. intros b _. rewrite rows0_mat by exact Hi. reflexivity. }
+  assert (HJ' : meq (length ((rows0 s w Wm) a)) (length ((rows0 s w Wm) a)) (mmul s (rowsM ((rows0 s w Wm) a)) (cJ c)) Iden).
+  { rewrite (rows0_len s w Wm). intros i k Hi Hk. rewrite <- (HJ i k Hi Hk). rewrite HB.
+    unfold mmul. apply sum_ext. intros b _. rewrite (rows0_mat s w Wm) by exact Hi. reflexivity. }
   exists (cJ c). split; [|exact HJ'].
-  unfold cinit. rewrite Hc. rewrite Hr, rows0_len, Nat.eqb_refl. rewrite <- rows0_len.
-  replace (meqb (length (rows0 a)) (length (rows0 a)) (mmul s (rowsM (rows0 a)) (cJ c)) Iden)
+  unfold cinit. rewrite Hc. rewrite Hr, (rows0_len s w Wm), Nat.eqb_refl. rewrite <- (rows0_len s w Wm).
+  replace (meqb (length ((rows0 s w Wm) a)) (length ((rows0 s w Wm) a)) (mmul s (rowsM ((rows0 s w Wm) a)) (cJ c)) Iden)
     with true by (symmetry; apply meqb_spec; exact HJ'). reflexivity.
 Qed.
 
-Lemma init_ok_true : init_ok = true.
+Lemma init_ok_true : forall (s : nat) (m : nat) (w : nat -> nat) (Wm : nat -> mat),
+  (init_ok s m w Wm) = true.
 Proof.
+  intros s m w Wm.
   unfold init_ok. apply forallb_forall. intros a _.
-  destruct (cinit_ok a) as [J [HJ _]]. rewrite HJ. reflexivity.
+  destruct ((cinit_ok s w Wm) a) as [J [HJ _]]. rewrite HJ. reflexivity.
 Qed.
 
-Lemma INV0 : INV st0.
+Lemma INV0 : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat),
+  (INV s TT E m w Wm) (st0 s w Wm).
 Proof.
+  intros s TT E m w Wm.
   unfold INV, st0, rk, Bfin. simpl. split; [|split; [|split]].
-  - intros a _. unfold J0. destruct (cinit_ok a) as [J [HJ HJ']]. rewrite HJ. exact HJ'.
+  - intros a _. unfold J0. destruct ((cinit_ok s w Wm) a) as [J [HJ HJ']]. rewrite HJ. exact HJ'.
   - intros a _. exists []. rewrite app_nil_r. reflexivity.
   - unfold R0. lia.
   - intros a vr _ Hin. unfold rows0 in Hin. apply in_map_iff in Hin.
     destruct Hin as [i [<- Hi]]. apply In_nth with (d := 0%nat) in Hi.
-    destruct Hi as [k [Hk Hki]]. pose proof (sel0_below a k Hk) as Hlt. rewrite Hki in Hlt.
+    destruct Hi as [k [Hk Hki]]. pose proof ((sel0_below s w Wm) a k Hk) as Hlt. rewrite Hki in Hlt.
     unfold prov. simpl. split; [exact I|]. split; [exact Hlt|]. split; [lia|].
     intros c Hc. rewrite (mmul_I_r (w a) s (Wm a) i c Hlt Hc). reflexivity.
 Qed.
@@ -534,37 +559,41 @@ Qed.
 (* Certificate from the final no-insertion sweep                       *)
 (* ------------------------------------------------------------------ *)
 
-Lemma obs_rows_member : forall st a i, INV st -> (a < m)%nat -> (i < w a)%nat ->
+Lemma obs_rows_member : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat),
+  forall st a i, (INV s TT E m w Wm) st -> (a < m)%nat -> (i < w a)%nat ->
   member s (rk st a) (fun c => Wm a i c) (Bfin st a) (sJ st a).
 Proof.
+  intros s TT E m w Wm.
   intros st a i Hi Ha Hia. pose proof Hi as [HB [HP _]].
   destruct (construct_spec (w a) s (Wm a)) as [c [_ [Hr [HBc [_ [_ [_ [HW _]]]]]]]].
   cbv zeta in Hr, HBc, HW. fold (sel0 a) in Hr, HBc, HW.
   destruct (HP a Ha) as [ext Hext].
-  set (r0 := length (sel0 a)) in *.
+  set (r0 := length ((sel0 s w Wm) a)) in *.
   apply (span_member s (rk st a) (Bfin st a) (sJ st a) _
            (fun h => if Nat.ltb h r0 then cL c i h else 0) (HB a Ha)).
   intros b Hb. simpl. rewrite (HW i b Hia Hb).
-  unfold vm, rk, Bfin. rewrite Hext, length_app, rows0_len. fold r0.
+  unfold vm, rk, Bfin. rewrite Hext, length_app, (rows0_len s w Wm). fold r0.
   rewrite sum_split.
   rewrite (sum_zero (length ext)) by (intros j _; rewrite (proj2 (Nat.ltb_ge (r0 + j) r0) ltac:(lia)); ring).
   rewrite Qplus_0_r. unfold mmul. apply sum_ext. intros h Hh.
   rewrite (proj2 (Nat.ltb_lt h r0) Hh). rewrite HBc. unfold rowsM.
-  rewrite app_nth1 by (rewrite rows0_len; exact Hh).
-  change (fst (nth h (rows0 a) pdef) b) with (rowsM (rows0 a) h b). rewrite rows0_mat by exact Hh. reflexivity.
+  rewrite app_nth1 by (rewrite (rows0_len s w Wm); exact Hh).
+  change (fst (nth h ((rows0 s w Wm) a) pdef) b) with (rowsM ((rows0 s w Wm) a) h b). rewrite (rows0_mat s w Wm) by exact Hh. reflexivity.
 Qed.
 
-Lemma cert_ok : forall st, INV st -> FINAL st ->
+Lemma cert_ok : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall st, (INV s TT E m w Wm) st -> (FINAL s TT E) st ->
   (forall a, (a < m)%nat -> BASIS s (rk st) (Bfin st) (sJ st) a)
-  /\ (forall a, (a < m)%nat -> OBS s (rk st) w (Bfin st) (Lfin st) Wm a)
-  /\ (forall x, (x < length E)%nat -> EDGE s TT E (rk st) (Bfin st) (Dfin st) x).
+  /\ (forall a, (a < m)%nat -> OBS s (rk st) w (Bfin st) ((Lfin s Wm) st) Wm a)
+  /\ (forall x, (x < length E)%nat -> EDGE s TT E (rk st) (Bfin st) ((Dfin s TT E) st) x).
 Proof.
+  intros s TT E m w Wm HE.
   intros st Hi HF. pose proof Hi as [HB _]. split; [|split].
   - intros a Ha. exact (HB a Ha).
   - intros a Ha. unfold OBS, Lfin.
     destruct (rma_c14_4_membership_refusal s (rk st a) (Bfin st a) (sJ st a) (HB a Ha))
       as [_ [_ [_ HC]]].
-    apply (proj2 (HC (w a) (Wm a))). intros i Hia. apply obs_rows_member; assumption.
+    apply (proj2 (HC (w a) (Wm a))). intros i Hia. apply (obs_rows_member s TT E m w Wm); assumption.
   - intros x Hx. destruct (HE x Hx) as [Ha Hc]. unfold EDGE, Dfin.
     destruct (rma_c14_4_membership_refusal s (rk st (esrc E x)) (Bfin st (esrc E x))
                 (sJ st (esrc E x)) (HB _ Ha)) as [_ [_ [_ HC]]].
@@ -572,9 +601,11 @@ Proof.
     intros i Hii. exact (HF x Hx (nth i (sR st (etgt E x)) pdef) (nth_In _ _ Hii)).
 Qed.
 
-Lemma final_check_true : forall st, INV st -> FINAL st -> final_check st = true.
+Lemma final_check_true : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall st, (INV s TT E m w Wm) st -> (FINAL s TT E) st -> (final_check s TT E m w Wm) st = true.
 Proof.
-  intros st Hi HF. destruct (cert_ok st Hi HF) as [HB [HO HE']].
+  intros s TT E m w Wm HE.
+  intros st Hi HF. destruct ((cert_ok s TT E m w Wm HE) st Hi HF) as [HB [HO HE']].
   unfold final_check. apply andb_true_intro. split; apply forallb_forall; intros y Hy;
     apply in_seq in Hy.
   - apply andb_true_intro. split; apply meqb_spec; [apply HB|apply HO]; lia.
@@ -586,107 +617,121 @@ Qed.
 (* ------------------------------------------------------------------ *)
 
 Theorem c14_5_generic :
-  exists st nsw, saturate = SatOk st nsw /\ INV st /\ FINAL st
-   /\ (sins st <= m * s - R0)%nat
-   /\ (1 <= nsw)%nat /\ (nsw <= m * s - R0 + 1)%nat /\ (nsw <= sins st + 1)%nat
-   /\ (stest st <= length E * s * (m * s - R0 + 1))%nat.
+  forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  exists st nsw, (saturate s TT E m w Wm) = SatOk st nsw /\ (INV s TT E m w Wm) st /\ (FINAL s TT E) st
+   /\ (sins st <= m * s - (R0 s m w Wm))%nat
+   /\ (1 <= nsw)%nat /\ (nsw <= m * s - (R0 s m w Wm) + 1)%nat /\ (nsw <= sins st + 1)%nat
+   /\ (stest st <= length E * s * (m * s - (R0 s m w Wm) + 1))%nat.
 Proof.
-  destruct (loop_ok fuel0 st0 0 INV0 ltac:(unfold fuel0, st0; simpl; lia))
+  intros s TT E m w Wm HE.
+  destruct ((loop_ok s TT E m w Wm HE) (fuel0 s m w Wm) (st0 s w Wm) 0 (INV0 s TT E m w Wm) ltac:(unfold fuel0, st0; simpl; lia))
     as [st [nsw [H1 [Hi [HF [Hlt [Hle [Hsw [_ Ht]]]]]]]]].
-  exists st, nsw. unfold saturate. rewrite init_ok_true, H1, (final_check_true st Hi HF).
+  exists st, nsw. unfold saturate. rewrite (init_ok_true s m w Wm), H1, ((final_check_true s TT E m w Wm HE) st Hi HF).
   split; [reflexivity|]. split; [exact Hi|]. split; [exact HF|].
-  pose proof (sins_le st Hi) as Hs. unfold st0, fuel0 in *. simpl in *.
+  pose proof ((sins_le s TT E m w Wm) st Hi) as Hs. unfold st0, fuel0 in *. simpl in *.
   split; [lia|]. split; [lia|]. split; [lia|]. split; [lia|].
   rewrite Nat.sub_0_r in Ht. rewrite Nat.mul_comm.
   apply (Nat.le_trans _ _ _ Ht). apply Nat.mul_le_mono_r. lia.
 Qed.
 
-Lemma saturate_inv : forall st nsw, saturate = SatOk st nsw ->
-  INV st /\ FINAL st /\ (sins st <= m * s - R0)%nat
-  /\ (1 <= nsw)%nat /\ (nsw <= m * s - R0 + 1)%nat /\ (nsw <= sins st + 1)%nat
-  /\ (stest st <= length E * s * (m * s - R0 + 1))%nat.
+Lemma saturate_inv : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall st nsw, (saturate s TT E m w Wm) = SatOk st nsw ->
+  (INV s TT E m w Wm) st /\ (FINAL s TT E) st /\ (sins st <= m * s - (R0 s m w Wm))%nat
+  /\ (1 <= nsw)%nat /\ (nsw <= m * s - (R0 s m w Wm) + 1)%nat /\ (nsw <= sins st + 1)%nat
+  /\ (stest st <= length E * s * (m * s - (R0 s m w Wm) + 1))%nat.
 Proof.
-  intros st nsw H. destruct c14_5_generic as [st' [nsw' [H' Hrest]]].
+  intros s TT E m w Wm HE.
+  intros st nsw H. destruct (c14_5_generic s TT E m w Wm HE) as [st' [nsw' [H' Hrest]]].
   rewrite H in H'. injection H' as -> ->. exact Hrest.
 Qed.
 
 Definition ppath (st : sst) (a i : nat) : list nat := fst (snd (nth i (sR st a) pdef)).
 Definition pidx (st : sst) (a i : nat) : nat := snd (snd (nth i (sR st a) pdef)).
 
-Theorem c14_6A_generic : forall st nsw, saturate = SatOk st nsw ->
+Theorem c14_6A_generic : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall st nsw, (saturate s TT E m w Wm) = SatOk st nsw ->
   forall a, (a < m)%nat ->
     provenance s TT E w Wm (rk st a) (Bfin st a) a (ppath st a) (pidx st a)
     /\ (forall i, (i < rk st a)%nat -> (length (ppath st a i) <= sins st)%nat)
-    /\ (forall i, (i < length (rows0 a))%nat -> ppath st a i = [] /\ (i < rk st a)%nat).
+    /\ (forall i, (i < length ((rows0 s w Wm) a))%nat -> ppath st a i = [] /\ (i < rk st a)%nat).
 Proof.
-  intros st nsw H a Ha. destruct (saturate_inv st nsw H) as [Hi _].
+  intros s TT E m w Wm HE.
+  intros st nsw H a Ha. destruct ((saturate_inv s TT E m w Wm HE) st nsw H) as [Hi _].
   pose proof Hi as [_ [HP [_ HV]]]. split; [|split].
   - intros i Hii. destruct (HV a _ Ha (nth_In _ pdef Hii)) as [Hl [Hj [_ Hv]]].
     split; [exact Hl|]. split; [exact Hj|]. intros c Hc. exact (Hv c Hc).
   - intros i Hii. destruct (HV a _ Ha (nth_In _ pdef Hii)) as [_ [_ [Hn _]]]. exact Hn.
   - intros i Hii. destruct (HP a Ha) as [ext Hext]. unfold ppath, rk. rewrite Hext.
     rewrite app_nth1 by exact Hii. rewrite length_app. split; [|lia].
-    unfold rows0. rewrite rows0_len in Hii. rewrite nth_map_prow by exact Hii. reflexivity.
+    unfold rows0. rewrite (rows0_len s w Wm) in Hii. rewrite nth_map_prow by exact Hii. reflexivity.
 Qed.
 
-Lemma fold_edges_empty : forall xs st, (forall x, In x xs -> sR st (etgt E x) = []) ->
-  fold_left step_edge xs (Some st) = Some st.
+Lemma fold_edges_empty : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)),
+  forall xs st, (forall x, In x xs -> sR st (etgt E x) = []) ->
+  fold_left (step_edge s TT E) xs (Some st) = Some st.
 Proof.
+  intros s TT E.
   intros xs. induction xs as [|x xs IH]; intros st H; [reflexivity|].
-  cbn [fold_left]. change (step_edge (Some st) x) with (fold_left (step_row x) (sR st (etgt E x)) (Some st)).
+  cbn [fold_left]. change ((step_edge s TT E) (Some st) x) with (fold_left ((step_row s TT E) x) (sR st (etgt E x)) (Some st)).
   rewrite (H x (or_introl eq_refl)). apply IH. intros y Hy. apply H. right. exact Hy.
 Qed.
 
 (* If no edge target holds an initial row, the first sweep inserts
    nothing and saturation returns the initial state after one sweep. *)
-Lemma first_sweep_empty : (forall x, (x < length E)%nat -> rows0 (etgt E x) = []) ->
-  saturate = SatOk st0 1.
+Lemma first_sweep_empty : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  (forall x, (x < length E)%nat -> (rows0 s w Wm) (etgt E x) = []) ->
+  (saturate s TT E m w Wm) = SatOk (st0 s w Wm) 1.
 Proof.
+  intros s TT E m w Wm HE.
   intros H.
-  assert (Hsw : sweep st0 = Some st0).
-  { unfold sweep. apply fold_edges_empty. intros x Hx. apply in_seq in Hx. apply H. lia. }
-  assert (HF : FINAL st0).
+  assert (Hsw : (sweep s TT E) (st0 s w Wm) = Some (st0 s w Wm)).
+  { unfold sweep. apply (fold_edges_empty s TT E). intros x Hx. apply in_seq in Hx. apply H. lia. }
+  assert (HF : (FINAL s TT E) (st0 s w Wm)).
   { intros x Hx vr Hin. simpl in Hin. rewrite (H x Hx) in Hin. destruct Hin. }
-  unfold saturate. rewrite init_ok_true.
+  unfold saturate. rewrite (init_ok_true s m w Wm).
   unfold fuel0. rewrite Nat.add_1_r. simpl sat_loop. rewrite Hsw, Nat.eqb_refl.
-  rewrite (final_check_true st0 INV0 HF). reflexivity.
+  rewrite ((final_check_true s TT E m w Wm HE) (st0 s w Wm) (INV0 s TT E m w Wm) HF). reflexivity.
 Qed.
 
 Theorem c14_6C_generic :
+  forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
   ((forall a, (a < m)%nat -> forall i c, (i < w a)%nat -> (c < s)%nat -> Wm a i c == 0) ->
-     saturate = SatOk st0 1 /\ sins st0 = 0%nat /\ (forall a, (a < m)%nat -> rk st0 a = 0%nat))
-  /\ (E = [] -> saturate = SatOk st0 1 /\ (forall a, sR st0 a = rows0 a)).
+     (saturate s TT E m w Wm) = SatOk (st0 s w Wm) 1 /\ sins (st0 s w Wm) = 0%nat /\ (forall a, (a < m)%nat -> rk (st0 s w Wm) a = 0%nat))
+  /\ (E = [] -> (saturate s TT E m w Wm) = SatOk (st0 s w Wm) 1 /\ (forall a, sR (st0 s w Wm) a = (rows0 s w Wm) a)).
 Proof.
+  intros s TT E m w Wm HE.
   split.
   - intros HW0.
-    assert (Hz : forall a, (a < m)%nat -> rows0 a = []).
-    { intros a Ha. destruct (rows0 a) as [|vr l] eqn:Hr; [reflexivity|exfalso].
-      pose proof INV0 as [HB _]. specialize (HB a Ha). unfold rk, Bfin, st0 in HB. simpl in HB.
+    assert (Hz : forall a, (a < m)%nat -> (rows0 s w Wm) a = []).
+    { intros a Ha. destruct ((rows0 s w Wm) a) as [|vr l] eqn:Hr; [reflexivity|exfalso].
+      pose proof (INV0 s TT E m w Wm) as [HB _]. specialize (HB a Ha). unfold rk, Bfin, st0 in HB. simpl in HB.
       rewrite Hr in HB. simpl length in HB.
       assert (H00 := HB 0%nat 0%nat ltac:(lia) ltac:(lia)).
-      assert (Hl : (0 < length (sel0 a))%nat) by (rewrite <- rows0_len, Hr; simpl; lia).
+      assert (Hl : (0 < length ((sel0 s w Wm) a))%nat) by (rewrite <- (rows0_len s w Wm), Hr; simpl; lia).
       apply Q1_neq_0. unfold Iden in H00. simpl in H00. rewrite <- H00.
       unfold mmul. apply sum_zero. intros b Hb.
-      rewrite <- Hr. rewrite rows0_mat by exact Hl. unfold selB.
-      rewrite (HW0 a Ha _ b (sel0_below a 0%nat Hl) Hb). ring. }
+      rewrite <- Hr. rewrite (rows0_mat s w Wm) by exact Hl. unfold selB.
+      rewrite (HW0 a Ha _ b ((sel0_below s w Wm) a 0%nat Hl) Hb). ring. }
     split; [|split; [reflexivity|]].
-    + apply first_sweep_empty. intros x Hx. apply Hz. apply (HE x Hx).
+    + apply (first_sweep_empty s TT E m w Wm HE). intros x Hx. apply Hz. apply (HE x Hx).
     + intros a Ha. unfold rk, st0. simpl. rewrite (Hz a Ha). reflexivity.
   - intros HE0. split; [|reflexivity].
-    apply first_sweep_empty. intros x Hx. rewrite HE0 in Hx. simpl in Hx. lia.
+    apply (first_sweep_empty s TT E m w Wm HE). intros x Hx. rewrite HE0 in Hx. simpl in Hx. lia.
 Qed.
 
 (* C14.7 discharged on the actual output: the provenance hypothesis of
    rma_c14_7_minimal_space is supplied by C14.6A. *)
-Theorem c14_7_on_output_generic : forall st nsw, saturate = SatOk st nsw ->
+Theorem c14_7_on_output_generic : forall (s : nat) (TT : nat -> mat) (E : list (nat * nat * nat)) (m : nat) (w : nat -> nat) (Wm : nat -> mat) (HE : forall x, (x < length E)%nat -> (esrc E x < m)%nat /\ (etgt E x < m)%nat),
+  forall st nsw, (saturate s TT E m w Wm) = SatOk st nsw ->
   forall (t : nat -> nat) (Qm Km Fm : nat -> mat) a, (a < m)%nat ->
   (forall c, (c < m)%nat -> meq (w c) s (Wm c) (mmul (t c) (Km c) (Qm c))) ->
   (forall x, (x < length E)%nat -> EDGE s TT E t Qm Fm x) ->
   (rk st a <= t a)%nat.
 Proof.
+  intros s TT E m w Wm HE.
   intros st nsw H t Qm Km Fm a Ha HW HF.
-  destruct (saturate_inv st nsw H) as [Hi _]. pose proof Hi as [HB _].
-  destruct (c14_6A_generic st nsw H a Ha) as [Hprov _].
+  destruct ((saturate_inv s TT E m w Wm HE) st nsw H) as [Hi _]. pose proof Hi as [HB _].
+  destruct ((c14_6A_generic s TT E m w Wm HE) st nsw H a Ha) as [Hprov _].
   exact (proj2 (rma_c14_7_minimal_space s TT E m (rk st) w t (Bfin st) (sJ st) Wm Qm Km Fm a
                   (ppath st a) (pidx st a) Ha HE (HB a Ha) Hprov HW HF)).
 Qed.
