@@ -7,14 +7,14 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Yaoharee Lahtee — sole author
 
-Version 0.3.1. Research candidate. PRIVATE. Release HOLD.
+Version 1.0.0rc1. Release candidate. PRIVATE. Acceptance HOLD.
 
 ## Core Epistemic Structure (CES)
 
 Core Respondent: Yaoharee Lahtee.
 Interactional Expert: None declared.
 AI instruments: ChatGPT — derivation assistance and executable candidate;
-Claude — independent custodian formalization and checking (59 assumption-closed theorems reported).
+Claude — independent custodian formalization and checking (124 assumption-closed primary declarations measured; revised inventory 125, export pushed; measured Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88).
 
 ## Abstract
 
@@ -27,24 +27,27 @@ ledgers in a declared restricted scalar Reader model; and specify certificates
 for sufficient linear and quadratic readouts and finite-state quotient
 admission. The framework preserves append-only Tape semantics. The executable
 reference supplies exact rational diagnostics, not a proof of full IFP
-realization or physical agency access. The custodian reports formal acceptance of all 57 EXACT inventory groups
-(59 compiled theorems); general construction and full realization remain OPEN.
+realization or physical agency access. The custodian reports formal acceptance of 97 groups (124 compiled primary declarations in the audited build; revised inventory 125 after the reported C6.6b export); the mathematical constructor is CLOSED. Full IFP realization remains OPEN.
 
 ## 1. Evidence and lineage convention
 
 The normative corrected contract is [STATEMENTS_v0.3.1.md](STATEMENTS_v0.3.1.md).
 [STATEMENTS.md](STATEMENTS.md) remains frozen historical source. Corrections
 are recorded in [STATEMENTS_ERRATA.md](STATEMENTS_ERRATA.md). Formal tiers
-follow the [custodian report](FORMAL_ACCEPTANCE.md): 57/57 EXACT groups are Th_coqc; C6.6 and C10.5 remain OPEN. C8 is finite_diagnostic.
+follow the [custodian report](FORMAL_ACCEPTANCE.md): 57/57 baseline groups are Th_coqc; accepted addenda add 40 groups (C6.6a–l, C10.5a–i, C14–C15). The mathematical constructor C6.6 is CLOSED; full C10.5 / O-IFP-BRIDGE remains OPEN. C8 is finite_diagnostic. See [PAPER.md](PAPER.md) and [CLAIM_LEDGER.md](CLAIM_LEDGER.md).
 Local dependencies and all registry admissions remain PROPOSAL until registered.
 
-The root lineage is Retained Difference, graph Laplacian, and the context
-sensitive finite transition (`weld/M.01.v1`). A candidate representation
+The foundational vocabulary is Retained Difference, graph Laplacian,
+and the finite transition interface. `L_R/M.20.v1`, `L_R/M.21.v1` and
+`L_R/M.22.v1` establish the stated Laplacian symmetry, zero row sum and
+constant-vector kernel properties, respectively; they do not derive the
+RMA step. `EQ-015/M.02.v1` records the root transition interface only.
+A candidate representation
 must commute with the source successor and preserve required readouts
 (`weld/M.02.v1`). Equivalence is relative to declared questions and finite
 horizon (`weld/M.03.v1`); distinguishing required future results cannot be
 collapsed (`weld/E.06.v1`). The append-only interpretation uses
-`EQ-009/E.01.v1`. The discrete stepper reference is `MQ08-stepper/P.01.v1`.
+`EQ-009/E.01.v1`. The historical discrete stepper reference `MQ08-stepper/P.01.v1` is lineage only; no status inherited (tier untagged). It is not an active derivational parent for the restricted scalar coefficients.
 The restricted scalar formulas are from IFP ME v2.6, page 3, Reader update and
 Tape append. `EQ-001/P.11.v1` is a complexification-gate entry, unverified in
 the checked registry; its reference is conditional background only. It does
@@ -134,7 +137,7 @@ coordinate substitution, not a claimed physical gauge symmetry.
 
 ## 5. Restricted scalar Reader realization (C9)
 
-Tier: Th_coqc (custodian report; restricted statements only). Parents: weld/M.01.v1, MQ08-stepper/P.01.v1,
+Tier: Th_coqc (custodian report; restricted statements only). Parents: IFP ME v2.6, page 3 (declared Reader realization),
 EQ-009/E.01.v1, IDM:READOUT / IDM:FOLD / IDM:DECISION (IDM axioms, not yet in Toledo). Specific scalar realization: none in Toledo.
 
 With unit normalized mass, zero external source, supplied k and lambda,
@@ -169,6 +172,7 @@ nonzero z, since its quadratic form equals
 The active matrix inverse is [[0,1],[1/b,-a/b]], with b nonzero under the
 restriction. This does not undo appended records. Coefficients and scalar
 sector selection are declared, not autonomously forced from the root.
+C9.1–C9.7 are class K: elementary rational identity (public algebra); proved in Coq, see theorem names in docs/PAPER.md Appendix A. The ordered Tape append is RMA retention, with parent EQ-009/E.01.v1.
 
 ## 6. Finite retention ledger (C4)
 
@@ -229,9 +233,7 @@ The reference elimination selects independent original rows and returns
 checked W,B,L,R,J (including zero rank). It solves each finite linear system
 with exact Fraction arithmetic and validates all three identities. For any
 supplied P with certificate P=LB, B=RP, BJ=I, D=JR satisfies
-PDP=L B J R P=L B=P. The implementation checks PDP=P explicitly. Universal
-algorithm correctness and termination certification remain OPEN (C6.6/O02/O03);
-the rank conclusions have been formally accepted by the custodian.
+PDP=L B J R P=L B=P. The implementation checks PDP=P explicitly. Mathematical algorithm correctness and termination were accepted (C6.6a–l / O02/O03, original branch 27/27 Closed); the later A4 public-column-invariant export repair is recorded below. The independent proof certifies the mathematical algorithm, not the Python interpreter. Rank conclusions are formally accepted.
 
 ## 9. Restricted rotation and query dimension (C7)
 
@@ -263,7 +265,7 @@ It does not classify arbitrary IFP rotation or number-theoretic objects.
 
 ## 10. History-sensitive execution (C10)
 
-Tier: Th_coqc (custodian report; restricted statements only). Parents: weld/M.01.v1, weld/M.02.v1, EQ-009/E.01.v1,
+Tier: Th_coqc (custodian report; restricted statements only). Parents: weld/M.02.v1, EQ-009/E.01.v1,
 weld/E.06.v1, IDM:FOLD (IDM axiom, not yet in Toledo).
 
 For a finite context list, a supplied deterministic selector takes the active
@@ -338,9 +340,9 @@ expected query lists and four control outcomes. The frozen runner remains
 indexed suite contains additional witnesses, including 81 four-step parity
 words, certificates with empty shapes, explicit refusal controls, and
 coefficient identification over 27 rows and their pairs. These are not
-added to or substituted for the C8 count. The maker rerun reports 86 pytest
+added to or substituted for the C8 count. The historical baseline maker rerun reports 86 pytest
 tests, 435/435 package statements, and 66 indexed PASS rows with C10.5 NOT RUN.
-Horizontal verification must rerun from the private repository. See
+The independent integrated A4 audit reports every paper number reproduced; the current integrated re-audit reports 88 passes and 100% statement and branch coverage. See
 [CLAIM_LEDGER.md](CLAIM_LEDGER.md) for test pointers. The earlier expanded
 coverage run of 98% was a finding; additional tests reached 100% statement
 coverage. Neither statement coverage nor the finite fixtures certify all
@@ -358,7 +360,7 @@ hypothesis mutations or universal propositions.
 | Invertible coordinate map | supplied two-sided inverse | B | checked hypothesis | singular map needs sufficiency certificate |
 | Readout and basis | supplied projection and finite word | B | certificate proposal | physical access not implied |
 | Adaptive selector/table | supplied deterministic rule or table | B | declared choice | autonomous selection remains open |
-| External operator-field/automata constructions | comparison of representations | A/C | inspiration only | not a derivational premise or judge |
+| External operator-field/automata constructions | comparison of representations | A/C | comparator credit only | not a derivational premise or judge |
 
 No imported physical law, analytic limiting construction or completed
 unbounded history is needed. No universal 1/3 or damping value is imposed.
@@ -370,14 +372,14 @@ not claim superiority from the present results.
 
 ## 15. Closure and unresolved work
 
-M01 and M02 have restricted formal acceptance reported; remaining milestone
-gates are lineage, audit and current archive acceptance. M03 and M04 have
-restricted formal acceptance and implementations but full IFP factorization,
-autonomous coefficients, general certificate construction/termination, and
-physical access remain OPEN. Restricted C7 rank statements are accepted. M05 general rotation and number
-identification, M06 actual workload counts, M07 duplicate search/registration,
-and M08 horizontal reproduction and A4 release remain OPEN/HOLD. No global
+M01–M06 mathematical scope has prior formal acceptance, with the C6.6b public export repair noted below: C6.6 constructor, restricted C10.5, C14 invariant query space and C15 counted kernels are CLOSED. Full IFP factorization, autonomous coefficients, physical agency access, general-family return and number-genesis identification remain OPEN. M07 registration and M08 release acceptance remain separate gates. The integrated A4 audit reports 124/124 primary declarations Closed, coqchk no axioms, 71/71 MathComp Closed, Lean 20 declarations on the standard three axioms only, 25/25 sampled theorem fidelity, seven compiling vacuity witnesses, and every paper number reproduced. Acceptance HOLD for bookkeeping and author decision. No global
 mathematical priority or empirical physics result is asserted. The complete
 obligation list is O01–O09 in STATEMENTS_v0.3.1.md and the per-milestone gate is
 in MILESTONES.md. The maker supplies no Coq files; the custodian independently
 formalizes each exact statement and records assumption-closed compilation.
+
+### Current A4 re-audit
+
+Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; clean-clone `make all` exit 0 in 274 s; Coq 124 Closed, coqchk no axioms; MathComp 71; Lean 20; pytest 88 passed, 100% statement and branch coverage.
+
+The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, pushed). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is measured: Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88.

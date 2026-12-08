@@ -21,17 +21,17 @@ Checked: 2026-12-08 17:37 +07.
 - `make assumptions` runs `Print Assumptions` on every `Theorem rma_c*`.
   **59/59 report "Closed under the global context"**. The output is in `ASSUMPTIONS.txt`.
 
-Files (sha256 prefix):
+Files (sha256 prefix, recomputed with sha256sum after the SPDX header changed to MIT; no proof text changed):
 
 | file | content | sha256 |
 |---|---|---|
-| RMA_M00_Base.v | carrier D01-D07: finite sums, matrices, quadratic forms, operators, words, seeds | 2e1fa543be8cd1d0 |
-| RMA_M00_Rank.v | finite rank: kernel lemma, `rank_bound`, `rank_is`, `rank_lower_cert` | b11baf6038580bca |
-| RMA_M01_Scalar.v | C9 | 693e01acb91a2f0c |
-| RMA_M02_Compose.v | C1, C2, C3, C4 | c7ffdb4f082d23c4 |
-| RMA_M03_Adaptive.v | C10, C12 | cfb7a626af8b726c |
-| RMA_M04_Readout.v | C5, C6, C11, C13 | 9af078c79fe96796 |
-| RMA_M05_Rotation.v | C7, C8.6 | 599733136932ad32 |
+| RMA_M00_Base.v | carrier D01-D07: finite sums, matrices, quadratic forms, operators, words, seeds | 960f8e8256a2fd95 |
+| RMA_M00_Rank.v | finite rank: kernel lemma, `rank_bound`, `rank_is`, `rank_lower_cert` | 313dfa09cae0637e |
+| RMA_M01_Scalar.v | C9 | 6bdd7c37c387bffd |
+| RMA_M02_Compose.v | C1, C2, C3, C4 | 4c72185e1dd2fd7c |
+| RMA_M03_Adaptive.v | C10, C12 | 754a9b79d6944b8b |
+| RMA_M04_Readout.v | C5, C6, C11, C13 | 58ef38051ea92252 |
+| RMA_M05_Rotation.v | C7, C8.6 | 051b71f2f7eeb681 |
 
 ## 2. Modelling conventions (declared choices)
 
@@ -184,3 +184,20 @@ Lineage:
 6. **C7.1 and C7.2 parent EQ-001/P.11.v1.** This entry is status `unverified`, tier `untagged`.
    Cite a current parent, or record why an unverified parent is acceptable.
 7. **C6.6 and C10.5.** These remain OPEN as declared. Nothing was compiled for them.
+
+## Lineage note (2026-12-08)
+
+The parent-check column above was produced against the registry before the 2026-12-08 contamination review. weld/M.01.v1 has since been RETIRED as a parent for RMA (classification BORROWED-LOADBEARING); the 'ok' marks for weld/M.01.v1 in rows C9.1, C9.2, C10.1, C10.3 and C10.4 record that the code existed then, not that it is an active parent now. Active parents are those in docs/STATEMENTS_ERRATA.md. No theorem, statement or proof is affected: parents are lineage metadata, not proof hypotheses.
+
+Naming note: RMA_C105.v defines an inductive constructor named `Admitted` (the admission-decision outcome of C10.5g). It is a data constructor, not the Coq `Admitted.` command. A scan for incomplete proofs should match `Admitted\.` at the end of a proof and `admit\.`; both return 0 hits.
+
+## Kernel computation note (2026-12-08)
+
+The list of `vm_compute` uses above (C2.6, C7.1, C7.6, C8.6, C11) is
+incomplete. A grep over `coq/*.v` also finds `vm_compute` in
+RMA_M03_Adaptive.v (C10.4, `rma_c10_4_history_sensitive`, 3 lines),
+RMA_M02_Compose.v (2), RMA_M04_Readout.v (6) and RMA_M05_Rotation.v (6), and
+in the addenda files RMA_C66.v (12), RMA_C105.v (53), RMA_M05.v (5),
+RMA_M05_Sat.v (1) and RMA_M06.v (2; C15.7). `native_compute` is not used.
+All are kernel-checked: `Print Assumptions` is "Closed under the global context"
+for every theorem and `coqchk` reports no axioms.

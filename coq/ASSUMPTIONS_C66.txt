@@ -1,0 +1,56 @@
+Constant RMA.RMA_C66.rma_c6_6a_elementary
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6a_row_invariant
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6b_pivot_bound
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6b_column_invariant
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6b_scan_bounds
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6c_solver_success
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6d_refusal
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6d_empty_rows
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6d_dichotomy
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6e_greedy_invariant
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6f_constructor
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6f_seed_minimum
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6g_bounds_a
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6g_zero_rank_b
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6g_deficient_c
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6g_solver_no_rows_d
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6g_solver_no_columns_d
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6h_identities
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6h_section
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6i_validator_a
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6i_validator_b
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6i_validator_c
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6j_row_span
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6j_linear_sufficient
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6l_finite_witnesses
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6l_negative_controls
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6k_form_constructor_a
+Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6k_form_constructor_b
+Closed under the global context

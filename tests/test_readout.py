@@ -68,3 +68,11 @@ def test_defensive_invariant(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(readout, "_coordinates", lambda rows, target: None)
     with pytest.raises(ArithmeticError):
         query_basis((identity(1),), 1)
+
+
+def test_projection_dimension_mismatch_message() -> None:
+    h = matrix(((1, 0), (0, 0)))
+    with pytest.raises(ValueError, match="projection dimension mismatch"):
+        linear_sufficient(((1,),), (h,), 2)
+    with pytest.raises(ValueError, match="projection dimension mismatch"):
+        linear_sufficient(((1, 0, 0),), (h,), 2)

@@ -15,6 +15,55 @@ research candidates, not public releases or Git tags.
 - Full IFP factorization and physical agency access.
 - Application measurements, duplicate search and registration.
 
+## [1.0.0] - 2026-12-08
+
+Release candidate for v1.0. Not a public release and not a Git tag.
+
+- Editorial status updates after final A4 re-check (no statement or proof change).
+
+### Added
+
+- Formal additions checked in Coq 8.20.1 under `coq/`: C6.6a-l (`RMA_C66.v`,
+  Gaussian elimination and the reflexive generalized inverse constructor),
+  C10.5a-i (`RMA_C105.v`, restricted adaptive certificate) and the M05-M06
+  addenda C14.1-C14.12 and C15.1-C15.7 (`RMA_M05.v`, `RMA_M05_Sat.v`,
+  `RMA_M06.v`). The integrated tree has 125 theorems, each reporting
+  "Closed under the global context"; `coqchk` reports no axioms.
+- MathComp cross-check (`coq_mathcomp/`): an independent formalization on the
+  MathComp matrix library, 71 theorems Closed (Rocq 9.1.1, rocq-mathcomp 2.5.0).
+- Lean 4 / Mathlib cross-check (`lean/`): 20 theorems, `#print axioms` lines
+  only; `lean/lake-manifest.json` is now committed to pin Mathlib's transitive
+  packages.
+- Top-level `Makefile`: `make all` rebuilds the Coq tree and its assumptions
+  targets, the MathComp build, `lake build` and the Python gate.
+- Tests for the two premise checks that previously survived mutation
+  (`projection dimension mismatch` in `readout.py`, `selector returned an
+  invalid operator` in `field.py`); 88 tests, coverage 100%.
+- `CHECK_REPORT*` kernel computation notes disclosing every `vm_compute` use.
+
+### Changed
+
+- Version set to 1.0.0rc1 (package, citation metadata, `rma.__version__`).
+- `RMA_M05.v` and `RMA_M05_Sat.v` use explicit binders instead of `Section`
+  variables and hypotheses; theorem names and statements are unchanged.
+- `scripts/reproduce.py` omits pytest's wall-clock summary so repeated runs are
+  byte-identical, and reports C6.6 as Th_coqc.
+- Development tools are pinned exactly (pytest 9.1.0, pytest-cov 7.1.0,
+  coverage 7.14.1, ruff 0.15.17, reuse 6.3.0, cffconvert 2.0.0).
+- `.gitignore` covers `.nra.cache`; `MANIFEST.sha256` is regenerated from
+  `git ls-files` and now includes `docs/PAPER.md`.
+
+### Lineage
+
+- weld/M.01.v1 is retired as a parent in the active documents; the eight
+  occurrences in the frozen `STATEMENTS.md` are recorded as retired in the
+  errata.
+
+### Compliance
+
+- REUSE 3.x compliance for the integrated tree (MIT headers on the Coq files,
+  `REUSE.toml` annotations), checked with `reuse lint`.
+
 ## [0.3.1] - 2026-12-08
 
 ### Fixed

@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, milestone M01: RMA-C9 restricted scalar generator.
    Carrier d=2, all scalars in Q.  Author: Yaoharee Lahtee. *)
 

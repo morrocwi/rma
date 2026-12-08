@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, common carrier: definitions D01-D07 of
    docs/STATEMENTS.md, finite sums over Q, finite matrices over Q.
    Every scalar is an exact rational (Q).  No real numbers are used.

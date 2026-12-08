@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 -Q . RMA
 RMA_M00_Base.v
 RMA_M00_Rank.v
@@ -6,3 +7,8 @@ RMA_M02_Compose.v
 RMA_M03_Adaptive.v
 RMA_M04_Readout.v
 RMA_M05_Rotation.v
+RMA_C105.v
+RMA_C66.v
+RMA_M05.v
+RMA_M05_Sat.v
+RMA_M06.v

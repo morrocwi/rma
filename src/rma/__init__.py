@@ -36,7 +36,7 @@ from .quotient import FiniteSystem, Refusal, admit
 from .readout import decode, linear_sufficient, query_basis
 from .scalar import metric, rotation_factor, scalar_step
 
-__version__ = "0.3.1"
+__version__ = "1.0.0"
 
 __all__ = [
     "BasisCertificate", "FiniteSystem", "Rect", "Refusal", "admit",

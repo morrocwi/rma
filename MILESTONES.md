@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # rma — Milestones and A4 acceptance contract
 
-Author: Yaoharee Lahtee. Version: 0.3.1. Target: v1.0. PRIVATE. Release: HOLD.
+Author: Yaoharee Lahtee. Version: 1.0.0. Target: v1.0. PRIVATE. Release: HOLD.
 
 ## Per-milestone gate
 
@@ -23,7 +23,7 @@ claim as optional cannot discharge a milestone.
 | M01 Genesis | `scalar.py`; C9.1–C9.7; indexed tests | Required statements compiled, exact scalar and domain controls pass, declared restrictions audited | Restricted formal gate PASS (custodian report); current A4 gates pending | C8.1 and `test_c9_*`; maker pass relayed |
 | M02 Algebra | `core.py`, `field.py`; C1.1–C4.4 | Ordered action, structural laws, coordinate transport and ledgers accepted exactly; all parent and audit gates | Restricted formal gate PASS (custodian report); current A4 gates pending | `test_c1_*`–`test_c4_*`, C8.2–C8.5; relayed |
 | M03 Matrix fields | `field.py`, `quotient.py`; C10.1–C10.4, C12.1–C12.3 | Replay and finite transition/readout certificates accepted; adaptive semantics distinguished; same deterministic selector and exact prior records | Restricted formal gate PASS (custodian report); general scope OPEN | Indexed tests; C10.5 NOT RUN |
-| M04 Tape/readout | `readout.py`, `certificates.py`, `quotient.py`; C5, C6, C11, C13 | Checked section and basis certificates, negative witnesses, ordered replay; universal proofs for declared scope; no deletion or physical access claim | Restricted formal gate PASS (custodian report); general scope OPEN | Indexed tests including C6.6; general construction and physical access OPEN |
+| M04 Tape/readout | `readout.py`, `certificates.py`, `quotient.py`; C5, C6, C11, C13 | Checked section and basis certificates, negative witnesses, ordered replay; universal proofs for declared scope; no deletion or physical access claim | Restricted formal gate PASS (custodian report); general scope OPEN | Indexed tests including C6.6; general construction is Th_coqc via C6.6a-l (12/12 EXACT) plus `rma_c6_6b_column_invariant`; physical access OPEN |
 | M05 Rotation | `scalar.py`, C7.1–C7.6 | Restricted rotation/rank statements formally accepted; declared general finite invariance scope checked | Restricted C7 formal gate PASS; OPEN general case | C8.6 and `test_c7_*`; no general classification |
 | M06 Computational measurements | O07, frozen workload, operation/storage/exact-error report | Count convention, parameters and all metadata costs stated; exact error vs task reference; measured counts only, comparator in labelled side column | OPEN | No workload report |
 | M07 Registry and duplicate search | O08, registration intake, duplicate search report | Search existing objects first; register accepted objects without renaming known results | OPEN | No submission or completed duplicate audit |
@@ -34,8 +34,10 @@ claim as optional cannot discharge a milestone.
 - O01/C10.5: full admissible IFP successor factorization and autonomous
   selector derivation; required future readouts preserved.
 - O02/O03/C6.6: general section/basis construction algorithm correctness and
-  termination, including empty shapes; certificates are checked by Python but
-  not yet formally certified. C6.4/C6.5 rank claims are accepted per checker report.
+  termination, including empty shapes: discharged by C6.6a-l (Th_coqc,
+  coq/RMA_C66.v; 12/12 EXACT, plus the public per-prefix theorem
+  `rma_c6_6b_column_invariant`). Open only: verification of the Python
+  interpreter itself. C6.4/C6.5 rank claims are accepted per checker report.
 - O04: physical agency can obtain the required sufficient queries from
   licensed accessible records; an abstract projection is not physical access.
 - O05: general finite invariant-subspace and recurrence classification under
@@ -87,7 +89,7 @@ current archive acceptance remains pending. See docs/FORMAL_ACCEPTANCE.md.
 
 ### A4-V — Version and CI
 
-- [ ] V01 SemVer 2.0, initial candidate v0.1.0 retained as history; current package 0.3.1.
+- [ ] V01 SemVer 2.0, initial candidate v0.1.0 retained as history; current package 1.0.0.
 - [ ] V02 Package and citation current metadata consistent; immutable historical source exempted.
 - [ ] V03 Keep a Changelog format.
 - [ ] V04 Private GitHub Actions CI runs pytest and custodian's `make coq`.

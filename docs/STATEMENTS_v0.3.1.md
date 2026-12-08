@@ -55,8 +55,10 @@ update and Tape append expressions in IFP ME v2.6, page 3.
 
 Its status is a declared restricted realization.
 
-The parent weld/M.01.v1 licenses the root transition lineage,
-not the particular scalar coefficients.
+The root transition interface is recorded in EQ-015/M.02.v1
+(Definition; interface only). The restricted scalar coefficients
+are declared choices of the ME v2.6 realization, not inferred from
+that interface.
 
 The parent EQ-009/E.01.v1 supplies append-only record semantics,
 not the specific quadratic append formula.
@@ -249,7 +251,8 @@ condition on the restricted realization.
 
 No arbitrary P(A,Hlist) is assumed reachable from IFP.
 
-Parent: weld/M.01.v1; EQ-009/E.01.v1.
+Parent: EQ-009/E.01.v1 (append semantics only); none in Toledo
+for this mathematical operator construction.
 Status: NEW DERIVATION / PROPOSAL.
 Tier: Definition.
 
@@ -1959,7 +1962,8 @@ Proof sketch:
 4. Rearrange the equality.
 5. The second endpoint coordinate is x.
 
-Parent: weld/M.01.v1; MQ08-stepper/P.01.v1.
+Parent: none in Toledo for the restricted scalar update;
+IFP ME v2.6, page 3 (declared Reader realization).
 Specific scalar realization: none in Toledo.
 Tier: Th_coqc (custodian report; registry admission PROPOSAL).
 
@@ -1982,7 +1986,8 @@ Proof sketch:
 3. The coefficient is nonzero.
 4. Divide by that coefficient.
 
-Parent: weld/M.01.v1; IDM:DECISION (IDM axiom, not yet in Toledo).
+Parent: local RMA-C9.1 (registry PROPOSAL); IDM:DECISION
+(IDM axiom, not yet in Toledo).
 Tier: Th_coqc (custodian report; registry admission PROPOSAL).
 
 ### RMA-C9.3 — Quadratic append
@@ -2164,7 +2169,8 @@ Proof sketch:
 3. Apply RMA-C1.1 to the prefix and selected operator.
 4. Induct over the finite context sequence.
 
-Parent: weld/M.01.v1; IDM:FOLD (IDM axiom, not yet in Toledo).
+Parent: IDM:FOLD (IDM axiom, not yet in Toledo); none in Toledo
+for this supplied adaptive-execution construction.
 Tier: Th_coqc (custodian report; registry admission PROPOSAL).
 
 ### RMA-C10.2 — Tape prefix preservation
@@ -2224,7 +2230,8 @@ Proof sketch:
 4. Apply finite induction on the prefix length.
 5. Ordered execution records concatenate.
 
-Parent: weld/M.01.v1; IDM:FOLD (IDM axiom, not yet in Toledo).
+Parent: IDM:FOLD (IDM axiom, not yet in Toledo); none in Toledo
+for this supplied adaptive-execution construction.
 Tier: Th_coqc (custodian report; registry admission PROPOSAL).
 
 ### RMA-C10.4 — Adaptive nonidentification witness
@@ -2275,7 +2282,8 @@ Proof sketch:
 4. Evaluate both on z=(1,1).
 5. The first endpoint components differ.
 
-Parent: weld/M.01.v1; weld/E.06.v1.
+Parent: weld/E.06.v1 (noncollapse); local RMA-C9
+(registry PROPOSAL); none in Toledo for this selector witness.
 Tier: Th_coqc (custodian report; registry admission PROPOSAL).
 
 Conclusion scope:
@@ -2837,7 +2845,8 @@ not identify irrationality or transcendence.
 
 No open number-theoretic problem is claimed solved.
 
-Parent: weld/M.01.v1; IDM:DECISION (IDM axiom, not yet in Toledo).
+Parent: IDM:DECISION (IDM axiom, not yet in Toledo);
+none in Toledo for the proposed number-genesis bridge.
 Status: OPEN.
 
 ### O07 — Computational measurements

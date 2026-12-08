@@ -3,6 +3,8 @@
 """Run every exact fixture; report one row per statement ID."""
 
 import ast
+import contextlib
+import io
 import json
 import os
 import re
@@ -49,7 +51,13 @@ def main() -> int:
         raise RuntimeError("normal/optimized diagnostic mismatch")
     print("FROZEN_COUNTS", json.loads(outputs[0]), flush=True)
     ledger = Ledger()
-    result = pytest.main(["-q", "tests"], plugins=[ledger])
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        result = pytest.main(
+            ["-q", "-p", "no:cacheprovider", "tests"], plugins=[ledger])
+    # Wall-clock time is the only nondeterministic part of the pytest summary.
+    print(re.sub(r" in \d+\.\d+s( \(\d+:\d{2}:\d{2}\))?", "", buffer.getvalue()),
+          end="", flush=True)
     failed = bool(result)
     print("ID | tier | exact fixture | formal status")
     for key in sorted(EXPECTED, key=lambda k: tuple(map(int, k[5:].split(".")))):
@@ -59,9 +67,12 @@ def main() -> int:
         else:
             status = "PASS" if reports == ["passed"]*3 else "FAIL/MISSING"
             failed |= status != "PASS"
-        formal = ("OPEN" if key in OPEN or key == "RMA-C6.6" else
+        formal = ("OPEN (unrestricted; restricted C10.5a-i Th_coqc in coq/RMA_C105.v)"
+                  if key in OPEN else
+                  "Th_coqc (coq/RMA_C66.v; mathematical constructor closed)"
+                  if key == "RMA-C6.6" else
                   "N/A" if key.startswith("RMA-C8.") else
-                  "Th_coqc (custodian report; not compiled here)")
+                  "Th_coqc (coq/, Closed under the global context)")
         print(f"{key} | finite_diagnostic | {status} | {formal}")
     if set(ledger.reports) != EXPECTED - OPEN:
         failed = True
