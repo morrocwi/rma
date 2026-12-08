@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 # rma — Retained Matrix Algebra
 
 Author: Yaoharee Lahtee  
-Version: 1.0.0rc1  
+Version: 1.0.0  
 Repository: https://github.com/morrocwi/rma  
 Visibility requirement: PRIVATE  
 Acceptance target: A4  

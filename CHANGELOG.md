@@ -15,7 +15,7 @@ research candidates, not public releases or Git tags.
 - Full IFP factorization and physical agency access.
 - Application measurements, duplicate search and registration.
 
-## [1.0.0rc1] - 2026-12-08
+## [1.0.0] - 2026-12-08
 
 Release candidate for v1.0. Not a public release and not a Git tag.
 

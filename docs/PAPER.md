@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 **Yaoharee Lahtee** — sole author
 
-Release: rma 1.0.0rc1 | Release candidate | Acceptance: HOLD  
+Release: rma 1.0.0 | Acceptance: accepted by author 2026-12-08  
 Accepted executable baseline: v0.3.1 | Evidence cutoff: 2026-12-08  
 Repository: <https://github.com/morrocwi/rma> (PRIVATE)
 
