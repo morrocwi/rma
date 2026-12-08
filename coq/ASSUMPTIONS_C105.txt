@@ -1,0 +1,18 @@
+Constant RMA.RMA_C105.rma_c10_5a_mode_append
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5b_successor
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5c_readout
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5d_commute
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5e_horizon
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5f_refusal
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5g_decision
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5h_empty_image
+Closed under the global context
+Constant RMA.RMA_C105.rma_c10_5i_fixture
+Closed under the global context
