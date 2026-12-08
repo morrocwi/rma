@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, addendum M05 (docs/STATEMENTS_M05_M06.md):
    D56.4 membership and saturation as a fuelled Fixpoint, and the
    statements C14.5 (termination and certificate), C14.6A (finite

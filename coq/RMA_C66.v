@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, addendum C6.6 (docs/STATEMENTS_C6_6.md):
    finite certificate construction.  D66.2 elimination with shadow E,
    greedy basis selection, total certificate constructor, section,

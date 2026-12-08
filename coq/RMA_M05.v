@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, addendum M05 (docs/STATEMENTS_M05_M06.md, C14.x):
    finite lifted transfer, mode-indexed invariant query certificates,
    exact membership and refusal, minimal dimension, rotation return,

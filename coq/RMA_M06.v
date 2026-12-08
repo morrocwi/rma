@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, addendum M06 (docs/STATEMENTS_M05_M06.md, C15.x):
    counted exact rational kernels, three labelled execution methods,
    logical storage and payload accounting, frozen workload table.

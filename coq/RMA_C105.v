@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, addendum C10.5 (docs/STATEMENTS_C10_5.md):
    restricted adaptive-field closure, items RMA-C10.5a .. RMA-C10.5i.
    Definitions D105.1-D105.5 are built on the coq/ base carrier
