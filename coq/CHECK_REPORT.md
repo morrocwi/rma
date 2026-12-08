@@ -184,3 +184,9 @@ Lineage:
 6. **C7.1 and C7.2 parent EQ-001/P.11.v1.** This entry is status `unverified`, tier `untagged`.
    Cite a current parent, or record why an unverified parent is acceptable.
 7. **C6.6 and C10.5.** These remain OPEN as declared. Nothing was compiled for them.
+
+## Lineage note (2026-12-08)
+
+The parent-check column above was produced against the registry before the 2026-12-08 contamination review. weld/M.01.v1 has since been RETIRED as a parent for RMA (classification BORROWED-LOADBEARING); the 'ok' marks for weld/M.01.v1 in rows C9.1, C9.2, C10.1, C10.3 and C10.4 record that the code existed then, not that it is an active parent now. Active parents are those in docs/STATEMENTS_ERRATA.md. No theorem, statement or proof is affected: parents are lineage metadata, not proof hypotheses.
+
+Naming note: RMA_C105.v defines an inductive constructor named `Admitted` (the admission-decision outcome of C10.5g). It is a data constructor, not the Coq `Admitted.` command. A scan for incomplete proofs should match `Admitted\.` at the end of a proof and `admit\.`; both return 0 hits.
