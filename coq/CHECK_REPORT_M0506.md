@@ -211,17 +211,21 @@ SHA-256 prefixes (sha256sum, 16 hex digits) of the Coq sources of this record:
 
 | file | sha256 prefix |
 |---|---|
-| RMA_M05.v | 0f31484ad3240850 |
-| RMA_M05_Sat.v | 57e6fd1013e86567 |
+| RMA_M05.v | f412f135956eb283 |
+| RMA_M05_Sat.v | fe99f480a8e8443b |
 | RMA_M06.v | cda6cfe133f44a38 |
 
-`RMA_M05.v` (`Section Graph`) and `RMA_M05_Sat.v` (`Section Saturation`) no
-longer use `Section`, `Variable` or `Hypothesis`. Every definition and lemma
+`RMA_M05.v` (formerly `Section Graph`) and `RMA_M05_Sat.v` (formerly
+`Section Saturation`) no longer use `Section`, `Variable` or `Hypothesis`; the
+two empty `Section`/`End` shell pairs that remained after the first refactor
+were deleted in a later round (no `Variable`, `Context` or `Hypothesis` was
+inside them). Every definition and lemma
 takes its former section variables and hypotheses as explicit binders, in the
 order Coq's section discipline had generalized them. No theorem name or
 statement changed: `Check` on all 29 `Theorem rma_c14_*` / `rma_c15_*`
 declarations prints byte-identical types before and after (202 lines compared
-with `cmp`). `make -C coq` gives 0 errors and 0 warnings;
+with `cmp`); the same `Check` output (818 lines) was diffed byte-identical again
+before and after deleting the empty shells. `make -C coq` gives 0 errors and 0 warnings;
 `make assumptions_m0506` gives 29 theorems, 29 "Closed under the global context".
 After the refactor no `Section`/`Variable`/`Hypothesis`/`Context` line occurs in
 any `coq/*.v` file.
@@ -236,6 +240,6 @@ RMA_M05_Rotation.v 6, RMA_M05.v 5 (`c14_5_witness`), RMA_M05_Sat.v 1,
 RMA_M06.v 2 (C15.7, `rma_c15_7_alphabet` and `table_okb`), RMA_C66.v 12,
 RMA_C105.v 53. Each result is a closed `eq_refl`-style term checked by the
 kernel, so it is part of the proof term, not an unchecked oracle. `Print
-Assumptions` stays "Closed under the global context" for all 124 theorems, and
+Assumptions` stays "Closed under the global context" for all 125 theorems, and
 `coqchk` reports no axioms. The reliance is on the correctness of Coq's kernel
 virtual machine, as stated in `CHECK_REPORT.md`.

@@ -4,6 +4,8 @@ Constant RMA.RMA_C66.rma_c6_6a_row_invariant
 Closed under the global context
 Constant RMA.RMA_C66.rma_c6_6b_pivot_bound
 Closed under the global context
+Constant RMA.RMA_C66.rma_c6_6b_column_invariant
+Closed under the global context
 Constant RMA.RMA_C66.rma_c6_6b_scan_bounds
 Closed under the global context
 Constant RMA.RMA_C66.rma_c6_6c_solver_success

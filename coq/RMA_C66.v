@@ -739,6 +739,25 @@ Proof.
   rewrite Nat.max_l by lia. apply Nat.mul_le_mono_r. fold st in H1, H2. unfold k. lia.
 Qed.
 
+(* RMA-C6.6b, per-prefix form: the invariant after the first j columns, 0<=j<=n. *)
+Theorem rma_c6_6b_column_invariant : forall p n (A : mat) (t : vec) j,
+  (j <= n)%nat ->
+  let st := eliminate p j 0 (init n A t) in
+  let k := ek st in
+  (k <= Nat.min j p)%nat /\ length (epiv st) = k
+  /\ incr (epiv st) /\ below j (epiv st)
+  /\ (forall i h, (i < p)%nat -> (h < k)%nat ->
+        eM st i (nth h (epiv st) 0%nat) == if Nat.eqb i h then 1 else 0)
+  /\ (forall i c, (k <= i < p)%nat -> (c < j)%nat -> eM st i c == 0).
+Proof.
+  intros p n A t j Hj st k.
+  destruct (init_inv p n A t) as [H1 [H2 H3]].
+  destruct (elim_inv p (aug n A t) j 0 (init n A t) H1 H2 H3) as [P _].
+  rewrite Nat.add_0_l in P. fold st in P.
+  destruct P as [G1 [G2 [G3 [G4 [G5 [G6 G7]]]]]]. unfold k.
+  split; [lia|]. repeat split; try assumption.
+Qed.
+
 (* Scan costs: candidates examined by find and by forallb. *)
 Fixpoint find_cost {X} (f : X -> bool) (g : X -> nat) (l : list X) : nat :=
   match l with

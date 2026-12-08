@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # One command rebuilds the integrated tree:  make all
 #   coq        Coq 8.20.1 build of coq/ plus the four assumptions targets
-#              (expects 59 + 9 + 27 + 29 = 124 "Closed under the global context")
+#              (expects 59 + 9 + 28 + 29 = 125 "Closed under the global context")
 #   mathcomp   MathComp cross-check (Rocq 9.1.1 + rocq-mathcomp 2.5.0): 71 Closed
 #   lean       Lean 4 / Mathlib cross-check: `lake build`, 20 `#print axioms` lines
 #   python     pytest, coverage (fail under 100) and ruff
@@ -16,13 +16,13 @@ PYTHON ?= python3
 .PHONY: all coq mathcomp lean lean-cache python
 
 all: coq mathcomp lean python
-	@echo "ALL OK: coq 124/124, mathcomp 71/71, lean 20/20, python"
+	@echo "ALL OK: coq 125/125, mathcomp 71/71, lean 20/20, python"
 
 coq:
 	$(MAKE) -C coq coq
 	$(MAKE) -C coq assumptions assumptions_c105 assumptions_c66 assumptions_m0506
-	@test "$$(cat coq/ASSUMPTIONS.txt coq/ASSUMPTIONS_C105.txt coq/ASSUMPTIONS_C66.txt coq/ASSUMPTIONS_M0506.txt | grep -c 'Closed under the global context')" = 124
-	@echo "coq: 124 Closed"
+	@test "$$(cat coq/ASSUMPTIONS.txt coq/ASSUMPTIONS_C105.txt coq/ASSUMPTIONS_C66.txt coq/ASSUMPTIONS_M0506.txt | grep -c 'Closed under the global context')" = 125
+	@echo "coq: 125 Closed"
 
 mathcomp:
 	$(MAKE) -C coq_mathcomp assumptions COQC="$(MC_COQC)"

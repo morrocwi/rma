@@ -172,7 +172,6 @@ Qed.
 (* D56.4: the saturation algorithm                                     *)
 (* ------------------------------------------------------------------ *)
 
-Section Saturation.
 
 (* Retained state: per-mode row lists with provenance, per-mode right
    inverses, insertion count, row-membership-test count. *)
@@ -736,7 +735,6 @@ Proof.
                   (ppath st a) (pidx st a) Ha HE (HB a Ha) Hprov HW HF)).
 Qed.
 
-End Saturation.
 
 (* ------------------------------------------------------------------ *)
 (* Quadratic-carrier statements: s = d(d+1)/2, T_k = T(A_k) (D56.2)    *)

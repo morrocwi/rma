@@ -2,6 +2,7 @@ From RMA Require Import RMA_C66.
 Locate rma_c6_6a_elementary. Print Assumptions rma_c6_6a_elementary.
 Locate rma_c6_6a_row_invariant. Print Assumptions rma_c6_6a_row_invariant.
 Locate rma_c6_6b_pivot_bound. Print Assumptions rma_c6_6b_pivot_bound.
+Locate rma_c6_6b_column_invariant. Print Assumptions rma_c6_6b_column_invariant.
 Locate rma_c6_6b_scan_bounds. Print Assumptions rma_c6_6b_scan_bounds.
 Locate rma_c6_6c_solver_success. Print Assumptions rma_c6_6c_solver_success.
 Locate rma_c6_6d_refusal. Print Assumptions rma_c6_6d_refusal.

@@ -34,8 +34,10 @@ claim as optional cannot discharge a milestone.
 - O01/C10.5: full admissible IFP successor factorization and autonomous
   selector derivation; required future readouts preserved.
 - O02/O03/C6.6: general section/basis construction algorithm correctness and
-  termination, including empty shapes; certificates are checked by Python but
-  not yet formally certified. C6.4/C6.5 rank claims are accepted per checker report.
+  termination, including empty shapes: discharged by C6.6a-l (Th_coqc,
+  coq/RMA_C66.v; 12/12 EXACT, plus the public per-prefix theorem
+  `rma_c6_6b_column_invariant`). Open only: verification of the Python
+  interpreter itself. C6.4/C6.5 rank claims are accepted per checker report.
 - O04: physical agency can obtain the required sufficient queries from
   licensed accessible records; an abstract projection is not physical access.
 - O05: general finite invariant-subspace and recurrence classification under

@@ -87,14 +87,14 @@ and exhaustive hypothesis mutation coverage remain pending.
 
 | directory | content | result |
 |---|---|---|
-| `coq/` | Coq 8.20.1: base C1-C13, C6.6a-l, C10.5a-i, M05-M06 (C14, C15) | 124 theorems Closed under the global context |
+| `coq/` | Coq 8.20.1: base C1-C13, C6.6a-l, C10.5a-i, M05-M06 (C14, C15) | 125 theorems Closed under the global context |
 | `coq_mathcomp/` | independent MathComp cross-check (Rocq 9.1.1, rocq-mathcomp 2.5.0) | 71 Closed |
 | `lean/` | independent Lean 4 / Mathlib cross-check (`lake-manifest.json` pinned) | 20 `#print axioms` lines |
 
 Each directory has its own report (`coq/CHECK_REPORT*.md`,
 `coq_mathcomp/MC_REPORT.md`, `lean/LEAN_REPORT.md`). One command rebuilds the
 whole integrated tree (Coq build and assumptions targets, MathComp, `lake
-build`, pytest, coverage and ruff) and checks the counts 124, 71 and 20:
+build`, pytest, coverage and ruff) and checks the counts 125, 71 and 20:
 
 ```sh
 make all
@@ -108,7 +108,7 @@ Mathlib cache (`make lean-cache` once) and the `dev` extra. Individual steps are
 A passing test does not confer Th_coqc. Do not promote a statement until the
 custodian confirms the exact formal statement, successful compilation and
 closed assumptions. General full-IFP factorization, physical agency access,
-general basis construction certification, application measurements, duplicate
+verification of the Python interpreter (general basis construction is Th_coqc: C6.6a-l, 12/12 EXACT, with the public C6.6b theorem `rma_c6_6b_column_invariant`), application measurements, duplicate
 search, registration and release authorization remain open.
 
 ## License

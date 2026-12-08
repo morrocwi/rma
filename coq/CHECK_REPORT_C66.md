@@ -21,13 +21,13 @@ Checked: 2026-12-08 18:40 +07.
   A grep over RMA_C66.v confirms this.
 - Build: `make -C coq` (8 files in dependency order). Output: **0 errors, 0 warnings**.
 - `make -C coq assumptions_c66` runs `Print Assumptions` on every `Theorem rma_c6_6*`:
-  **27/27 report "Closed under the global context"**. Output: `ASSUMPTIONS_C66.txt`.
+  **28/28 report "Closed under the global context"**. Output: `ASSUMPTIONS_C66.txt`.
   The original `make -C coq assumptions` still reports 59/59 closed; `ASSUMPTIONS.txt`
   is unchanged.
 
 | file | content | sha256 prefix |
 |---|---|---|
-| RMA_C66.v | D66.2, greedy, constructor, section, validator, row span, query_basis, C6.6a-l | 3acc6044cea56c99 |
+| RMA_C66.v | D66.2, greedy, constructor, section, validator, row span, query_basis, C6.6a-l | 9a3abe81def3a8df |
 
 ## 2. Modelling conventions (declared choices)
 
@@ -64,7 +64,7 @@ Checked: 2026-12-08 18:40 +07.
 | ID | Coq theorem(s) | class | Closed? | carrier / statement line quoted |
 |---|---|---|---|---|
 | C6.6a | `rma_c6_6a_row_invariant`, `rma_c6_6a_elementary` | EXACT | yes | "Statement: at every such finite prefix, M=E*[A|t]. There exists an explicit inverse V:(p,p) with E*V=V*E=I_p." |
-| C6.6b | `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds` (width: `solve_ext`) | EXACT | yes | "0<=k<=min(j,p) ... M[i,c]=0 for k<=i<p and 0<=c<j ... at most min(p,n) swaps, min(p,n) row divisions, and min(p,n)*max(p-1,0) row additions." |
+| C6.6b | `rma_c6_6b_column_invariant` (per-prefix, 0<=j<=n), `rma_c6_6b_pivot_bound`, `rma_c6_6b_scan_bounds` (width: `solve_ext`) | EXACT | yes | "after processing the first j columns: 0<=k<=min(j,p) ... M[i,c]=0 for k<=i<p and 0<=c<j" (covered for every 0<=j<=n by `rma_c6_6b_column_invariant`, public since the third fix round, proved from `init_inv` and `elim_inv`); "... at most min(p,n) swaps, min(p,n) row divisions, and min(p,n)*max(p-1,0) row additions." |
 | C6.6c | `rma_c6_6c_solver_success` | EXACT | yes | "Statement A: if D66.2 returns Solved(x), then A*x=t. ... Statement B: for any supplied solution x0 with A*x0=t, D66.2 returns Solved(x)" |
 | C6.6d | `rma_c6_6d_refusal`, `rma_c6_6d_empty_rows`, `rma_c6_6d_dichotomy` | EXACT | yes | "u*A=0 in Row(n) / u*t!=0 in Q ... For p=0 the refusal branch is impossible." |
 | C6.6e | `rma_c6_6e_greedy_invariant` | EXACT | yes | "for every prefix i, selected is strictly increasing with entries in Idx(i), B_i=R_i*W_i, and there exist finite matrices L_i:(i,r_i), Jstar_i:(s,r_i)" |
@@ -90,7 +90,7 @@ Scope notes, quoted:
   formal content is that the validator returns false on a declared shape mismatch.
 
 Totals: EXACT 12 / STRENGTHENED-HYP 0 / FALSE 0 / ILL-POSED 0 / NOT-PROVED-YET 0.
-Theorems: 27, Closed: 27.
+Theorems: 28, Closed: 28.
 
 ## 4. Sanity computations (vm_compute, kernel-checked)
 
@@ -140,5 +140,5 @@ No statement is false or needs a stronger hypothesis. Editorial items:
 RMA_C66.v uses `vm_compute` on 12 lines (the witness of C6.6i, the closed
 instances of C6.6l and the sanity computations of section 4).
 `native_compute` is not used. The results are kernel-checked;
-`assumptions_c66` reports 27/27 "Closed under the global context" and `coqchk`
+`assumptions_c66` reports 28/28 "Closed under the global context" and `coqchk`
 reports no axioms.

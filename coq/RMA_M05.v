@@ -104,7 +104,6 @@ Qed.
 (* coordinate carrier X with transfer TT, so C14.8 reuses it).         *)
 (* ------------------------------------------------------------------ *)
 
-Section Graph.
 Definition esrc (E : list (nat * nat * nat)) (x : nat) : nat := fst (fst (nth x E (0%nat, 0%nat, 0%nat))).
 Definition elab (E : list (nat * nat * nat)) (x : nat) : nat := snd (fst (nth x E (0%nat, 0%nat, 0%nat))).
 Definition etgt (E : list (nat * nat * nat)) (x : nat) : nat := snd (nth x E (0%nat, 0%nat, 0%nat)).
@@ -411,7 +410,6 @@ Proof.
     apply IH; auto. apply (rstep_rel d s As X TT E r w Bm Lm Wm Dm LIFT Ctx sel idx adv eidx); auto.
 Qed.
 
-End Graph.
 
 (* ------------------------------------------------------------------ *)
 (* Quadratic-carrier instances of C14.2, C14.3, C14.6B                 *)

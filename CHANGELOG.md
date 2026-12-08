@@ -25,7 +25,7 @@ Release candidate for v1.0. Not a public release and not a Git tag.
   Gaussian elimination and the reflexive generalized inverse constructor),
   C10.5a-i (`RMA_C105.v`, restricted adaptive certificate) and the M05-M06
   addenda C14.1-C14.12 and C15.1-C15.7 (`RMA_M05.v`, `RMA_M05_Sat.v`,
-  `RMA_M06.v`). The integrated tree has 124 theorems, each reporting
+  `RMA_M06.v`). The integrated tree has 125 theorems, each reporting
   "Closed under the global context"; `coqchk` reports no axioms.
 - MathComp cross-check (`coq_mathcomp/`): an independent formalization on the
   MathComp matrix library, 71 theorems Closed (Rocq 9.1.1, rocq-mathcomp 2.5.0).

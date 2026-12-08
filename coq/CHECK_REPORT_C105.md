@@ -4,6 +4,8 @@ Checker: independent Coq formalization of the addendum
 `docs/STATEMENTS_C10_5.md` ("restricted adaptive-field closure", 686 lines,
 sha256 prefix c08f2fa9a5a67ea8,
 committed byte-identical to the custodian's copy).
+Note: prefix c08f2fa9 is the first delivery (historical); the current reconciled
+`docs/STATEMENTS_C10_5.md` has sha256 prefix b59df56ab2d44fbb.
 The maker proposed the statements. Every proof here was written by the checker.
 No maker proof sketch or Python result was used as evidence.
 Author: Yaoharee Lahtee. Checked: 2026-12-08 18:30 +0700.
