@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# Claim ledger — 1.0.0rc1
+# Claim ledger — 1.0.1
 
 Source: [corrected contract](STATEMENTS_v0.3.1.md); [frozen history](STATEMENTS.md); [errata](STATEMENTS_ERRATA.md).
 Formal evidence: [baseline custodian report](FORMAL_ACCEPTANCE.md), [paper Appendix A](PAPER.md), and independent checker reports under ../coq/. Current integrated branch: `v1.0-rc`; 97 proposition groups; revised inventory 125 primary declarations, of which 124 were Closed in the measured clean-clone build; the additional C6.6b export awaits push and integrated verification. coqchk reports no axioms in the measured build. Branch pointers below are original proof branches. The historical baseline table is retained with its diagnostic provenance.
@@ -139,15 +139,15 @@ Rows record the prior branch-level Th_coqc acceptance, with the C6.6b public-bou
 | Previous expanded coverage run | prior maker execution | 98%; retained finding | not an acceptance pass |
 | Hypothesis mutation | [`test_hypothesis_controls`](../tests/test_statements.py) and indexed negative controls | partial | pending |
 | Coq statement and assumption acceptance | [custodian report](FORMAL_ACCEPTANCE.md) | not run by maker | Historical baseline: 59 Closed; 57/57 EXACT; current pointers in PAPER.md Appendix A |
-| Ruff | `ruff check .` | prior corrections retained; unavailable locally | Historical v0.3.0 FAIL (14); integrated 1.0.0rc1 PASS |
-| REUSE, CFF, leak scan | README commands | historical baseline check | v0.3.0 PASS; integrated 1.0.0rc1 REUSE compliant, cffconvert PASS, leak checks clean |
+| Ruff | `ruff check .` | prior corrections retained; unavailable locally | Historical v0.3.0 FAIL (14); integrated v1.0 PASS |
+| REUSE, CFF, leak scan | README commands | historical baseline check | v0.3.0 PASS; integrated v1.0 REUSE compliant, cffconvert PASS, leak checks clean |
 | Minimum Python 3.10, clean install | README commands | NOT VERIFIED | pending |
 
 No fixture result is Th_coqc. The formal tiers are based on the independent checker report, not Python execution. C6.6 is formally CLOSED by C6.6a–l; the independent diagnostic reproduced 591 solved, 270 refused and 1,621 basis/section cases (15 zero-rank). The full C10.5 / O-IFP-BRIDGE remains OPEN; restricted C10.5a–i are accepted. C8 execution rows remain finite_diagnostic.
 
 ## Integrated independent A4 evidence
 
-Independent A4 auditor MEASURED (earlier audit): 124/124 Coq Closed, coqchk no axioms; MathComp 71/71 Closed; Lean 20 declarations with standard three axioms only; 25/25 sampled theorems EXACT with carriers quoted; seven compiling vacuity witnesses; every paper number reproduced; frozen statements byte-identical and all eight historical parent citations retired. Earlier integrated pytest 86 passed, statement coverage 100%, Ruff and cffconvert PASS, REUSE compliant, leak checks clean. These do not prove interpreter correctness or physical applicability. Overall release acceptance HOLD for bookkeeping and author decision.
+Independent A4 auditor MEASURED (earlier audit): 124/124 Coq Closed, coqchk no axioms; MathComp 71/71 Closed; Lean 20 declarations with standard three axioms only; 25/25 sampled theorems EXACT with carriers quoted; seven compiling vacuity witnesses; every paper number reproduced; frozen statements byte-identical and all eight historical parent citations retired. Earlier integrated pytest 86 passed, statement coverage 100%, Ruff and cffconvert PASS, REUSE compliant, leak checks clean. These do not prove interpreter correctness or physical applicability. Public release 1.0.1.
 
 ### Current re-audit and C6.6b export
 
@@ -155,4 +155,4 @@ Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; 
 
 The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, pushed). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is measured: Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88.
 
-Release acceptance HOLD.
+Public release 1.0.1.

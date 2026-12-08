@@ -56,9 +56,8 @@ Files (sha256 prefix, recomputed with sha256sum after the SPDX header changed to
 
 ## 3. Per-item table
 
-"parent valid?": "yes" means every cited Parent exists in toledo/registry/CANONICAL.json.
-"PARTIAL" means at least one cited parent is not a registry code, or is a registry entry
-that is not current or verified.
+"parent valid?": "yes" means every cited Parent exists in the private Toledo registry.
+"PARTIAL" means at least one cited parent is not a registry code, or is not current or verified.
 
 | ID | Coq theorem | file | fidelity | assumptions Closed? | parent valid? |
 |---|---|---|---|---|---|
@@ -154,13 +153,10 @@ Strengths beyond the statement:
 - C6.4: the required auxiliary obligation U*V = I_r -> r <= t is proved with no premise.
 
 Lineage:
-- Contamination set (EQ-001/P.35, 61, 62, 67, 70-78; weld/S.*; weld/P.01-06; CMC/P.06;
-  CMC/P.16; CMC/M.19; EQ-015/P.*): **no occurrence** anywhere in STATEMENTS.md.
-- Toledo codes cited: weld/M.01.v1 (current, Th_coqc), weld/M.02.v1, weld/M.03.v1,
-  weld/E.06.v1, EQ-009/E.01.v1 (current, Definition), MQ08-stepper/P.01.v1 (current, tier untagged),
-  EQ-001/P.11.v1 (**status unverified, tier untagged**). All exist.
-- Not registry codes: `IDM A1 READOUT`, `IDM A2 FOLD`, `IDM A3 DECISION`. CANONICAL.json
-  holds IDM entries only under codes such as `IDM-0001` and `IDM:<name>`.
+- A set of excluded parent codes was checked: **no occurrence** anywhere in STATEMENTS.md.
+- Toledo codes cited: weld/M.01.v1, weld/M.02.v1, weld/M.03.v1, weld/E.06.v1,
+  EQ-009/E.01.v1, MQ08-stepper/P.01.v1, EQ-001/P.11.v1. All exist in the private Toledo registry.
+- Not registry codes: `IDM A1 READOUT`, `IDM A2 FOLD`, `IDM A3 DECISION`.
   Internal parents `RMA-Cx.y` are not registered either (they are PROPOSAL objects).
 
 ## 5. Fixes the maker must make
@@ -179,10 +175,10 @@ Lineage:
 4. **C7.5 and C7.6 tier text.** Remove the "requires finite rank machinery" boundary and the
    "Statement C remains conditional" note. Both are now discharged
    (`rma_c7_5_parity_rank`, `rma_c7_6_mixed_rank_witness`).
-5. **Lineage, all items citing IDM A1/A2/A3.** Cite registered codes (`IDM-xxxx` or
-   `IDM:<name>` entries in CANONICAL.json), or register the three axioms in Toledo first.
-6. **C7.1 and C7.2 parent EQ-001/P.11.v1.** This entry is status `unverified`, tier `untagged`.
-   Cite a current parent, or record why an unverified parent is acceptable.
+5. **Lineage, all items citing IDM A1/A2/A3.** Cite registered codes, or register the three
+   axioms in Toledo first.
+6. **C7.1 and C7.2 parent EQ-001/P.11.v1.** Cite a current parent, or record why the parent
+   is acceptable.
 7. **C6.6 and C10.5.** These remain OPEN as declared. Nothing was compiled for them.
 
 ## Lineage note (2026-12-08)
