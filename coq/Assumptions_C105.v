@@ -1,0 +1,10 @@
+From RMA Require Import RMA_C105.
+Locate rma_c10_5a_mode_append. Print Assumptions rma_c10_5a_mode_append.
+Locate rma_c10_5b_successor. Print Assumptions rma_c10_5b_successor.
+Locate rma_c10_5c_readout. Print Assumptions rma_c10_5c_readout.
+Locate rma_c10_5d_commute. Print Assumptions rma_c10_5d_commute.
+Locate rma_c10_5e_horizon. Print Assumptions rma_c10_5e_horizon.
+Locate rma_c10_5f_refusal. Print Assumptions rma_c10_5f_refusal.
+Locate rma_c10_5g_decision. Print Assumptions rma_c10_5g_decision.
+Locate rma_c10_5h_empty_image. Print Assumptions rma_c10_5h_empty_image.
+Locate rma_c10_5i_fixture. Print Assumptions rma_c10_5i_fixture.

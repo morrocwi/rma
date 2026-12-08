@@ -59,3 +59,56 @@ are edited in this handoff.
 | Internal RMA parents | Local RMA IDs in parent fields | Local dependencies only; registry admission PROPOSAL, even for Th_coqc results | Formal acceptance is not Toledo registration. |
 | Formal tiers | PROPOSAL across the inventory | 57/57 EXACT groups: Th_coqc per custodian; C6.6 and C10.5 OPEN; C8.1-C8.8 finite_diagnostic | 59 compiled declarations reported; no C8 execution row promoted to Th_coqc. |
 | C5.7 | Restored caveat | Unchanged verbatim in both contracts | Python row-span / certified factorization equivalence remains separately tracked. |
+
+
+## C10.5 independent acceptance and lineage reconciliation
+
+Evidence: custodian reports MEASURED Coq 8.20.1 results for C10.5a-i:
+9/9 EXACT, 9/9 Closed, zero errors, zero warnings; C10.5i reproduced
+exactly over Q. Formal acceptance applies to the restricted statements
+only. O-IFP-BRIDGE remains OPEN. No source-state IFP factorization was
+claimed or accepted. The maker does not assign unreported theorem names.
+
+| ID | Old | New | Reason |
+|---|---|---|---|
+| Historical footer | SRC/RSN/EVAL/Simulation footer at end of STATEMENTS.md | Moved verbatim to STATEMENTS_PROVENANCE.md | Metadata relocation already applied in v0.3.1; explicitly logged now. No mathematical statement change. |
+| D105.2 | Prior transition parent `weld/M.01.v1` (RETIRED; prohibited as an active parent) plus EQ-015/M.02.v1 and IDM:FOLD | none in Toledo for finite mode/branch construction; IDM:FOLD (named IDM axiom); weld/M.03.v1 for question-relative finite-horizon scope only | Custodian verified BORROWED-LOADBEARING status of the retired parent and SPLIT-IMPORT-COQ-LINK action. Mode and branch tables are declared finite definitions, not derived from that parent. |
+| C10.5f | deterministic reduced rule | A function respecting rational equality of the retained vector, with the same mode, ordered Tape and context | Clarification of extensionality; no change to accepted rational statement. |
+| C10.5g | Nested finite loops as displayed | SEC first; ascending branches, SUCC then ascending APP; ascending modes, LIN then ascending QUAD; row-major matrix scan; stop at first failure | Clarification of existing pseudocode order; unchanged bound and test predicates. |
+| C10.5i, Statement C | Modify one object at a time, retaining the rest of Statement A | Each modified family satisfies the D105.1-D105.4 carrier (shapes, rational entries, symmetry, valid tables and SEC); the residual equalities under test need not hold | Clarification; the negative controls remain inside the mathematical input carrier. |
+| C10.5a-i | PROPOSAL in original delivery | Th_coqc per custodian; registry admission PROPOSAL | Independent formal acceptance of nine restricted groups; no transfer to full IFP. |
+| C10.5 / O-IFP-BRIDGE | OPEN | OPEN | Full source carrier, autonomous generation and commuting/readout lemma remain unresolved. |
+
+The file STATEMENTS_C10_5_RECONCILED.md applies the D105.2 lineage fix
+and three clarifications only. Its original proposal-tier labels remain
+historical in the statement text; use this acceptance record for current
+formal status. The accepted source STATEMENTS_C10_5.md is preserved.
+
+## Active baseline lineage cleanup before v1.0
+
+A literal scan found additional references to the same retired code in
+the frozen historical STATEMENTS.md (eight occurrences), active
+STATEMENTS_v0.3.1.md (eight), CLAIM_LEDGER.md (five), and RMA.md (three).
+Historical STATEMENTS.md stays frozen and is not an active parent list.
+The accompanying baseline lineage patch changes the three active files
+only; the following are the exact categories of changes.
+
+| ID / location | Old | New | Reason |
+|---|---|---|---|
+| Source boundary (STATEMENTS_v0.3.1; RMA.md) | Retired root-weld derivational reference | EQ-015/M.02.v1 interface only; in RMA.md, L_R/M.20.v1, L_R/M.21.v1, L_R/M.22.v1 for symmetry, zero row sum and constant-vector kernel only | Registry row existence and scope checked; no step derivation inferred. |
+| D04 | Retired root parent | EQ-009/E.01.v1 for append semantics; none in Toledo for operator construction | Declared finite mathematical carrier. |
+| C9.1; scalar paper section; ledger | Retired root parent plus stepper parent | IFP ME v2.6 page 3, declared Reader realization; none in Toledo for restricted scalar update | Source-defined restricted equation; no root-forcing claim. |
+| C9.2; ledger | Retired root parent | Local C9.1, registry PROPOSAL; IDM:DECISION | Algebraic uniqueness from explicit nonzero coefficient. |
+| C10.1, C10.3; ledger | Retired root parent | IDM:FOLD; none in Toledo for supplied adaptive-execution construction | Finite word replay and concatenation. |
+| C10.4; ledger | Retired root parent | weld/E.06.v1 noncollapse; local C9, registry PROPOSAL | Explicit witness, not a full-IFP derivation. |
+| Adaptive paper section | Retired root parent | Retain existing admission, append and noncollapse parents only | Supplied selector, not autonomous physics. |
+| O06 | Retired root parent | IDM:DECISION; none in Toledo for proposed number-genesis bridge | Open obligation, not a derivation. |
+
+Other delivered addenda STATEMENTS_C6_6.md and STATEMENTS_M05_M06.md
+contain zero literal occurrences of the retired parent. The earlier
+C6.6_ADDENDUM working copy also contains zero. This is a targeted scan,
+not a claim that the entire registry contamination ledger has been audited.
+The patch is a proposed metadata reconciliation; custodian must verify
+its application to the active repository. No Coq source, mathematical
+formula, hypothesis, conclusion or frozen historical statement is changed
+by the baseline metadata patch.
