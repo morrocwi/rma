@@ -189,3 +189,54 @@ Branch `c6-6-check`, source `coq/RMA_C66.v`, 27/27 Closed:
 The 25 M05/M06 actual declarations are listed in PAPER_v2 Appendix A.
 The three pending conclusions remain in Appendix B. Formal acceptance is
 not Toledo registration. O-IFP-BRIDGE remains OPEN.
+
+
+## v4 — 2026-12-08: complete frozen-parent retirement and integration evidence
+
+This section supplements v3 and supersedes its earlier incomplete formal-status
+entries. The custodian's integrated v1.0-rc report is the source of the new
+execution evidence. No statement or formal implementation is edited.
+
+### Complete historical retirement inventory
+
+The accepted v0.3.1 archive's frozen `docs/STATEMENTS.md` was inspected directly.
+Its SHA-256 is `e10e6f247dd41b040c4645ccdbd65a3f971dbcb78feadfe835e5715519b08445`.
+The literal scan identifies eight occurrences, on lines 53 (sentence continues
+on line 54), 245, 1883, 1906, 2088, 2148, 2199 and 2760. The v3 retirement
+rows for lines 53–54 and 245 remain in force. The six additional rows below
+complete the retirement inventory. The retired identifier appears in Old
+fields only as historical evidence, not as an active derivational parent.
+
+| ID / frozen location | Old | New (active parent scope) | Reason |
+|---|---|---|---|
+| C9.1; STATEMENTS.md line 1883 | Parent: weld/M.01.v1; MQ08-stepper/P.01.v1. | RETIRED root-weld citation. none in Toledo for the restricted scalar update; declared IFP ME v2.6 page 3 realization. The historical MQ08-stepper/P.01.v1 citation is untagged and is not used as an active derivational parent here. | Scalar coefficients are supplied by the declared realization; the retired root-weld citation does not license them. |
+| C9.2; STATEMENTS.md line 1906 | Parent: weld/M.01.v1; IDM A3 DECISION. | RETIRED root-weld citation. IDM:DECISION (named IDM axiom, not a Toledo code); local C9.1 dependency (registration PROPOSAL); none in Toledo for the specific uniqueness statement. | Uniqueness follows from the explicit nonzero coefficient, not the retired parent. |
+| C10.1; STATEMENTS.md line 2088 | Parent: weld/M.01.v1; IDM A2 FOLD. | RETIRED root-weld citation. EQ-009/E.01.v1 for inherited ordered append semantics only; IDM:FOLD (named IDM axiom, not a Toledo code); none in Toledo for the particular supplied-selector replay construction. | Finite replay preserves the actual ordered Tape. The registered append step is not a derivation of the selector. |
+| C10.3; STATEMENTS.md line 2148 | Parent: weld/M.01.v1; IDM A2 FOLD. | RETIRED root-weld citation. EQ-009/E.01.v1 for inherited ordered append semantics only; IDM:FOLD (named IDM axiom, not a Toledo code); none in Toledo for the particular adaptive concatenation construction. | Finite context concatenation preserves ordered execution records; the selector is supplied. |
+| C10.4; STATEMENTS.md line 2199 | Parent: weld/M.01.v1; weld/E.06.v1. | RETIRED root-weld citation. none in Toledo for the supplied history-sensitive selector and explicit fixture; retain weld/E.06.v1 only as the already cited noncollapse motivation parent, not a derivation of the fixture. | The witness distinguishes two histories; it does not establish autonomous IFP branch generation. |
+| O06; STATEMENTS.md line 2760 | Parent: weld/M.01.v1; IDM A3 DECISION. | RETIRED root-weld citation. IDM:DECISION (named IDM axiom, not a Toledo code); none in Toledo for the proposed number-genesis bridge. | Open obligation; no root-derived identification theorem is established. |
+
+All eight occurrences are retired. The frozen contract is preserved byte for
+byte. The separate metadata patch for active RMA.md, CLAIM_LEDGER.md and
+STATEMENTS_v0.3.1.md remains applicable; its actual application in the integrated
+repository is to be verified by the custodian. No new Toledo codes are assigned.
+
+### Formal and integration evidence update
+
+| ID / gate | Old | New | Reason |
+|---|---|---|---|
+| C14.5 | PROPOSAL | Th_coqc; `rma_c14_5_saturation` | Custodian reports exact constructor, termination and BASIS/OBS/EDGE certification. |
+| C14.6A | PROPOSAL | Th_coqc; `rma_c14_6A_provenance` | Provenance accepted. |
+| C14.6C | PROPOSAL | Th_coqc; `rma_c14_6C_degenerate` | Degenerate-sweep conclusion accepted. |
+| C14.7 | Th_coqc with provenance hypothesis | Same theorem; additionally `rma_c14_7_on_output` applies it to constructed output | Discharges the application to D56.4 output. |
+| M05/M06 | 17/19 EXACT; 25 Closed | 19/19 EXACT; 29/29 Closed, 0 errors/warnings; branch m05-m06-check | Final measured branch report; four added declarations in coq/RMA_M05_Sat.v. |
+| Integrated v1.0-rc | Awaiting integrated build | 124/124 primary Coq declarations Closed, 0 errors/warnings; MathComp 71/71 Closed; Lean build OK, 20 theorems with standard three axioms only, no sorryAx; pytest 86, 100% statement coverage; Ruff and cffconvert pass; leak checks clean | Custodian measured result; four formal branches merged without .v or STATEMENTS conflicts. Separate branch inventories retained; 97 complete proposition groups. |
+| Integrated REUSE | Not yet reported | Measurement in progress | No integrated licensing PASS inferred from baseline REUSE. |
+| Release | HOLD | HOLD | Remaining A4 gates and author acceptance are not inferred from the integrated build. |
+
+D56.4 and every accepted statement remain unchanged. C14.9 stays accepted on
+the abstract rational-equality-respecting interface. O-IFP-BRIDGE stays OPEN.
+The paper's current theorem inventory is PAPER_v3.md Appendix A; earlier
+v3 references to pending formal conclusions and the earlier Appendix B are
+historical and superseded by this section. Formal proof acceptance remains
+separate from Toledo registration and from executable diagnostics.
