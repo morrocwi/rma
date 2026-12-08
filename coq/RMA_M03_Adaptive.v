@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, milestone M03:
    RMA-C10 finite adaptive matrix fields (supplied selector),
    RMA-C12 finite quotient admission.

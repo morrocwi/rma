@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, milestone M05: RMA-C7 restricted rotation and
    query dimension.  Carrier d=2, all scalars in Q.
    Author: Yaoharee Lahtee. *)

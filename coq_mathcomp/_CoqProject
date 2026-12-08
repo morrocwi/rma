@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+-Q . RMAMC
+-Q _first RMA
+RMA_MC_Tac.v
+RMA_MC_Base.v
+RMA_MC_C1_C4.v
+RMA_MC_C5_C6.v
+RMA_MC_C10_C13.v
+RMA_MC_C9.v
+RMA_MC_C7_C11.v
+RMA_MC_Bridge.v

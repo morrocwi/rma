@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check: finite rank machinery over Q.
    Main result: for U in Mat(r,t), V in Mat(t,r), U*V = I_r implies r <= t.
    Proof route: a homogeneous rational system with t equations and

@@ -1,0 +1,124 @@
+Constant RMAMC.RMA_MC_C1_C4.mc_C1_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C1_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C1_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C1_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C1_5
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C1_6
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C2_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C2_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C2_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C2_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C2_5
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C2_6
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C3_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C3_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C3_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C4_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C4_1_empty
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C4_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C4_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C1_C4.mc_C4_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_5
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_6
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_6C
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C5_7
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C6_4_aux
+Closed under the global context
+Constant RMAMC.RMA_MC_C5_C6.mc_C6_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C10_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C10_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C10_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C12_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C12_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C12_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C13_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C13_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C10_C13.mc_C13_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_3
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_5
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_6
+Closed under the global context
+Constant RMAMC.RMA_MC_C9.mc_C9_7
+Closed under the global context
+Constant RMAMC.RMA_MC_C7_C11.mc_C7_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C7_C11.mc_C10_4
+Closed under the global context
+Constant RMAMC.RMA_MC_C7_C11.mc_C11_1
+Closed under the global context
+Constant RMAMC.RMA_MC_C7_C11.mc_C11_2
+Closed under the global context
+Constant RMAMC.RMA_MC_C7_C11.mc_C11_3
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_sum
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_mmul
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_mv
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_iden
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_zero
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_madd
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_mscale
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_tr
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_meq
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_quad
+Closed under the global context
+Constant RMAMC.RMA_MC_Bridge.bridge_rank
+Closed under the global context
