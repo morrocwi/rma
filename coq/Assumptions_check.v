@@ -1,3 +1,4 @@
+(* SPDX-License-Identifier: MIT *)
 From RMA Require Import RMA_M00_Base RMA_M00_Rank RMA_M01_Scalar RMA_M02_Compose RMA_M03_Adaptive RMA_M04_Readout RMA_M05_Rotation.
 Locate rma_c9_1_scalar_residual. Print Assumptions rma_c9_1_scalar_residual.
 Locate rma_c9_2_scalar_unique. Print Assumptions rma_c9_2_scalar_unique.

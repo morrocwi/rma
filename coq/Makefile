@@ -1,4 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
+# SPDX-License-Identifier: MIT
 # RMA formal check build.  Targets: coq, assumptions, assumptions_c105, assumptions_c66, assumptions_m0506.
 COQC ?= coqc
 FLAGS := -Q . RMA
@@ -14,7 +15,8 @@ coq:
 	@set -e; for f in $(VFILES); do echo "COQC $$f"; $(COQC) $(FLAGS) $$f; done
 
 assumptions: coq
-	@echo 'From RMA Require Import RMA_M00_Base RMA_M00_Rank RMA_M01_Scalar RMA_M02_Compose RMA_M03_Adaptive RMA_M04_Readout RMA_M05_Rotation.' > Assumptions_check.v
+	@echo '(* SPDX-License-Identifier: MIT *)' > Assumptions_check.v
+	@echo 'From RMA Require Import RMA_M00_Base RMA_M00_Rank RMA_M01_Scalar RMA_M02_Compose RMA_M03_Adaptive RMA_M04_Readout RMA_M05_Rotation.' >> Assumptions_check.v
 	@for t in $$(grep -ho '^Theorem rma_c[0-9a-z_]*' $(BASEFILES) | awk '{print $$2}'); do \
 	  echo "Locate $$t. Print Assumptions $$t." >> Assumptions_check.v; done
 	@$(COQC) $(FLAGS) Assumptions_check.v > ASSUMPTIONS.txt 2>&1

@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, milestone M02:
    RMA-C1 ordered Tape composition, RMA-C2 equivalence levels,
    RMA-C3 coordinate covariance, RMA-C4 finite retention ledger.

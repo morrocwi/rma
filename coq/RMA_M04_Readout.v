@@ -1,5 +1,5 @@
 (* SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
-   SPDX-License-Identifier: LicenseRef-Research
+   SPDX-License-Identifier: MIT
    RMA formal check, milestone M04:
    RMA-C5 exact readout sufficiency, RMA-C6 finite linear query spaces,
    RMA-C11 ordered-history separation, RMA-C13 adaptive replay under
