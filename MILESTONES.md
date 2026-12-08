@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # rma — Milestones and A4 acceptance contract
 
-Author: Yaoharee Lahtee. Version: 1.0.0. Target: v1.0. PRIVATE. Release: HOLD.
+Author: Yaoharee Lahtee. Version: 1.0.1. Target: v1.0. Public release 1.0.1.
 
 ## Per-milestone gate
 
@@ -27,7 +27,7 @@ claim as optional cannot discharge a milestone.
 | M05 Rotation | `scalar.py`, C7.1–C7.6 | Restricted rotation/rank statements formally accepted; declared general finite invariance scope checked | Restricted C7 formal gate PASS; OPEN general case | C8.6 and `test_c7_*`; no general classification |
 | M06 Computational measurements | O07, frozen workload, operation/storage/exact-error report | Count convention, parameters and all metadata costs stated; exact error vs task reference; measured counts only, comparator in labelled side column | OPEN | No workload report |
 | M07 Registry and duplicate search | O08, registration intake, duplicate search report | Search existing objects first; register accepted objects without renaming known results | OPEN | No submission or completed duplicate audit |
-| M08 A4 release | O09, technical paper, CES, horizontal reproduction, release manifest | All applicable A4 gates pass; second checker reproduces from repository; founder authorization | HOLD | Maker ZIP only |
+| M08 A4 release | O09, technical paper, CES, horizontal reproduction, release manifest | All applicable A4 gates pass; second checker reproduces from repository; founder authorization | Public release 1.0.1 | Maker ZIP only |
 
 ## Open obligations
 
@@ -47,7 +47,7 @@ claim as optional cannot discharge a milestone.
   report measurements, not comparative superiority.
 - O08: search-first duplicate audit and accepted-object registration.
 - O09: independent formal acceptance, horizontal reproduction, leak check,
-  private repository verification, release decision.
+  repository verification, release decision.
 
 ## A4 checklist
 
@@ -89,10 +89,10 @@ current archive acceptance remains pending. See docs/FORMAL_ACCEPTANCE.md.
 
 ### A4-V — Version and CI
 
-- [ ] V01 SemVer 2.0, initial candidate v0.1.0 retained as history; current package 1.0.0.
+- [ ] V01 SemVer 2.0, initial candidate v0.1.0 retained as history; current package 1.0.1.
 - [ ] V02 Package and citation current metadata consistent; immutable historical source exempted.
 - [ ] V03 Keep a Changelog format.
-- [ ] V04 Private GitHub Actions CI runs pytest and custodian's `make coq`.
+- [ ] V04 GitHub Actions CI runs pytest and custodian's `make coq`.
 - [ ] V05 CI fails closed and preserves findings.
 
 ### A4-R — Reproduction
@@ -115,12 +115,12 @@ current archive acceptance remains pending. See docs/FORMAL_ACCEPTANCE.md.
 - [ ] G07 Technical paper includes CES.
 - [ ] G08 Duplicate search precedes registration.
 - [ ] G09 Leak check, archive manifest and original statement-text comparison complete.
-- [ ] G10 Private repository visibility independently verified.
-- [ ] G11 Founder authorizes publication separately.
+- [ ] G10 Repository visibility independently verified. Public release 1.0.1.
+- [ ] G11 Founder authorizes publication separately. Public release 1.0.1.
 
 ## Evidence note
 
-Maker run: 86 tests passed; 435/435 package statements covered; 1,807 frozen
+Maker run: 88 tests passed; 435/435 package statements covered; 1,807 frozen
 cases; 66 executable ID rows pass, C10.5 NOT RUN. Earlier expanded coverage
 was 98%, followed by additional tests. These are not formal acceptance or
 measured application results. No formal source is part of the maker archive.

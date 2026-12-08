@@ -15,6 +15,10 @@ research candidates, not public releases or Git tags.
 - Full IFP factorization and physical agency access.
 - Application measurements, duplicate search and registration.
 
+## [1.0.1] - 2026-12-08
+
+Editorial and metadata cleanup for public archive; no statement, proof or API change.
+
 ## [1.0.0] - 2026-12-08
 
 Release candidate for v1.0. Not a public release and not a Git tag.
@@ -133,6 +137,7 @@ Release candidate for v1.0. Not a public release and not a Git tag.
 - Frozen C8 finite fixture record.
 
 [Unreleased]: https://github.com/morrocwi/rma
+[1.0.1]: https://github.com/morrocwi/rma
 [0.3.1]: https://github.com/morrocwi/rma
 [0.3.0]: https://github.com/morrocwi/rma
 [0.1.0]: https://github.com/morrocwi/rma

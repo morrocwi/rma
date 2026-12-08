@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rma"
-version = "1.0.0"
+version = "1.0.1"
 description = "Finite algebra of retained dynamics"
 requires-python = ">=3.10"
 license = "MIT"

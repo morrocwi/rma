@@ -7,7 +7,7 @@ type: software
 authors:
   - family-names: Lahtee
     given-names: Yaoharee
-version: "1.0.0"
+version: "1.0.1"
 date-released: 2026-12-08
 repository-code: "https://github.com/morrocwi/rma"
 license: MIT

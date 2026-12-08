@@ -9,9 +9,9 @@ SPDX-License-Identifier: CC-BY-4.0
 
 **Yaoharee Lahtee** — sole author
 
-Release: rma 1.0.0 | Acceptance: accepted by author 2026-12-08  
+Release: rma 1.0.1 | Public release 1.0.1 | Acceptance: accepted by author 2026-12-08  
 Accepted executable baseline: v0.3.1 | Evidence cutoff: 2026-12-08  
-Repository: <https://github.com/morrocwi/rma> (PRIVATE)
+Repository: <https://github.com/morrocwi/rma> (public)
 
 ### Core Epistemic Structure (CES)
 
@@ -381,14 +381,14 @@ The reference keys and citation scope are retained from M07. External works are 
 | Implementation | The Coq mathematical constructor is accepted; Python interpreter correctness is not proved. The full adaptive certificate, C14 combined-query/adaptive integration and a unified v1.0 reproduction entrypoint remain integration requirements. |
 | M05–M06 | 19/19 groups EXACT; actual saturation output satisfies the proved provenance and certificate conditions needed by C14.7. C14.9 is accepted on its abstract interface; concrete instantiation is not asserted. Independent supplemental Python rerun has not been reported. Counts are descriptive under the declared conventions, and finite diagnostics are not theorems. |
 | Registry | Duplicate resolution and registration remain release requirements. Internal RMA parents remain registration PROPOSAL even where their proof tier is Th_coqc. |
-| Release | Release candidate; acceptance HOLD. The integrated formal build, Python tests, coverage, Ruff, citation validation and leak checks are reported complete. Integrated REUSE lint is compliant. The independent A4 audit reproduced every paper number and confirmed formal fidelity; bookkeeping reconciliation, final manifest and author release decision remain required. |
+| Release | Public release 1.0.1. The integrated formal build, Python tests, coverage, Ruff, citation validation and leak checks are reported complete. Integrated REUSE lint is compliant. The independent A4 audit reproduced every paper number and confirmed formal fidelity; accepted by the author 2026-12-08. |
 | Integration build | Earlier v1.0-rc, custodian MEASURED: four formal branches merged without .v or STATEMENTS conflicts; Coq 124/124 Closed (59 + 9 + 27 + 29), 0 errors, 0 warnings; MathComp 71/71 Closed; Lean lake build OK, 20 theorems with the standard three axioms only, no sorryAx; historical pytest 86 passed, 100% statement coverage; Ruff and cffconvert pass; leak checks clean. Integrated REUSE lint: compliant. |
 
 The work begins from declared finite retained differences and representations, not from an externally imposed physical ontology. The unit-mass normalization, zero source, supplied coefficients, sign classifier, finite mode machine, allowed edge list, observations and comparison workload are declared choices. Changing any of them requires checking the appropriate certificate. Generalized inverses need not be orthogonal. The reduced representation does not delete the universal Tape. Neither minimum linear query dimension nor exact reconstruction implies a minimum number of nonlinear observations, minimum bit storage, a particular physical agency, or a global physical conservation law.
 
 ## 6. Reproduction
 
-The repository is currently private. A person with authorized access and the specified tools can reproduce the reported computations; the complete release is subject to the author's publication decision. Reproducibility is an execution and statement-checking requirement, not endorsement by another party.
+Public release 1.0.1. A person with the specified tools can reproduce the reported computations; the complete release is subject to the author's publication decision. Reproducibility is an execution and statement-checking requirement, not endorsement by another party.
 
 ### 6.1 Accepted executable baseline
 
@@ -475,7 +475,7 @@ The custodian reports the following measured integrated v1.0-rc results. The fou
 | Leak checks | Clean |
 | Integrated REUSE lint | Compliant |
 
-The maker has not rerun the merged build. Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; clean-clone `make all` exit 0 in 274 s; Coq 124 Closed, coqchk no axioms; MathComp 71; Lean 20; pytest 88 passed, 100% statement and branch coverage. The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, pushed). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is measured: Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88. The reported checks satisfy their respective measured gates; they do not imply that the integrated manifest, one-command reproduction of all supplemental diagnostics, minimum Python-version check, remaining executable interface integration or registry reconciliation has been completed. Preserve the integrated logs and the immutable release reference in the final manifest. A failed run remains in the evidence history. The independent A4 audit reports 25/25 sampled theorems EXACT with quoted carriers, seven compiling vacuity witnesses, coqchk with no axioms, reproduction of every number in the previously audited paper, byte-identical frozen statement files and retirement of all eight historical root-weld parent citations. Acceptance remains HOLD for bookkeeping reconciliation, final manifest and author decision. No release authorization is inferred.
+The maker has not rerun the merged build. Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; clean-clone `make all` exit 0 in 274 s; Coq 124 Closed, coqchk no axioms; MathComp 71; Lean 20; pytest 88 passed, 100% statement and branch coverage. The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, pushed). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is measured: Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88. The reported checks satisfy their respective measured gates; they do not imply that the integrated manifest, one-command reproduction of all supplemental diagnostics, minimum Python-version check, remaining executable interface integration or registry reconciliation has been completed. Preserve the integrated logs and the immutable release reference in the final manifest. A failed run remains in the evidence history. The independent A4 audit reports 25/25 sampled theorems EXACT with quoted carriers, seven compiling vacuity witnesses, coqchk with no axioms, reproduction of every number in the previously audited paper, byte-identical frozen statement files and retirement of all eight historical root-weld parent citations. Public release 1.0.1. No release authorization is inferred.
 
 ## Appendix A — Accepted Coq declaration index
 

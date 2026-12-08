@@ -10,7 +10,7 @@ Repository: https://github.com/morrocwi/rma
 Target: v1.0
 Date: 2026-12-08
 Status: maker reconciliation v5; registration OPEN.
-Revision: founder lineage and comparator framing retained; A4 bookkeeping and founder public-algebra reconciliation, 2026-12-08. Release 1.0.0rc1; registration OPEN.
+Revision: founder lineage and comparator framing retained; A4 bookkeeping and founder public-algebra reconciliation, 2026-12-08. Public release 1.0.1; registration OPEN.
 
 ## 1. Scope and evidence separation
 
@@ -372,11 +372,7 @@ specialization.
 ## 8. Toledo duplicate candidates and lineage gate
 
 A maker keyword scan inspected the names of 1,352 entries in the supplied
-canonical registry, snapshot label `CANONICAL-1352-20261208` (local copy
-`CANONICAL.json`, schema_version 1.0.0, canonical array length and
-counts.entries both 1352; file SHA-256
-`56f5541ab5329cf25fcd2949b86f56cec53c1a79e5252a297d4d43eb07b22b7f`).
-This is a content digest, not a registry commit identifier. The custodian
+canonical registry: registry snapshot of 2026-12-08 (private). The custodian
 reports a separate 1,344-entry snapshot. No identity between these
 snapshots is asserted; repeat the duplicate scan against the custodian
 snapshot before registration. The 1,352-entry scan (search terms: semidirect, quadratic form, polarization,
@@ -468,4 +464,4 @@ Independent A4 re-audit (MEASURED, reported): 13 of 17 previous FAILs now PASS; 
 
 The independent A4 re-audit read 97/107 groups directly (all groups with formal theorems): 96 were EXACT or STRONGER and C6.6b was narrower at its public theorem boundary. The custodian reports the repair `rma_c6_6b_column_invariant` (in `coq/RMA_C66.v`, intended integrated branch `v1.0-rc`, pushed). This exports the frozen column invariant; no proposition or group count changes. Revised inventory: 125 primary declarations in 97 groups; measured clean-clone inventory before that repair: 124 Closed. The 125-declaration integrated assumptions/build rerun is measured: Coq 125/125 Closed (C66 28), coqchk no axioms, MathComp 71, Lean 20, pytest 88.
 
-C9.1–C9.7 retain K, with elementary public-algebra proof pointers; all 107 classifications and the native Tape lineage remain unchanged. Release acceptance HOLD.
+C9.1–C9.7 retain K, with elementary public-algebra proof pointers; all 107 classifications and the native Tape lineage remain unchanged. Public release 1.0.1.

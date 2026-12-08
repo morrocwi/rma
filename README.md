@@ -6,11 +6,11 @@ SPDX-License-Identifier: CC-BY-4.0
 # rma — Retained Matrix Algebra
 
 Author: Yaoharee Lahtee  
-Version: 1.0.0  
+Version: 1.0.1  
 Repository: https://github.com/morrocwi/rma  
-Visibility requirement: PRIVATE  
+Visibility: public  
 Acceptance target: A4  
-Release status: HOLD
+Release status: Public release 1.0.1
 
 Finite rational algebra for retained dynamics, ordered quadratic records,
 coordinate changes, finite query certificates and finite-state quotient
@@ -20,7 +20,7 @@ compression never authorize deletion of the original Tape.
 ## Install and reproduce
 
 Python >=3.10; no runtime dependencies. The development extra installs the
-verification tools. The custodian must authorize private repository access.
+verification tools. The repository is public.
 
 ```sh
 git clone https://github.com/morrocwi/rma.git
@@ -73,11 +73,11 @@ acceptance tests do not establish that the full IFP state admits such a quotient
 
 ## Evidence and release gates
 
-The maker rerun under Python 3.13.5 reports 86 passing pytest tests, 435/435
+The maker rerun under Python 3.13.5 reports 88 passing pytest tests, 435/435
 package statements covered and 1,807 frozen C8 cases. The statement-indexed
 ledger reports 66 PASS and one NOT RUN (C10.5). These are finite diagnostics
 from synthetic mathematical fixtures, relayed until the custodian reruns them.
-The integrated v1.0 release candidate adds the formal files described below.
+The integrated v1.0 release adds the formal files described below.
 The pytest suite now has 88 tests (two premise-check tests were added).
 The unrestricted original C10.5 stays OPEN; its restricted form C10.5a-i is
 formalized. Minimum-version Python execution, clean dependency installation
@@ -118,5 +118,4 @@ founder/custodian instruction. The historical SPDX marker in STATEMENTS.md is
 preserved as part of the frozen source; current documentation licensing is
 recorded in LICENSE, REUSE.toml and the separate errata.
 
-Private visibility is an access requirement, not a restriction added to either
-license. No publication or repository modification is performed by the maker.
+Public release 1.0.1. The repository is public under the two licenses above.
