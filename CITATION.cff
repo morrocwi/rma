@@ -7,8 +7,16 @@ type: software
 authors:
   - family-names: Lahtee
     given-names: Yaoharee
-version: "1.0.1"
-date-released: 2026-12-08
+version: "1.2.0"
+doi: 10.5281/zenodo.24991325
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24991325
+    description: Version 1.2.0
+  - type: doi
+    value: 10.5281/zenodo.24980675
+    description: Concept DOI, all versions
+date-released: 2026-12-09
 repository-code: "https://github.com/morrocwi/rma"
 license: MIT
 abstract: >

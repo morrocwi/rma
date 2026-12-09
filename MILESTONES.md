@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # rma — Milestones and A4 acceptance contract
 
-Author: Yaoharee Lahtee. Version: 1.0.1. Target: v1.0. Public release 1.0.1.
+Author: Yaoharee Lahtee. Version: 1.1.0. Target: v1.0 (met by 1.0.1); 1.1.0 adds the real-data observability example.
 
 ## Per-milestone gate
 
@@ -89,7 +89,7 @@ current archive acceptance remains pending. See docs/FORMAL_ACCEPTANCE.md.
 
 ### A4-V — Version and CI
 
-- [ ] V01 SemVer 2.0, initial candidate v0.1.0 retained as history; current package 1.0.1.
+- [ ] V01 SemVer 2.0, initial candidate v0.1.0 retained as history; current package 1.1.0.
 - [ ] V02 Package and citation current metadata consistent; immutable historical source exempted.
 - [ ] V03 Keep a Changelog format.
 - [ ] V04 GitHub Actions CI runs pytest and custodian's `make coq`.

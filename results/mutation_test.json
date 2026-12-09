@@ -1,0 +1,142 @@
+{
+ "by_kind": {
+  "kernel-entry": {
+   "mutated": 25,
+   "rejected": 25
+  },
+  "D-entry": {
+   "mutated": 2,
+   "rejected": 2
+  },
+  "rank-claim": {
+   "mutated": 27,
+   "rejected": 27
+  },
+  "H-entry": {
+   "mutated": 25,
+   "rejected": 25
+  },
+  "witness-entry": {
+   "mutated": 8,
+   "rejected": 8
+  },
+  "verdict-flip": {
+   "mutated": 25,
+   "rejected": 25
+  },
+  "kernel-length": {
+   "mutated": 25,
+   "rejected": 25
+  },
+  "H-row-length": {
+   "mutated": 25,
+   "rejected": 25
+  },
+  "H-row-count": {
+   "mutated": 25,
+   "rejected": 25
+  },
+  "witness-length": {
+   "mutated": 8,
+   "rejected": 8
+  },
+  "P-row-entry": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-above-d": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-far-above-d": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-negative": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-bool": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-float": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-string": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "index-repeat-in-row": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "placement-repeat": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "placement-out-of-range": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "placement-negative": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "placement-bool": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "placement-float": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "d-plus-one": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "d-minus-one": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "d-bool": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "d-float": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "D-row-count": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "D-row-length": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "forgery-determined-outside-columns": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "forgery-determined-negative-columns": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "duplicate-id-bad-first": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "duplicate-id-bad-last": {
+   "mutated": 1,
+   "rejected": 1
+  },
+  "duplicate-id-identical": {
+   "mutated": 1,
+   "rejected": 1
+  }
+ },
+ "mutated": 219,
+ "rejected": 219
+}

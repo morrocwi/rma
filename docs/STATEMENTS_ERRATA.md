@@ -277,3 +277,12 @@ Historical branch and integrated counts above remain records of their respective
 | C9.1–C9.7 / related mathematics | Author-specific comparator framing | K: elementary rational identity (public algebra); proved in Coq, see theorem names in docs/PAPER.md Appendix A. Tape append is RMA retention, parent EQ-009/E.01.v1. | Founder ruling; comparator credit and formal evidence remain distinct; no change to propositions or K classifications. | wording |
 | Errata class vocabulary | Mixed labels | wording, lineage, hypothesis, status only | Editorial normalization; hypothesis rows state proposition-change status explicitly. | wording |
 | Release | HOLD | HOLD | Final push, re-audit and author acceptance remain separate. | status |
+
+## v7 — v1.2 continued-fraction bridge: lineage of the C9 ledger
+
+Base commit 60af11d. No frozen statement is edited; this section records a
+lineage correction only.
+
+| ID / location | Old | New | Reason | Class |
+|---|---|---|---|---|
+| C9.1 retained-damping ledger; STATEMENTS.md "Specific scalar realization: none in Toledo", CLAIM_LEDGER C9.1 row | No Toledo match for the restricted scalar update / damping ledger | Occurrence of MQ08-stepper/M.02.v1, a Toledo proposal (not canonical) (the ledger matches that object, 0 of 2000 sampled cases differ); no new code. C9 is not used as a parent by the v1.2 bridge (docs/BRIDGE_CF.md); RMA C1 is used instead. | Lineage re-check on the live registry. | lineage |

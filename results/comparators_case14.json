@@ -1,0 +1,23 @@
+{
+ "zi0": {
+  "disagreements_at_default_tolerance": {
+   "numpy": 0,
+   "qr": 0,
+   "topo": 0
+  }
+ },
+ "zi1": {
+  "disagreements_at_default_tolerance": {
+   "numpy": 0,
+   "qr": 0,
+   "topo": 0
+  }
+ },
+ "near_singular": {
+  "first_k_numpy_flips": 14,
+  "first_k_qr_flips": 14,
+  "exact_rank_all_k": [
+   28
+  ]
+ }
+}

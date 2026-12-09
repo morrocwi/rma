@@ -15,5 +15,5 @@ The immutable historical statement contract retains its original SPDX marker.
 The current documentation license supersedes that historical marker, as
 recorded in REUSE.toml and docs/STATEMENTS_ERRATA.md.
 
-Public release 1.0.1.
+Version 1.1.0.
 This does not alter the terms of either license.

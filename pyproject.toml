@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rma"
-version = "1.0.1"
+version = "1.2.0"
 description = "Finite algebra of retained dynamics"
 requires-python = ">=3.10"
 license = "MIT"
@@ -14,13 +14,21 @@ authors = [{name = "Yaoharee Lahtee"}]
 dependencies = []
 
 [project.optional-dependencies]
+compare = [
+  "numpy==2.4.6",
+  "scipy==1.17.1",
+]
 dev = [
   "pytest==9.1.0",
   "pytest-cov==7.1.0",
   "coverage==7.14.1",
+  "hypothesis==6.155.7",
+  "mpmath==1.3.0",
   "ruff==0.15.17",
   "reuse==6.3.0",
   "cffconvert==2.0.0",
+  "numpy==2.4.6",
+  "scipy==1.17.1",
 ]
 
 [project.urls]

@@ -1,0 +1,14 @@
+{
+  "source": "MATPOWER",
+  "upstream": "https://github.com/MATPOWER/matpower",
+  "tag": "8.1",
+  "commit": "1a828c7af590714499284e36ee9c81273388c594",
+  "base_url": "https://raw.githubusercontent.com/MATPOWER/matpower",
+  "files": {
+    "case14.m": {"path": "data/case14.m", "sha256": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1"},
+    "case30.m": {"path": "data/case30.m", "sha256": "3d9030311259b553be85d02336b7e1bcb24ec04775bee6671bdb62d18e4e2137"},
+    "case57.m": {"path": "data/case57.m", "sha256": "2218325a6e8fe6c7b8b28202f523670459268075a6fd41b4959d66f17d47d28b"},
+    "case118.m": {"path": "data/case118.m", "sha256": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7"}
+  },
+  "license_file": {"path": "LICENSE", "sha256": "5d14c09b3e4f2adf62c0373e6320163697aa4603186f8925c07c6b84201e1750"}
+}

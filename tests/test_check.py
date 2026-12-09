@@ -34,7 +34,7 @@ def test_diagnostic_failure() -> None:
 
 
 def test_public_api_inventory() -> None:
-    assert rma.__version__ == "1.0.1"
+    assert rma.__version__ == "1.2.0"
     expected = {
         "BasisCertificate", "FiniteSystem", "Rect", "Refusal", "admit",
         "basis_certificate", "form_certificate", "lift", "quadratic_decode",

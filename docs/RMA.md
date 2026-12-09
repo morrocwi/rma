@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Yaoharee Lahtee — sole author
 
-Public release 1.0.1.
+Version 1.1.0 (the statements and proofs are those of 1.0.1; see CHANGELOG).
 
 ## Core Epistemic Structure (CES)
 
@@ -372,7 +372,7 @@ not claim superiority from the present results.
 
 ## 15. Closure and unresolved work
 
-M01–M06 mathematical scope has prior formal acceptance, with the C6.6b public export repair noted below: C6.6 constructor, restricted C10.5, C14 invariant query space and C15 counted kernels are CLOSED. Full IFP factorization, autonomous coefficients, physical agency access, general-family return and number-genesis identification remain OPEN. M07 registration and M08 release acceptance remain separate gates. The integrated A4 audit reports 124/124 primary declarations Closed, coqchk no axioms, 71/71 MathComp Closed, Lean 20 declarations on the standard three axioms only, 25/25 sampled theorem fidelity, seven compiling vacuity witnesses, and every paper number reproduced. Public release 1.0.1. No global
+M01–M06 mathematical scope has prior formal acceptance, with the C6.6b public export repair noted below: C6.6 constructor, restricted C10.5, C14 invariant query space and C15 counted kernels are CLOSED. Full IFP factorization, autonomous coefficients, physical agency access, general-family return and number-genesis identification remain OPEN. M07 registration and M08 release acceptance remain separate gates. The integrated A4 audit reports 124/124 primary declarations Closed, coqchk no axioms, 71/71 MathComp Closed, Lean 20 declarations on the standard three axioms only, 25/25 sampled theorem fidelity, seven compiling vacuity witnesses, and every paper number reproduced. Version 1.1.0 (the statements and proofs are those of 1.0.1; see CHANGELOG). No global
 mathematical priority or empirical physics result is asserted. The complete
 obligation list is O01–O09 in STATEMENTS_v0.3.1.md and the per-milestone gate is
 in MILESTONES.md. The maker supplies no Coq files; the custodian independently

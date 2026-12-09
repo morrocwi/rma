@@ -25,3 +25,34 @@ path = ["docs/STATEMENTS.md"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Yaoharee Lahtee"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# v1.1: committed results and pinned-source metadata (own work, CC-BY-4.0).
+# The committed results hold counts, ranks, placements and timings only. Files
+# that carry upstream data values (case14_inputs.json, case14_certificates.json)
+# are not committed: they are git-ignored and regenerated (see
+# data/PROVENANCE.md and results/HASHES).
+[[annotations]]
+path = ["results/**", "data/SOURCES.json", "data/PROVENANCE.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Yaoharee Lahtee"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# v1.2: exact outputs of examples/contfrac_examples.py and
+# examples/constants_examples.py (own work, CC-BY-4.0), including
+# examples/out/constants.json and examples/out/constants_examples.txt.
+# They carry no upstream data; the published sequences and the relayed
+# identities are computed by the scripts and only cited, never copied.
+[[annotations]]
+path = ["examples/out/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Yaoharee Lahtee"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Verbatim copy of the upstream MATPOWER LICENSE file. Its text is the
+# upstream licence of the MATPOWER *code*; it states that the case files are
+# NOT covered. Copyright line is upstream's.
+[[annotations]]
+path = ["data/MATPOWER_LICENSE.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "1996-2025 Power Systems Engineering Research Center (PSERC) and individual contributors"
+SPDX-License-Identifier = "LicenseRef-MATPOWER-BSD-3-Clause"

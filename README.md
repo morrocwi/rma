@@ -6,11 +6,11 @@ SPDX-License-Identifier: CC-BY-4.0
 # rma — Retained Matrix Algebra
 
 Author: Yaoharee Lahtee  
-Version: 1.0.1  
+Version: 1.2.0  
 Repository: https://github.com/morrocwi/rma  
 Visibility: public  
 Acceptance target: A4  
-Release status: Public release 1.0.1
+Release status: Version 1.2.0 (not yet released; no tag, no archive deposit)
 
 Finite rational algebra for retained dynamics, ordered quadratic records,
 coordinate changes, finite query certificates and finite-state quotient
@@ -78,10 +78,51 @@ package statements covered and 1,807 frozen C8 cases. The statement-indexed
 ledger reports 66 PASS and one NOT RUN (C10.5). These are finite diagnostics
 from synthetic mathematical fixtures, relayed until the custodian reruns them.
 The integrated v1.0 release adds the formal files described below.
-The pytest suite now has 88 tests (two premise-check tests were added).
+The pytest suite had 88 tests at 1.0.1; version 1.1.0 adds tests for the new modules (see CHANGELOG).
 The unrestricted original C10.5 stays OPEN; its restricted form C10.5a-i is
 formalized. Minimum-version Python execution, clean dependency installation
 and exhaustive hypothesis mutation coverage remain pending.
+
+## v1.2: continued-fraction bridge
+
+Version 1.2.0 (base: the v1.1-dev head, commit 60af11d) adds:
+
+* `rma.contfrac`: exact finite continued fractions and the J-fraction data of
+  a finite moment record, with the independent checker
+  `checker/check_contfrac.py`;
+* `rma.constants`: rational brackets with exact widths for pi, e, ln 2,
+  zeta(3), Catalan's constant, zeta(2), sqrt 2 and phi, two routes each, with
+  the independent checker `checker/check_constants.py`;
+* `rma.rotation` and `checker/check_angles.py`: exact rotations and the angle
+  per tick as brackets from two routes;
+* `rma.rrvalue`: a finite algebraic reconstruction of a Rogers-Ramanujan
+  special value (a representation using the known closed form, not a
+  derivation);
+* `coq/RMA_CF_Bracket.v`, `coq/Assumptions_CF.v` and 14 mutants: the universal
+  statement that every deeper convergent of an integer record with positive
+  entries lies between two adjacent ones (not a statement about e or pi as
+  real numbers);
+* worked examples in `examples/out/` and `docs/BRIDGE_CF.md`.
+
+Claims are finite_diagnostic about named finite inputs, except the Coq
+statements above (integer entries). Route-to-constant identities are RELAYED
+comparator links. Run `make cf`, `make coq-cf` and `make mutants-cf`.
+
+## v1.1: exact observability on published test cases
+
+Version 1.1.0 adds exact decimal ingestion (`rma.ingest`), linear PMU
+observability on the IEEE 14, 30, 57 and 118 bus published test cases
+(`rma.observability`), an independent certificate checker (`checker/`), an
+optional float comparator extra and a benchmark, with all numbers in
+`results/`. Scope, stated once: published test-case data (not live grid data),
+a **linear, noise-free** model, a structural yes/no with an exact certificate.
+No estimation accuracy, no noise or bad-data handling, no placement
+optimisation. Walk-through that runs from a clean clone: `docs/TUTORIAL.md`.
+The case files carry no upstream licence, so they are not vendored and
+derived input copies are not committed: `make data results` fetches them with
+SHA-256 pinning and regenerates the case14 inputs and certificates
+(digests in `results/HASHES`); build-dependent comparator files go to the
+git-ignored `results/build_dependent/`. See `data/PROVENANCE.md`.
 
 ## Formal files and one-command rebuild
 
@@ -111,6 +152,14 @@ closed assumptions. General full-IFP factorization, physical agency access,
 verification of the Python interpreter (general basis construction is Th_coqc: C6.6a-l, 12/12 EXACT, with the public C6.6b theorem `rma_c6_6b_column_invariant`), application measurements, duplicate
 search, registration and release authorization remain open.
 
+## Citation
+
+Cite this version (1.2.0) as DOI
+[10.5281/zenodo.24991325](https://doi.org/10.5281/zenodo.24991325). To cite
+all versions, use the concept DOI
+[10.5281/zenodo.24980675](https://doi.org/10.5281/zenodo.24980675). Metadata is
+in `CITATION.cff`.
+
 ## License
 
 Source code, tests and scripts: MIT. Research documentation: CC-BY-4.0, per
@@ -118,4 +167,4 @@ founder/custodian instruction. The historical SPDX marker in STATEMENTS.md is
 preserved as part of the frozen source; current documentation licensing is
 recorded in LICENSE, REUSE.toml and the separate errata.
 
-Public release 1.0.1. The repository is public under the two licenses above.
+Version 1.2.0. The repository is public under the two licenses above.

@@ -1,0 +1,71 @@
+== Rational constant brackets (finite_diagnostic) ==
+K convention: K = number of partial numerators b_1..b_K of the record (a_0..a_K, b_1..b_K); bracket = [c_{K-1}, c_K] sorted. For pi the leading numerator 4 counts. For a series route K = number of terms (see docs/BRIDGE_CF.md section 11).
+A1 e  K=12: [25946/9545, 23225/8544] width 1/81552480; equals the reference pair: True
+A1 pi K=12: [1013549056/322622685, 54743776/17425485] width 2.27e-8; equals the reference pair: True
+
+constant  K   route1 width   route2 width   routes intersect  route ids
+pi        12       2.27e-8      2.14e-18        True        pi/cf-arctan1 | pi/machin
+pi        30      3.81e-22      6.04e-44        True        pi/cf-arctan1 | pi/machin
+pi        60      4.13e-45      3.51e-86        True        pi/cf-arctan1 | pi/machin
+e         12       1.22e-8      1.73e-10        True        e/cf-euler | e/series-inv-factorial
+e         30      1.38e-26      1.25e-34        True        e/cf-euler | e/series-inv-factorial
+e         60      1.44e-62      2.00e-84        True        e/cf-euler | e/series-inv-factorial
+ln2       12       5.07e-9       1.87e-5        True        ln2/cf-euler | ln2/series-ln2
+ln2       30      8.13e-23      3.00e-11        True        ln2/cf-euler | ln2/series-ln2
+ln2       60      8.68e-46      1.42e-20        True        ln2/cf-euler | ln2/series-ln2
+zeta3     12      5.35e-10      1.09e-10        True        zeta3/cf-apery-transformed | zeta3/series-apery-alternating
+zeta3     30      7.82e-22      1.80e-22        True        zeta3/cf-apery-transformed | zeta3/series-apery-alternating
+zeta3     60      1.19e-40      2.87e-41        True        zeta3/cf-apery-transformed | zeta3/series-apery-alternating
+catalan   12       5.15e-8       4.16e-4        True        catalan/series-fast | catalan/series-alternating
+catalan   30      5.41e-17       6.83e-5        True        catalan/series-fast | catalan/series-alternating
+catalan   60      1.32e-31       1.72e-5        True        catalan/series-fast | catalan/series-alternating
+zeta2     12       2.27e-9      2.24e-18        True        zeta2/series-central-binomial | zeta2/machin-pi-squared
+zeta2     30      8.94e-21      6.33e-44        True        zeta2/series-central-binomial | zeta2/machin-pi-squared
+zeta2     60      2.80e-39      3.68e-86        True        zeta2/series-central-binomial | zeta2/machin-pi-squared
+sqrt2     12       2.15e-9       5.96e-8        True        sqrt2/cf-pell | sqrt2/quadratic-dyadic
+sqrt2     30      3.57e-23      8.67e-19        True        sqrt2/cf-pell | sqrt2/quadratic-dyadic
+sqrt2     60      3.86e-46      7.52e-37        True        sqrt2/cf-pell | sqrt2/quadratic-dyadic
+phi       12       2.98e-5       2.98e-8        True        phi/cf-fibonacci | phi/quadratic-dyadic
+phi       30      8.92e-13      4.33e-19        True        phi/cf-fibonacci | phi/quadratic-dyadic
+phi       60      2.57e-25      3.76e-37        True        phi/cf-fibonacci | phi/quadratic-dyadic
+
+Slow legacy rows (kept for the agreement test):
+catalan   12  legacy width    1.89e-3  fast width    5.15e-8  intersect True
+catalan   30  legacy width    2.87e-4  fast width   5.41e-17  intersect True
+catalan   60  legacy width    7.06e-5  fast width   1.32e-31  intersect True
+zeta2     12  legacy width    1.38e-2  fast width    2.27e-9  intersect True
+zeta2     30  legacy width    2.22e-3  fast width   8.94e-21  intersect True
+zeta2     60  legacy width    5.55e-4  fast width   2.80e-39  intersect True
+
+A4 determinant relation, 8 continued-fraction rows x K=1..60: 480 checks, 0 mismatches.
+Identities linking each route to its named constant are RELAYED; the checker and the comparator only read the brackets.
+
+== Angle per tick (finite_diagnostic; NOT YET IN TOLEDO / PROPOSAL) ==
+R3 = ((0, -1), (1, -1))  order: 3  R3^3 = ((1, 0), (0, 1))
+P_5^5 = I: True; charpoly of P+P^T (low degree first): ('-2', '5', '0', '-5', '0', '1')
+P_7^7 = I: True; charpoly of P+P^T (low degree first): ('-2', '-7', '0', '14', '0', '-7', '0', '1')
+P_8^8 = I: True; charpoly of P+P^T (low degree first): ('0', '0', '-16', '0', '20', '0', '-8', '0', '1')
+angle stored in turns k/n; radians only as an interval via the pi bracket:
+  1/5 turn = [1.25e0, 1.25e0] rad (width 1.52e-22)
+theta/(2 pi) from c = cos(theta): counting route (N=200) and analytic route (arctan J-fraction, K=30):
+  c=3/5    counting [59/402, 10/67]  analytic width 1.79e-23  analytic inside counting: True
+  c=1/3    counting [13/67, 79/402]  analytic width 2.37e-23  analytic inside counting: True
+  c=-2/7   counting [119/402, 20/67]  analytic width 2.69e-18  analytic inside counting: True
+  c=5/13   counting [25/134, 38/201]  analytic width 2.27e-23  analytic inside counting: True
+  c=0      counting [1/4, 1/4]  analytic width 0  analytic inside counting: True
+  c=1/2    counting [1/6, 1/6]  analytic width 0  analytic inside counting: True
+  c=-1/2   counting [1/3, 1/3]  analytic width 0  analytic inside counting: True
+damped x^2 - (7/5)x + 49/50: cos 2theta = 0  theta/(2 pi) = 1/8
+  c = 3/2 refused (typed HOLD): |c| > 1: real roots, no angle (HOLD)
+
+== Finite algebraic reconstruction of a Rogers-Ramanujan special value (finite_diagnostic) ==
+A representation using Ramanujan's known closed form, not a derivation.
+n=4: T_0..T_9 = [1, 1, 2, 5, 14, 42, 132, 428, 1416, 4744]
+  charpoly (low degree first) = ('0', '-4', '10', '-6', '1'); equals the declared factorisation: True
+n=5: T_0..T_9 = [1, 1, 2, 5, 14, 42, 132, 429, 1430, 4861]
+  charpoly (low degree first) = ('0', '5', '-20', '21', '-8', '1'); equals the declared factorisation: True
+n=10: T_0..T_9 = [1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862]
+  charpoly (low degree first) = ('0', '-10', '165', '-792', '1716', '-2002', '1365', '-560', '136', '-18', '1'); equals the declared factorisation: True
+quartic x^4+2x^3-6x^2-2x+1 = ('1', '-2', '-6', '2', '1') (low degree first); elimination identity: True
+roots in (9/32, 2/7] by exact Sturm count: 1; sign change at the ends: True
+bisection, 40 steps: [17491499866961/61572651155456, 69965999467845/246290604621824] width 1/246290604621824

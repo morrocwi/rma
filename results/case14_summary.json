@@ -1,0 +1,59 @@
+{
+ "zi0": {
+  "zero_injection_buses": [],
+  "subsets": 16384,
+  "min_size": 4,
+  "n_minimal_sets": 5,
+  "minimal_sets": [
+   [
+    2,
+    6,
+    7,
+    9
+   ],
+   [
+    2,
+    6,
+    8,
+    9
+   ],
+   [
+    2,
+    7,
+    10,
+    13
+   ],
+   [
+    2,
+    8,
+    10,
+    13
+   ],
+   [
+    2,
+    7,
+    11,
+    13
+   ]
+  ]
+ },
+ "zi1": {
+  "zero_injection_buses": [
+   7
+  ],
+  "subsets": 16384,
+  "min_size": 3,
+  "n_minimal_sets": 1,
+  "minimal_sets": [
+   [
+    2,
+    6,
+    9
+   ]
+  ]
+ },
+ "certificates": 797,
+ "state_refusals": 750,
+ "quadratic_certified": 32,
+ "quadratic_refused": 8
+}

@@ -1,0 +1,42 @@
+{
+ "note": "comparator only; published digits are rounded; per-bus values omitted (upstream data)",
+ "buses": [
+  {
+   "bus": 4,
+   "abs_error_pu": 0.0422
+  },
+  {
+   "bus": 5,
+   "abs_error_pu": 0.0127
+  },
+  {
+   "bus": 7,
+   "abs_error_pu": 0.0034
+  },
+  {
+   "bus": 9,
+   "abs_error_pu": 0.0077
+  },
+  {
+   "bus": 10,
+   "abs_error_pu": 0.0012
+  },
+  {
+   "bus": 11,
+   "abs_error_pu": 0.0009
+  },
+  {
+   "bus": 12,
+   "abs_error_pu": 0.0012
+  },
+  {
+   "bus": 13,
+   "abs_error_pu": 0.0055
+  },
+  {
+   "bus": 14,
+   "abs_error_pu": 0.0037
+  }
+ ],
+ "worst_abs_error_pu": 0.0422
+}

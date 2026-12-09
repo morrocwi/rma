@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Yaoharee Lahtee
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# Claim ledger — 1.0.1
+# Claim ledger — 1.1.0 (no claim added or changed since 1.0.1)
 
 Source: [corrected contract](STATEMENTS_v0.3.1.md); [frozen history](STATEMENTS.md); [errata](STATEMENTS_ERRATA.md).
 Formal evidence: [baseline custodian report](FORMAL_ACCEPTANCE.md), [paper Appendix A](PAPER.md), and independent checker reports under ../coq/. Current integrated branch: `v1.0-rc`; 97 proposition groups; revised inventory 125 primary declarations, of which 124 were Closed in the measured clean-clone build; the additional C6.6b export awaits push and integrated verification. coqchk reports no axioms in the measured build. Branch pointers below are original proof branches. The historical baseline table is retained with its diagnostic provenance.

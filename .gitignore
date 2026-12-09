@@ -33,3 +33,10 @@ __pycache__
 .coverage
 .nra.cache
 *.nra.cache
+data/cache/
+# Derived from upstream case files that carry no licence grant: regenerate
+# with `make data results` (digests in results/HASHES).
+results/case14_inputs.json
+results/case14_certificates.json
+# Depend on the numpy/BLAS build: regenerated, never committed.
+results/build_dependent/

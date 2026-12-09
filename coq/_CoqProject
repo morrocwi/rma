@@ -12,3 +12,5 @@ RMA_C66.v
 RMA_M05.v
 RMA_M05_Sat.v
 RMA_M06.v
+RMA_CF_Bracket.v
+Assumptions_CF.v

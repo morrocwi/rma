@@ -1,0 +1,155 @@
+== Worked moment record: finite_diagnostic ==
+record: 1, 1, 2, 5, 14, 42, 132, 428 (N = 8)
+alpha: ('1', '2', '2', '1')  beta: ('1', '1', '1')
+mu0: 1  Hankel H_1..H_4: ('1', '1', '1', '1')
+moments reproduced: all
+rows (n, Hankel by Gauss, mu0^n prod beta^(n-i)): [(1, '1', '1'), (2, '1', '1'), (3, '1', '1'), (4, '1', '1')]
+P_4 by three-term recurrence (low degree first): ('0', '-4', '10', '-6', '1')
+P_4 by Hankel-determinant formula             : ('0', '-4', '10', '-6', '1')
+x*(x-2)*(x^2-4x+2) by exact multiplication    : ('0', '-4', '10', '-6', '1')
+two routes equal: True  factorisation equal: True
+x^2-4x+2 is kept as a factor; no root is evaluated.
+Values under the declared truncation beta_4 = 0 (alpha pad 0): m_8 = 1416, m_9 = 4744; m_8 = 1416 + beta_4. These are NOT fixed by the record.
+The record agrees with the Catalan numbers for m_0..m_6 and differs at m_7 (428, not 429): alpha_3 = 1 here, 2 for Catalan.
+
+== Published J-fraction forms (A3 cross-check; comparator only) ==
+Catalan: levels alpha_0..alpha_7, beta_1..beta_7 from N = 16 moments
+  alpha = ('1', '2', '2', '2', '2', '2', '2', '2')
+  beta  = ('1', '1', '1', '1', '1', '1', '1')
+  equal to the cited form: alpha True, beta True; mu0 = 1; H_1..H_6 = ('1', '1', '1', '1', '1', '1')
+  source: derived (even contraction of the S-fraction, Flajolet 1980 Prop. 5); OEIS A000108
+Motzkin: levels alpha_0..alpha_7, beta_1..beta_7 from N = 16 moments
+  alpha = ('1', '1', '1', '1', '1', '1', '1', '1')
+  beta  = ('1', '1', '1', '1', '1', '1', '1')
+  equal to the cited form: alpha True, beta True; mu0 = 1; H_1..H_6 = ('1', '1', '1', '1', '1', '1')
+  source: Flajolet 1980, Discrete Math. 32:125-161, Prop. 5, p. 135; OEIS A001006
+Bell: levels alpha_0..alpha_7, beta_1..beta_7 from N = 16 moments
+  alpha = ('1', '2', '3', '4', '5', '6', '7', '8')
+  beta  = ('1', '2', '3', '4', '5', '6', '7')
+  equal to the cited form: alpha True, beta True; mu0 = 1; H_1..H_6 = ('1', '1', '2', '12', '288', '34560')
+  source: Flajolet 1980, Thm. 2(ia), p. 140; OEIS A000110
+n!: levels alpha_0..alpha_7, beta_1..beta_7 from N = 16 moments
+  alpha = ('1', '3', '5', '7', '9', '11', '13', '15')
+  beta  = ('1', '4', '9', '16', '25', '36', '49')
+  equal to the cited form: alpha True, beta True; mu0 = 1; H_1..H_6 = ('1', '1', '4', '144', '82944', '1194393600')
+  source: Flajolet 1980, Thm. 3B, p. 145; OEIS A000142
+Convention: Catalan with alpha_0 = 1 is the J-fraction of the moments C_0, C_1, ...; the S-fraction (beta alone) is a different contraction.
+
+== Rogers-Ramanujan finite part at rational q (finite_diagnostic) ==
+Finite part F_K(q) = 1/(1 + q/(1 + q^2/(... + q^K/1))), exact.
+Prefactor: {'prefactor': 'q^(1/5)', 'status': 'HOLD', 'value': None}
+q = 1/2:  K, bits of denominator of F_K, bits of numerator of F_K - F_{K-1}; F_K shown for K <= 4
+  K= 1    2    1 F_K = 2/3
+  K= 2    3    1 F_K = 5/7
+  K= 3    5    1 F_K = 22/31
+  K= 4    8    1 F_K = 93/131
+  K= 5   11    1
+  K= 6   14    1
+  K= 7   18    1
+  K= 8   22    1
+  K= 9   27    1
+  K=10   32    1
+  K=11   38    1
+  K=12   44    1
+  K=13   51    1
+  K=14   58    1
+  K=15   66    1
+  K=16   74    1
+  K=17   83    1
+  K=18   92    1
+  K=19  102    1
+  K=20  112    1
+  K=21  123    1
+  K=22  134    1
+  K=23  146    1
+  K=24  158    1
+  K=25  171    1
+  K=26  184    1
+  K=27  198    1
+  K=28  212    1
+  K=29  227    1
+  K=30  242    1
+q = 1/3:  K, bits of denominator of F_K, bits of numerator of F_K - F_{K-1}; F_K shown for K <= 4
+  K= 1    3    1 F_K = 3/4
+  K= 2    4    1 F_K = 10/13
+  K= 3    7    1 F_K = 93/121
+  K= 4   11    1 F_K = 847/1102
+  K= 5   15    1
+  K= 6   20    1
+  K= 7   26    1
+  K= 8   33    1
+  K= 9   41    1
+  K=10   49    1
+  K=11   58    1
+  K=12   68    1
+  K=13   79    1
+  K=14   90    1
+  K=15  103    1
+  K=16  115    1
+  K=17  129    1
+  K=18  144    1
+  K=19  160    1
+  K=20  175    1
+  K=21  193    1
+  K=22  210    1
+  K=23  229    1
+  K=24  248    1
+  K=25  269    1
+  K=26  290    1
+  K=27  312    1
+  K=28  334    1
+  K=29  358    1
+  K=30  381    1
+q = -1/5:  K, bits of denominator of F_K, bits of numerator of F_K - F_{K-1}; F_K shown for K <= 4
+  K= 1    3    1 F_K = 5/4
+  K= 2    5    1 F_K = 26/21
+  K= 3   10    1 F_K = 645/521
+  K= 4   14    1 F_K = 16151/13046
+  K= 5   21    1
+  K= 6   28    1
+  K= 7   37    1
+  K= 8   47    1
+  K= 9   58    1
+  K=10   70    1
+  K=11   84    1
+  K=12   98    1
+  K=13  114    1
+  K=14  130    1
+  K=15  149    1
+  K=16  167    1
+  K=17  188    1
+  K=18  209    1
+  K=19  232    1
+  K=20  256    1
+  K=21  281    1
+  K=22  307    1
+  K=23  335    1
+  K=24  362    1
+  K=25  393    1
+  K=26  423    1
+  K=27  455    1
+  K=28  488    1
+  K=29  523    1
+  K=30  558    1
+Zero denominator is refused (typed error), e.g. q = -1:
+  refused: q_2 = 0
+Formal q-series: first power where F_K differs from truncated H/G (degree 60):
+  K=1: first difference at q^3; (K+1)(K+2)/2 = 3
+  K=2: first difference at q^6; (K+1)(K+2)/2 = 6
+  K=3: first difference at q^10; (K+1)(K+2)/2 = 10
+  K=4: first difference at q^15; (K+1)(K+2)/2 = 15
+  K=5: first difference at q^21; (K+1)(K+2)/2 = 21
+  K=6: first difference at q^28; (K+1)(K+2)/2 = 28
+  K=7: first difference at q^36; (K+1)(K+2)/2 = 36
+  K=8: first difference at q^45; (K+1)(K+2)/2 = 45
+  K=9: first difference at q^55; (K+1)(K+2)/2 = 55
+H and G are truncated comparators here; nothing is claimed beyond degree 60.
+
+== Finite horizon, [1; 1, 1, 1, 1, 1, 1] (b_k = 1) ==
+  K=0 c_K=1 diff=- bits=1
+  K=1 c_K=2 diff=1 bits=1
+  K=2 c_K=3/2 diff=-1/2 bits=2
+  K=3 c_K=5/3 diff=1/6 bits=2
+  K=4 c_K=8/5 diff=-1/15 bits=3
+  K=5 c_K=13/8 diff=1/40 bits=4
+  K=6 c_K=21/13 diff=-1/104 bits=4
